@@ -7,6 +7,7 @@ import {
   MenubarTrigger,
 } from "@/components/ui/menubar";
 import Link from "next/link";
+import ModeToggle from "../ThemeModeToggle";
 
 const Navbar = () => {
   return (
@@ -77,6 +78,7 @@ const Navbar = () => {
               <MenubarItem>Moodle</MenubarItem>
             </MenubarContent>
           </MenubarMenu>
+          <ModeToggle />
         </div>
       </Menubar>
     </div>
