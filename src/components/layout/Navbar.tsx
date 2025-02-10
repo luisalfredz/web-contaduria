@@ -30,8 +30,8 @@ const Navbar = () => {
         <Menubar className="border-none">
           <div className="flex items-center">
             <Link
-              href="/docs"
-              className="px-3 py-1.5 rounded-md text-sm font-medium font-bold hover:bg-gray-100"
+              href="/"
+              className="px-3 py-1.5 rounded-md text-sm font-medium font-bold bg-background"
             >
               Principal
             </Link>
@@ -41,7 +41,9 @@ const Navbar = () => {
                 Información Académica
               </MenubarTrigger>
               <MenubarContent>
-                <MenubarItem>Plan de estudios</MenubarItem>
+                <MenubarItem>
+                  <Link href="/informacion-academica">Plan de estudios</Link>
+                </MenubarItem>
                 <MenubarItem>Horarios Académicos</MenubarItem>
                 <MenubarItem>Calendario Academico</MenubarItem>
                 <MenubarItem>Reglamentos y Modalidad de Graduación</MenubarItem>
