@@ -28,7 +28,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased`} 
       >
         <ThemeProvider
           attribute="class"
@@ -36,11 +36,14 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          <div className="flex flex-col min-h-screen">
-            <Navbar />
-
-            <main className="flex-grow p-8">{children}</main>
-
+          <div className="min-h-screen relative">
+            {/* El contenido principal incluirá el banner y todo lo demás */}
+            {children}
+            {/* Navbar flotante sobre todo */}
+            <div className="absolute top-0 left-0 right-0 z-50">
+              <Navbar />
+            </div>
+            {/* Footer al final */}
             <Footer />
           </div>
         </ThemeProvider>
