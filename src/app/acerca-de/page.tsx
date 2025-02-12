@@ -76,9 +76,23 @@ const AcercaDe = () => {
       {/* Seccion para la mision vision y objetivos */}
       <Section bgBackground>
         <div className="grid grid-cols-3 gap-5">
-          <Card>
+          <Card className="h-3/4 my-auto shadow-lg">
             <CardHeader>
-              <CardTitle>Misión</CardTitle>
+              <CardTitle>Visión</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <SectionText>
+                Lograr una carrera con excelencia académica, a través de la
+                investigación e innovación en el campo de la tecnología
+                informática y gestión producción, con amplios conocimientos en
+                el área.
+              </SectionText>
+            </CardContent>
+          </Card>
+
+          <Card className="bg-blue-950 h-full shadow-lg">
+            <CardHeader>
+              <CardTitle className="text-blue-100">Misión</CardTitle>
             </CardHeader>
             <CardContent>
               <SectionText>
@@ -96,20 +110,8 @@ const AcercaDe = () => {
               </SectionText>
             </CardContent>
           </Card>
-          <Card className="bg-blue-950">
-            <CardHeader>
-              <CardTitle>Visión</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <SectionText>
-                Lograr una carrera con excelencia académica, a través de la
-                investigación e innovación en el campo de la tecnología
-                informática y gestión producción, con amplios conocimientos en
-                el área.
-              </SectionText>
-            </CardContent>
-          </Card>
-          <Card>
+
+          <Card className="h-3/4 my-auto shadow-lg">
             <CardHeader>
               <CardTitle>Objetivos</CardTitle>
             </CardHeader>
