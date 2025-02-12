@@ -79,9 +79,15 @@ const Navbar = () => {
                 Acerca de la carrera
               </MenubarTrigger>
               <MenubarContent>
-                <MenubarItem>Historia</MenubarItem>
-                <MenubarItem>Mision, visión y objetivos</MenubarItem>
-                <MenubarItem>Autoridades</MenubarItem>
+                <MenubarItem>
+                  <Link href="/acerca-de">Historia</Link>
+                </MenubarItem>
+                <MenubarItem>
+                  <Link href="/acerca-de">Mision, visión y objetivos</Link>
+                </MenubarItem>
+                <MenubarItem>
+                  <Link href="/acerca-de">Autoridades</Link>
+                </MenubarItem>
                 <MenubarSub>
                   <MenubarSubTrigger>
                     Investigación y desarrollo
