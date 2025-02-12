@@ -17,7 +17,7 @@ import { usePathname } from "next/navigation";
 const Navbar = () => {
   const pathname = usePathname();
   const isActive =
-    "rounded-none border-b-4 border-b-blue-900 dark: border-b-blue-300";
+    "rounded-none border-b-4 border-b-blue-900 dark:border-b-blue-300";
 
   return (
     <div className="fixed top-0 left-0 right-0">
