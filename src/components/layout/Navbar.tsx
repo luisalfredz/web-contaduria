@@ -20,7 +20,7 @@ const Navbar = () => {
     "rounded-none border-b-4 border-b-blue-900 dark:border-b-blue-300";
 
   return (
-    <div className="fixed top-0 left-0 right-0">
+    <div className="fixed z-[10000] top-0 left-0 right-0">
       <div className="flex items-center justify-between h-[4rem] bg-background">
         {/* Logo section */}
         <div className="flex items-center">
@@ -32,7 +32,6 @@ const Navbar = () => {
           Ingenieria de Sistemas
         </div>
         {/* Navigation section */}
-        {/* Menu items */}
         <Menubar className="border-none">
           <div className="flex items-center">
             <Link
