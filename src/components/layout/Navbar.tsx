@@ -1,4 +1,5 @@
-import React from "react";
+"use client";
+import React, { useEffect } from "react";
 import {
   Menubar,
   MenubarContent,
@@ -11,11 +12,16 @@ import {
 } from "@/components/ui/menubar";
 import Link from "next/link";
 import ModeToggle from "../ThemeModeToggle";
+import { usePathname } from "next/navigation";
 
 const Navbar = () => {
+  const pathname = usePathname();
+  const isActive =
+    "rounded-none border-b-4 border-b-blue-900 dark: border-b-blue-300";
+
   return (
-    <div className="fixed top-0 left-0 right-0 z-50 px-4 py-4">
-      <div className="flex items-center justify-between px-8 border rounded-xl  h-[4rem] max-w-[1920px] mx-auto bg-background">
+    <div className="fixed top-0 left-0 right-0">
+      <div className="flex items-center justify-between h-[4rem] bg-background">
         {/* Logo section */}
         <div className="flex items-center">
           <img
@@ -31,27 +37,45 @@ const Navbar = () => {
           <div className="flex items-center">
             <Link
               href="/"
-              className="px-3 py-1.5 rounded-md text-sm font-medium font-bold bg-background"
+              className={`${
+                pathname === "/" && isActive
+              } px-3 py-1.5 rounded-md text-sm font-medium font-bold bg-background`}
             >
               Principal
             </Link>
 
             <MenubarMenu>
-              <MenubarTrigger className="font-bold">
+              <MenubarTrigger
+                className={`${
+                  pathname === "/informacion-academica" && isActive
+                } font-bold`}
+              >
                 Información Académica
               </MenubarTrigger>
               <MenubarContent>
                 <MenubarItem>
                   <Link href="/informacion-academica">Plan de estudios</Link>
                 </MenubarItem>
-                <MenubarItem>Horarios Académicos</MenubarItem>
-                <MenubarItem>Calendario Academico</MenubarItem>
-                <MenubarItem>Reglamentos y Modalidad de Graduación</MenubarItem>
+                <MenubarItem>
+                  <Link href="/informacion-academica">Horarios Académicos</Link>
+                </MenubarItem>
+                <MenubarItem>
+                  <Link href="/informacion-academica">
+                    Calendario Academico
+                  </Link>
+                </MenubarItem>
+                <MenubarItem>
+                  <Link href="/informacion-academica">
+                    Reglamentos y Modalidad de Graduación
+                  </Link>
+                </MenubarItem>
               </MenubarContent>
             </MenubarMenu>
 
             <MenubarMenu>
-              <MenubarTrigger className="font-bold">
+              <MenubarTrigger
+                className={`${pathname === "/acerca-de" && isActive} font-bold`}
+              >
                 Acerca de la carrera
               </MenubarTrigger>
               <MenubarContent>
