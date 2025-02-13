@@ -3,8 +3,18 @@ import PdfPreviewer from "@/components/PdfPreviewer";
 import Section from "@/components/Section";
 import SectionText from "@/components/SectionText";
 import SectionTitle from "@/components/SectionTitle";
-import { Button } from "@/components/ui/button";
-import { Card, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button, buttonVariants } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { recursosVirtuales } from "./data/recursos-virtuales";
+import Link from "next/link";
+import Image from "next/image";
+import DownloadButton from "@/components/DownloadButton";
 
 const InformacionAcademica = () => {
   return (
@@ -13,53 +23,26 @@ const InformacionAcademica = () => {
       <Section>
         {/* <SectionTitle title="Recursos virtuales" /> */}
         <div className="grid grid-cols-1 md:grid-cols-5 gap-4 mt-5">
-          <Card>
-            <CardHeader>
-              <CardTitle>Campus virtual</CardTitle>
-            </CardHeader>
-            <CardFooter>
-              <Button>Ir</Button>
-            </CardFooter>
-          </Card>
-          <Card>
-            <CardHeader>
-              <CardTitle>Repositorio</CardTitle>
-            </CardHeader>
-            <CardFooter>
-              <Button>Ir</Button>
-            </CardFooter>
-          </Card>
-          <Card>
-            <CardHeader>
-              <CardTitle>Biblioteca UPEA</CardTitle>
-            </CardHeader>
-            <CardFooter>
-              <Button>Ir</Button>
-            </CardFooter>
-          </Card>
-          <Card>
-            <CardHeader>
-              <CardTitle>Biblioteca virtual</CardTitle>
-            </CardHeader>
-            <CardFooter>
-              <Button>Ir</Button>
-            </CardFooter>
-          </Card>
-          <Card>
-            <CardHeader>
-              <CardTitle>Sistema de inscripciones</CardTitle>
-            </CardHeader>
-            <CardFooter>
-              <Button>Ir</Button>
-            </CardFooter>
-          </Card>
+          {recursosVirtuales.map((data) => (
+            <Card key={`recurso-${data.id}`}>
+              <CardHeader>
+                <CardTitle>{data.name}</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <img src={data.logo} alt="" />
+              </CardContent>
+              <CardFooter>
+                <Link href={data.url}>Visitar..</Link>
+              </CardFooter>
+            </Card>
+          ))}
         </div>
       </Section>
 
       <Section bgBackground>
         <div className="grid grid-cols-1 md:grid-cols-2">
           <div className="w-full md:w-[20rem] mx-auto">
-            <PdfPreviewer url="https://serviciopagina.upea.bo/Gaceta/cc17f87c-7dc0-49d0-8b69-fc85c96cee74.pdf" />
+            <PdfPreviewer url="/img/informacion-academica/plan-academico.pdf" />
           </div>
           <div className="flex flex-col gap-5 justify-center">
             <SectionTitle title="Plan de Estudios" />
@@ -72,6 +55,11 @@ const InformacionAcademica = () => {
               periódicamente para reflejar los avances en la materia y las
               demandas del mercado laboral.
             </SectionText>
+            <div className="flex">
+              <DownloadButton
+                href={"/img/informacion-academica/plan-academico.pdf"}
+              />
+            </div>
           </div>
         </div>
       </Section>
@@ -89,17 +77,26 @@ const InformacionAcademica = () => {
               periódicamente para reflejar los avances en la materia y las
               demandas del mercado laboral.
             </SectionText>
+            <div className="flex">
+              <DownloadButton href={"/img/informacion-academica/horario.pdf"} />
+            </div>
           </div>
           <div className="w-full md:w-[20rem] mx-auto">
-            <PdfPreviewer url="https://serviciopagina.upea.bo/Gaceta/cc17f87c-7dc0-49d0-8b69-fc85c96cee74.pdf" />
+            <PdfPreviewer url="/img/informacion-academica/horario.pdf" />
           </div>
         </div>
       </Section>
 
       <Section bgBackground>
         <div className="grid grid-cols-1 md:grid-cols-2">
-          <div className="w-full md:w-[20rem] mx-auto">
-            <PdfPreviewer url="https://serviciopagina.upea.bo/Gaceta/cc17f87c-7dc0-49d0-8b69-fc85c96cee74.pdf" />
+          <div className="w-full  mx-auto">
+            <Image
+              src="/img/informacion-academica/calendario.jpg"
+              width={450}
+              height={200}
+              alt="calendario academico"
+              className="mx-auto shadow-lg"
+            />
           </div>
           <div className="flex flex-col gap-5 justify-center">
             <SectionTitle title="Calendario academico" />
@@ -112,6 +109,11 @@ const InformacionAcademica = () => {
               anticipación para que los estudiantes puedan planificar sus
               actividades académicas con tiempo suficiente.
             </SectionText>
+            <div className="flex">
+              <DownloadButton
+                href={"/img/informacion-academica/calendario.jpg"}
+              />
+            </div>
           </div>
         </div>
       </Section>
@@ -129,6 +131,9 @@ const InformacionAcademica = () => {
               periódicamente para reflejar los avances en la materia y las
               demandas del mercado laboral.
             </SectionText>
+            <div className="flex">
+              <Button className="w-auto font-bold">Descargar</Button>
+            </div>
           </div>
           <div className="w-full md:w-[20rem] mx-auto">
             <PdfPreviewer url="https://serviciopagina.upea.bo/Gaceta/cc17f87c-7dc0-49d0-8b69-fc85c96cee74.pdf" />
