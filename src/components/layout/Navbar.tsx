@@ -102,13 +102,23 @@ const Navbar = () => {
             </MenubarMenu>
 
             <MenubarMenu>
-              <MenubarTrigger className="font-bold">
+              <MenubarTrigger
+                className={`${
+                  pathname === "/noticias-comunicados" && isActive
+                } font-bold`}
+              >
                 Noticias y comunicados
               </MenubarTrigger>
               <MenubarContent>
-                <MenubarItem>Convocatorias</MenubarItem>
-                <MenubarItem>Comunicados</MenubarItem>
-                <MenubarItem>Avisos</MenubarItem>
+                <MenubarItem>
+                  <Link href="/noticias-comunicados">Convocatorias</Link>
+                </MenubarItem>
+                <MenubarItem>
+                  <Link href="/noticias-comunicados">Comunicados</Link>
+                </MenubarItem>
+                <MenubarItem>
+                  <Link href="/noticias-comunicados">Avisos</Link>
+                </MenubarItem>
                 <MenubarSub>
                   <MenubarSubTrigger>Eventos</MenubarSubTrigger>
                   <MenubarSubContent>
