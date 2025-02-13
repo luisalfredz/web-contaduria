@@ -53,6 +53,9 @@ const Navbar = () => {
               </MenubarTrigger>
               <MenubarContent>
                 <MenubarItem>
+                  <Link href="/informacion-academica">Recursos virtuales</Link>
+                </MenubarItem>
+                <MenubarItem>
                   <Link href="/informacion-academica">Plan de estudios</Link>
                 </MenubarItem>
                 <MenubarItem>
@@ -126,20 +129,6 @@ const Navbar = () => {
                     <MenubarItem>Seminarios</MenubarItem>
                   </MenubarSubContent>
                 </MenubarSub>
-              </MenubarContent>
-            </MenubarMenu>
-
-            <MenubarMenu>
-              <MenubarTrigger className="font-bold">
-                Recursos Virtuales
-              </MenubarTrigger>
-              <MenubarContent>
-                <MenubarItem>Campus Virtual</MenubarItem>
-                <MenubarItem>Repositorio</MenubarItem>
-                <MenubarItem>Biblioteca Upea</MenubarItem>
-                <MenubarItem>Biblioteca Virtual</MenubarItem>
-                <MenubarItem>Sistema de incripciones</MenubarItem>
-                <MenubarItem>Videoteca</MenubarItem>
               </MenubarContent>
             </MenubarMenu>
 

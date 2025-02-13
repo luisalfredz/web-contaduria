@@ -3,12 +3,60 @@ import PdfPreviewer from "@/components/PdfPreviewer";
 import Section from "@/components/Section";
 import SectionText from "@/components/SectionText";
 import SectionTitle from "@/components/SectionTitle";
+import { Button } from "@/components/ui/button";
+import { Card, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 
 const InformacionAcademica = () => {
   return (
     <>
       <Banner title="Información Academica" />
       <Section>
+        {/* <SectionTitle title="Recursos virtuales" /> */}
+        <div className="grid grid-cols-5 gap-4 mt-5">
+          <Card>
+            <CardHeader>
+              <CardTitle>Campus virtual</CardTitle>
+            </CardHeader>
+            <CardFooter>
+              <Button>Ir</Button>
+            </CardFooter>
+          </Card>
+          <Card>
+            <CardHeader>
+              <CardTitle>Repositorio</CardTitle>
+            </CardHeader>
+            <CardFooter>
+              <Button>Ir</Button>
+            </CardFooter>
+          </Card>
+          <Card>
+            <CardHeader>
+              <CardTitle>Biblioteca UPEA</CardTitle>
+            </CardHeader>
+            <CardFooter>
+              <Button>Ir</Button>
+            </CardFooter>
+          </Card>
+          <Card>
+            <CardHeader>
+              <CardTitle>Biblioteca virtual</CardTitle>
+            </CardHeader>
+            <CardFooter>
+              <Button>Ir</Button>
+            </CardFooter>
+          </Card>
+          <Card>
+            <CardHeader>
+              <CardTitle>Sistema de inscripciones</CardTitle>
+            </CardHeader>
+            <CardFooter>
+              <Button>Ir</Button>
+            </CardFooter>
+          </Card>
+        </div>
+      </Section>
+
+      <Section bgBackground>
         <div className="grid grid-cols-2">
           <div className="w-full md:w-[20rem] mx-auto">
             <PdfPreviewer url="https://serviciopagina.upea.bo/Gaceta/cc17f87c-7dc0-49d0-8b69-fc85c96cee74.pdf" />
@@ -28,7 +76,7 @@ const InformacionAcademica = () => {
         </div>
       </Section>
 
-      <Section bgBackground>
+      <Section>
         <div className="grid grid-cols-2">
           <div className="flex flex-col gap-5 justify-center">
             <SectionTitle title="Horario Academico" />
@@ -48,7 +96,7 @@ const InformacionAcademica = () => {
         </div>
       </Section>
 
-      <Section>
+      <Section bgBackground>
         <div className="grid grid-cols-2">
           <div className="w-full md:w-[20rem] mx-auto">
             <PdfPreviewer url="https://serviciopagina.upea.bo/Gaceta/cc17f87c-7dc0-49d0-8b69-fc85c96cee74.pdf" />
@@ -68,7 +116,7 @@ const InformacionAcademica = () => {
         </div>
       </Section>
 
-      <Section bgBackground>
+      <Section>
         <div className="grid grid-cols-2">
           <div className="flex flex-col gap-5 justify-center">
             <SectionTitle title="Reglamento y Modalidad de graduación" />
