@@ -96,17 +96,15 @@ const AcercaDe = () => {
             </CardHeader>
             <CardContent>
               <SectionText>
-                Formar profesionales íntegros emprendedores altamente
-                competitivos de excelente nivel académico en pre- grado y
+                Formar profesionales íntegros y emprendedores altamente
+                competitivos de excelente nivel académico en pre-grado y
                 post-grado, con amplio conocimiento científico y tecnológico,
                 capaces de resolver problemas con soluciones ingenieriles en
                 todas las áreas, a través de un trabajo interdisciplinario en el
                 ámbito de sus competencias, mediante programas académicos
                 actualizados, proyectos de investigación e interacción social
                 con identidad pluricultural, para responder a las necesidades
-                actuales y futuras de nuestra sociedad en el área productiva e
-                industrial, coadyuvando al desarrollo local, regional, nacional
-                internacional.
+                actuales y futuras de nuestra sociedad en el área productiva
               </SectionText>
             </CardContent>
           </Card>
