@@ -132,14 +132,14 @@ const Navbar = () => {
               </MenubarContent>
             </MenubarMenu>
 
-            <MenubarMenu>
-              <MenubarTrigger className="font-bold">Contacto</MenubarTrigger>
-              <MenubarContent>
-                <MenubarItem>Información de contacto</MenubarItem>
-                <MenubarItem>Ubicación</MenubarItem>
-                <MenubarItem>Redes sociales</MenubarItem>
-              </MenubarContent>
-            </MenubarMenu>
+            <Link
+              href="contactos"
+              className={`${
+                pathname === "/contactos" && isActive
+              } px-3 py-1.5 rounded-md text-sm font-medium font-bold bg-background`}
+            >
+              Contactos
+            </Link>
             <ModeToggle />
           </div>
         </Menubar>
