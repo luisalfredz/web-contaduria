@@ -18,7 +18,7 @@ const NoticiasComunicados = () => {
       {/* seccion para convocatorias */}
       <Section>
         <SectionTitle title="Convocatorias" />
-        <div className="grid grid-cols-4 gap-4">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           {convocatorias.map((_, _index) => (
             <Card key={`convocatoria-${_index}`} className="h-48">
               {_index}
@@ -31,7 +31,7 @@ const NoticiasComunicados = () => {
       {/* seccion para comunicados */}
       <Section bgBackground>
         <SectionTitle title="Comunicados" />
-        <div className="grid grid-cols-4 gap-4">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           {comunicados.map((_, _index) => (
             <Card key={`comunicado-${_index}`} className="h-48">
               {_index}
@@ -44,7 +44,7 @@ const NoticiasComunicados = () => {
       {/* seccion para avisos */}
       <Section>
         <SectionTitle title="Avisos" />
-        <div className="grid grid-cols-4 gap-4">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           {avisos.map((_, _index) => (
             <Card key={`aviso-${_index}`} className="h-48">
               {_index}
@@ -57,7 +57,7 @@ const NoticiasComunicados = () => {
       {/* seccion para Cursos */}
       <Section bgBackground>
         <SectionTitle title="Cursos" />
-        <div className="grid grid-cols-4 gap-4">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           {cursos.map((_, _index) => (
             <Card key={`curso-${_index}`} className="h-48">
               {_index}
@@ -70,7 +70,7 @@ const NoticiasComunicados = () => {
       {/* seccion para Seminarios */}
       <Section>
         <SectionTitle title="Seminarios" />
-        <div className="grid grid-cols-4 gap-4">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           {seminarios.map((_, _index) => (
             <Card key={`seminario-${_index}`} className="h-48">
               {_index}

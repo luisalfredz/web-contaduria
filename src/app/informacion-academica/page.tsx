@@ -12,7 +12,7 @@ const InformacionAcademica = () => {
       <Banner title="Información Academica" />
       <Section>
         {/* <SectionTitle title="Recursos virtuales" /> */}
-        <div className="grid grid-cols-5 gap-4 mt-5">
+        <div className="grid grid-cols-1 md:grid-cols-5 gap-4 mt-5">
           <Card>
             <CardHeader>
               <CardTitle>Campus virtual</CardTitle>
@@ -57,7 +57,7 @@ const InformacionAcademica = () => {
       </Section>
 
       <Section bgBackground>
-        <div className="grid grid-cols-2">
+        <div className="grid grid-cols-1 md:grid-cols-2">
           <div className="w-full md:w-[20rem] mx-auto">
             <PdfPreviewer url="https://serviciopagina.upea.bo/Gaceta/cc17f87c-7dc0-49d0-8b69-fc85c96cee74.pdf" />
           </div>
@@ -77,7 +77,7 @@ const InformacionAcademica = () => {
       </Section>
 
       <Section>
-        <div className="grid grid-cols-2">
+        <div className="grid grid-cols-1 md:grid-cols-2">
           <div className="flex flex-col gap-5 justify-center">
             <SectionTitle title="Horario Academico" />
             <SectionText>
@@ -97,7 +97,7 @@ const InformacionAcademica = () => {
       </Section>
 
       <Section bgBackground>
-        <div className="grid grid-cols-2">
+        <div className="grid grid-cols-1 md:grid-cols-2">
           <div className="w-full md:w-[20rem] mx-auto">
             <PdfPreviewer url="https://serviciopagina.upea.bo/Gaceta/cc17f87c-7dc0-49d0-8b69-fc85c96cee74.pdf" />
           </div>
@@ -117,7 +117,7 @@ const InformacionAcademica = () => {
       </Section>
 
       <Section>
-        <div className="grid grid-cols-2">
+        <div className="grid grid-cols-1 md:grid-cols-2">
           <div className="flex flex-col gap-5 justify-center">
             <SectionTitle title="Reglamento y Modalidad de graduación" />
             <SectionText>

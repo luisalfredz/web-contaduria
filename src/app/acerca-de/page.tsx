@@ -25,7 +25,7 @@ const AcercaDe = () => {
 
       {/* seccion para la historia */}
       <Section>
-        <div className="grid grid-cols-2">
+        <div className="grid grid-cols-1 md:grid-cols-2">
           <div className="flex flex-col gap-5 justify-center">
             <SectionTitle title="Histora de la carrera" />
             <SectionText>
@@ -75,8 +75,8 @@ const AcercaDe = () => {
 
       {/* Seccion para la mision vision y objetivos */}
       <Section bgBackground>
-        <div className="grid grid-cols-3 gap-5">
-          <Card className="h-3/4 my-auto shadow-lg">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <Card className="md:h-3/4 md:my-auto shadow-lg">
             <CardHeader>
               <CardTitle>Visión</CardTitle>
             </CardHeader>
@@ -111,7 +111,7 @@ const AcercaDe = () => {
             </CardContent>
           </Card>
 
-          <Card className="h-3/4 my-auto shadow-lg">
+          <Card className="md:h-3/4 md:my-auto shadow-lg">
             <CardHeader>
               <CardTitle>Objetivos</CardTitle>
             </CardHeader>
@@ -132,7 +132,7 @@ const AcercaDe = () => {
       {/* Seccion para las autoridades */}
       <Section>
         <SectionTitle title="Autoridades" />
-        <div className="grid grid-cols-3 gap-5 mt-5">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mt-5">
           <Card>
             <CardHeader>
               <CardTitle>Ing. RAMIRO kANTUTA lIMACHI</CardTitle>
