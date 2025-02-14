@@ -45,7 +45,7 @@ const InformacionAcademica = () => {
             <PdfPreviewer url="/img/informacion-academica/plan-academico.pdf" />
           </div>
           <div className="flex flex-col gap-5 justify-center">
-            <SectionTitle title="Plan de Estudios" />
+            <SectionTitle>Plan de Estudios</SectionTitle>
             <SectionText>
               El plan de estudio de la carrera ofrece una sólida formación en
               las áreas fundamentales de la disciplina, así como opciones de
@@ -67,7 +67,7 @@ const InformacionAcademica = () => {
       <Section>
         <div className="grid grid-cols-1 md:grid-cols-2">
           <div className="flex flex-col gap-5 justify-center">
-            <SectionTitle title="Horario Academico" />
+            <SectionTitle>Horario Academico</SectionTitle>
             <SectionText>
               El plan de estudio de la carrera ofrece una sólida formación en
               las áreas fundamentales de la disciplina, así como opciones de
@@ -98,7 +98,7 @@ const InformacionAcademica = () => {
             />
           </div>
           <div className="flex flex-col gap-5 justify-center">
-            <SectionTitle title="Calendario academico" />
+            <SectionTitle>Calendario academico</SectionTitle>
             <SectionText>
               El calendario académico de la Universidad Pública de El Alto está
               diseñado para ofrecer a los estudiantes una estructura clara de
@@ -120,7 +120,7 @@ const InformacionAcademica = () => {
       <Section>
         <div className="grid grid-cols-1 md:grid-cols-2">
           <div className="flex flex-col gap-5 justify-center">
-            <SectionTitle title="Reglamento y Modalidad de graduación" />
+            <SectionTitle>Reglamento y Modalidad de graduación</SectionTitle>
             <SectionText>
               El plan de estudio de la carrera ofrece una sólida formación en
               las áreas fundamentales de la disciplina, así como opciones de

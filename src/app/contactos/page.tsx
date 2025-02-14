@@ -7,11 +7,11 @@ const Contactos = () => {
     <>
       <Banner title="Contactos" />;{/* seccion para redes sociales */}
       <Section>
-        <SectionTitle title="Redes Sociales" />
+        <SectionTitle>Redes Sociales</SectionTitle>
       </Section>
       {/* seccion para la ubicacion */}
       <Section bgBackground>
-        <SectionTitle title="Ubicación" />
+        <SectionTitle>Ubicación</SectionTitle>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>Aqui desce</div>
           <div className="h-[30rem]">

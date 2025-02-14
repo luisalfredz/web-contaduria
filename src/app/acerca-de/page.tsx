@@ -27,7 +27,7 @@ const AcercaDe = () => {
       <Section>
         <div className="grid grid-cols-1 lg:grid-cols-2">
           <div className="flex flex-col gap-5 justify-center">
-            <SectionTitle title="Histora de la carrera" />
+            <SectionTitle>Histora de la carrera</SectionTitle>
             <SectionText>
               El Alto, 21 oct.- Con la presencia del Rector de la Universidad
               Pública de El Alto (UPEA), Dr. Carlos Condori la Carrera de
@@ -129,7 +129,7 @@ const AcercaDe = () => {
 
       {/* Seccion para las autoridades */}
       <Section>
-        <SectionTitle title="Autoridades" />
+        <SectionTitle>Autoridades</SectionTitle>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mt-5">
           <Card>
             <CardHeader>
@@ -168,7 +168,7 @@ const AcercaDe = () => {
 
       {/* Seccion para investigacion y desarrollo */}
       <Section bgBackground>
-        <SectionTitle title="Investigación y desarrollo" />
+        <SectionTitle>Investigación y desarrollo</SectionTitle>
         <Carousel className="mt-5 w-3/4 md:w-full mx-auto">
           <CarouselContent>
             {Array.from({ length: 5 }).map((_, index) => (
