@@ -19,6 +19,7 @@ import {
   CarouselPrevious,
 } from "@/components/ui/carousel";
 import { motion } from "motion/react";
+import Autoplay from "embla-carousel-autoplay";
 
 const AcercaDe = () => {
   return (
@@ -53,7 +54,14 @@ const AcercaDe = () => {
               concluyó.
             </SectionText>
           </div>
-          <Carousel className="w-3/4 mx-auto">
+          <Carousel
+            className="w-3/4 mx-auto"
+            plugins={[
+              Autoplay({
+                delay: 3000,
+              }),
+            ]}
+          >
             <CarouselContent>
               {Array.from({ length: 5 }).map((_, index) => (
                 <CarouselItem key={index}>
@@ -85,7 +93,9 @@ const AcercaDe = () => {
           >
             <Card className="h-full shadow-lg bg-blue-950 lg:bg-background">
               <CardHeader>
-                <CardTitle className="text-blue-100 lg:text-foreground">Visión</CardTitle>
+                <CardTitle className="text-blue-100 lg:text-foreground">
+                  Visión
+                </CardTitle>
               </CardHeader>
               <CardContent>
                 <SectionText>
