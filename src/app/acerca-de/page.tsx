@@ -25,7 +25,7 @@ const AcercaDe = () => {
 
       {/* seccion para la historia */}
       <Section>
-        <div className="grid grid-cols-1 md:grid-cols-2">
+        <div className="grid grid-cols-1 lg:grid-cols-2">
           <div className="flex flex-col gap-5 justify-center">
             <SectionTitle title="Histora de la carrera" />
             <SectionText>
@@ -75,8 +75,8 @@ const AcercaDe = () => {
 
       {/* Seccion para la mision vision y objetivos */}
       <Section bgBackground>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-          <Card className="md:h-3/4 md:my-auto shadow-lg">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
+          <Card className="lg:h-3/4 lg:my-auto shadow-lg order-2 lg:order-none bg-blue-950 lg:bg-background">
             <CardHeader>
               <CardTitle>Visión</CardTitle>
             </CardHeader>
@@ -90,7 +90,7 @@ const AcercaDe = () => {
             </CardContent>
           </Card>
 
-          <Card className="bg-blue-950 h-full shadow-lg">
+          <Card className="bg-none lg:bg-blue-950  h-full shadow-lg">
             <CardHeader>
               <CardTitle className="text-blue-100">Misión</CardTitle>
             </CardHeader>
@@ -109,7 +109,7 @@ const AcercaDe = () => {
             </CardContent>
           </Card>
 
-          <Card className="md:h-3/4 md:my-auto shadow-lg">
+          <Card className="lg:h-3/4 lg:my-auto shadow-lg order-3 lg:order-none">
             <CardHeader>
               <CardTitle>Objetivos</CardTitle>
             </CardHeader>
@@ -169,7 +169,7 @@ const AcercaDe = () => {
       {/* Seccion para investigacion y desarrollo */}
       <Section bgBackground>
         <SectionTitle title="Investigación y desarrollo" />
-        <Carousel className="mt-5">
+        <Carousel className="mt-5 w-3/4 md:w-full mx-auto">
           <CarouselContent>
             {Array.from({ length: 5 }).map((_, index) => (
               <CarouselItem key={index}>

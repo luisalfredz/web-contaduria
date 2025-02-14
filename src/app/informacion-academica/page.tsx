@@ -22,7 +22,7 @@ const InformacionAcademica = () => {
       <Banner title="Información Academica" />
       <Section>
         {/* <SectionTitle title="Recursos virtuales" /> */}
-        <div className="grid grid-cols-1 md:grid-cols-5 gap-4 mt-5">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-5">
           {recursosVirtuales.map((data) => (
             <Card key={`recurso-${data.id}`}>
               <CardHeader>
@@ -89,13 +89,12 @@ const InformacionAcademica = () => {
 
       <Section bgBackground>
         <div className="grid grid-cols-1 md:grid-cols-2">
-          <div className="w-full  mx-auto">
+          <div className="flex items-center justify-center">
             <Image
               src="/img/informacion-academica/calendario.jpg"
-              width={450}
+              width={350}
               height={200}
               alt="calendario academico"
-              className="mx-auto shadow-lg"
             />
           </div>
           <div className="flex flex-col gap-5 justify-center">
@@ -135,7 +134,7 @@ const InformacionAcademica = () => {
               <Button className="w-auto font-bold">Descargar</Button>
             </div>
           </div>
-          <div className="w-full md:w-[20rem] mx-auto">
+          <div className="flex items-center w-full md:w-[20rem] mx-auto">
             <PdfPreviewer url="https://serviciopagina.upea.bo/Gaceta/cc17f87c-7dc0-49d0-8b69-fc85c96cee74.pdf" />
           </div>
         </div>
