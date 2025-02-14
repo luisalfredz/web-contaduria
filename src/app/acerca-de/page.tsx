@@ -1,3 +1,4 @@
+"use client";
 import Banner from "@/components/Banner";
 import Section from "@/components/Section";
 import SectionText from "@/components/SectionText";
@@ -17,6 +18,7 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "@/components/ui/carousel";
+import { motion } from "motion/react";
 
 const AcercaDe = () => {
   return (
@@ -76,54 +78,68 @@ const AcercaDe = () => {
       {/* Seccion para la mision vision y objetivos */}
       <Section bgBackground>
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
-          <Card className="lg:h-3/4 lg:my-auto shadow-lg order-2 lg:order-none bg-blue-950 lg:bg-background">
-            <CardHeader>
-              <CardTitle>Visión</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <SectionText>
-                Lograr una carrera con excelencia académica, a través de la
-                investigación e innovación en el campo de la tecnología
-                informática y gestión producción, con amplios conocimientos en
-                el área.
-              </SectionText>
-            </CardContent>
-          </Card>
+          <motion.div
+            whileHover={{ scale: 1.08 }}
+            whileTap={{ scale: 0.5 }}
+            className=" lg:my-auto lg:h-3/4 order-2 lg:order-none"
+          >
+            <Card className="h-full shadow-lg bg-blue-950 lg:bg-background">
+              <CardHeader>
+                <CardTitle className="text-blue-100 lg:text-foreground">Visión</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <SectionText>
+                  Lograr una carrera con excelencia académica, a través de la
+                  investigación e innovación en el campo de la tecnología
+                  informática y gestión producción, con amplios conocimientos en
+                  el área.
+                </SectionText>
+              </CardContent>
+            </Card>
+          </motion.div>
 
-          <Card className="bg-none lg:bg-blue-950  h-full shadow-lg">
-            <CardHeader>
-              <CardTitle className="text-blue-100">Misión</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <SectionText>
-                Formar profesionales íntegros y emprendedores altamente
-                competitivos de excelente nivel académico en pre-grado y
-                post-grado, con amplio conocimiento científico y tecnológico,
-                capaces de resolver problemas con soluciones ingenieriles en
-                todas las áreas, a través de un trabajo interdisciplinario en el
-                ámbito de sus competencias, mediante programas académicos
-                actualizados, proyectos de investigación e interacción social
-                con identidad pluricultural, para responder a las necesidades
-                actuales y futuras de nuestra sociedad en el área productiva
-              </SectionText>
-            </CardContent>
-          </Card>
+          <motion.div whileHover={{ scale: 1.08 }} whileTap={{ scale: 0.5 }}>
+            <Card className="bg-none lg:bg-blue-950  h-full shadow-lg">
+              <CardHeader>
+                <CardTitle className="lg:text-blue-100">Misión</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <SectionText>
+                  Formar profesionales íntegros y emprendedores altamente
+                  competitivos de excelente nivel académico en pre-grado y
+                  post-grado, con amplio conocimiento científico y tecnológico,
+                  capaces de resolver problemas con soluciones ingenieriles en
+                  todas las áreas, a través de un trabajo interdisciplinario en
+                  el ámbito de sus competencias, mediante programas académicos
+                  actualizados, proyectos de investigación e interacción social
+                  con identidad pluricultural, para responder a las necesidades
+                  actuales y futuras de nuestra sociedad en el área productiva
+                </SectionText>
+              </CardContent>
+            </Card>
+          </motion.div>
 
-          <Card className="lg:h-3/4 lg:my-auto shadow-lg order-3 lg:order-none">
-            <CardHeader>
-              <CardTitle>Objetivos</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <SectionText>
-                Formar Ingenieros de Sistemas en las áreas de: informática
-                comunicaciones Y gestión Y Y producción, capaces de desarrollar
-                sistemas tecnológicos adecuados para solucionar la problemática
-                planteada en las empresas e instituciones, contando con una
-                formación integral en las áreas de sistemas, redes de
-                comunicaciones y un manejo de modernas y eficaces
-              </SectionText>
-            </CardContent>
-          </Card>
+          <motion.div
+            whileHover={{ scale: 1.08 }}
+            whileTap={{ scale: 0.5 }}
+            className=" lg:my-auto lg:h-3/4 order-3 lg:order-none"
+          >
+            <Card className="h-full lg:my-auto shadow-lg">
+              <CardHeader>
+                <CardTitle>Objetivos</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <SectionText>
+                  Formar Ingenieros de Sistemas en las áreas de: informática
+                  comunicaciones Y gestión Y Y producción, capaces de
+                  desarrollar sistemas tecnológicos adecuados para solucionar la
+                  problemática planteada en las empresas e instituciones,
+                  contando con una formación integral en las áreas de sistemas,
+                  redes de comunicaciones y un manejo de modernas y eficaces
+                </SectionText>
+              </CardContent>
+            </Card>
+          </motion.div>
         </div>
       </Section>
 
