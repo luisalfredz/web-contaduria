@@ -3,7 +3,7 @@ import PdfPreviewer from "@/components/PdfPreviewer";
 import Section from "@/components/Section";
 import SectionText from "@/components/SectionText";
 import SectionTitle from "@/components/SectionTitle";
-import { Button, buttonVariants } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import {
   Card,
   CardContent,
@@ -29,7 +29,7 @@ const InformacionAcademica = () => {
                 <CardTitle>{data.name}</CardTitle>
               </CardHeader>
               <CardContent>
-                <img src={data.logo} alt="" />
+                <Image src={data.logo} alt="" width={500} height={300} />
               </CardContent>
               <CardFooter>
                 <Link href={data.url}>Visitar..</Link>

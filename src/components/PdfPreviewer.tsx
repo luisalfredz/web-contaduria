@@ -15,15 +15,15 @@ interface PdfPreviewerProps {
 const PdfPreviewer = ({ url }: PdfPreviewerProps) => {
   const [error, setError] = useState<string>("");
   const [containerWidth, setContainerWidth] = useState<number>(0);
-  const [pdfOriginalWidth, setPdfOriginalWidth] = useState<number>(0);
+  // const [pdfOriginalWidth, setPdfOriginalWidth] = useState<number>(0);
 
   const onDocumentLoadSuccess = () => {
     setError("");
   };
 
-  const onPageLoadSuccess = ({ width }: { width: number }) => {
-    setPdfOriginalWidth(width);
-  };
+  // const onPageLoadSuccess = ({ width }: { width: number }) => {
+  //   setPdfOriginalWidth(width);
+  // };
 
   const onDocumentLoadError = () => {
     setError(
@@ -63,7 +63,7 @@ const PdfPreviewer = ({ url }: PdfPreviewerProps) => {
             <Page
               pageNumber={1}
               width={containerWidth || undefined}
-              onLoadSuccess={onPageLoadSuccess}
+              // onLoadSuccess={onPageLoadSuccess}
               className="max-w-full"
               renderTextLayer={true}
               renderAnnotationLayer={true}

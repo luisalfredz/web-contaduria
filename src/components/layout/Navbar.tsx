@@ -1,5 +1,4 @@
 "use client";
-import React, { useEffect } from "react";
 import {
   Menubar,
   MenubarContent,
@@ -17,15 +16,14 @@ import {
   Drawer,
   DrawerClose,
   DrawerContent,
-  DrawerDescription,
   DrawerFooter,
   DrawerHeader,
   DrawerTitle,
   DrawerTrigger,
 } from "../ui/drawer";
-import { Button } from "../ui/button";
 import { Menu } from "lucide-react";
 import { Separator } from "../ui/separator";
+import Image from "next/image";
 
 const Navbar = () => {
   const pathname = usePathname();
@@ -37,10 +35,12 @@ const Navbar = () => {
       <div className="flex items-center justify-between h-[4rem] bg-background">
         {/* Logo section */}
         <div className="flex items-center">
-          <img
+          <Image
             src="/sistemaslogo.png"
             alt="Logo"
             className="mr-2 w-10 rounded-xl"
+            width={100}
+            height={50}
           />
           Ingenieria de Sistemas
         </div>
