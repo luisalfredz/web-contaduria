@@ -88,7 +88,6 @@ const AcercaDe = () => {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
           <motion.div
             whileHover={{ scale: 1.08 }}
-            whileTap={{ scale: 0.5 }}
             className=" lg:my-auto lg:h-3/4 order-2 lg:order-none"
           >
             <Card className="h-full shadow-lg bg-blue-950 lg:bg-background">
@@ -108,7 +107,7 @@ const AcercaDe = () => {
             </Card>
           </motion.div>
 
-          <motion.div whileHover={{ scale: 1.08 }} whileTap={{ scale: 0.5 }}>
+          <motion.div whileHover={{ scale: 1.08 }}>
             <Card className="bg-none lg:bg-blue-950  h-full shadow-lg">
               <CardHeader>
                 <CardTitle className="lg:text-blue-100">Misión</CardTitle>
@@ -131,7 +130,6 @@ const AcercaDe = () => {
 
           <motion.div
             whileHover={{ scale: 1.08 }}
-            whileTap={{ scale: 0.5 }}
             className=" lg:my-auto lg:h-3/4 order-3 lg:order-none"
           >
             <Card className="h-full lg:my-auto shadow-lg">
