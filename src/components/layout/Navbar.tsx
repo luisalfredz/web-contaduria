@@ -36,9 +36,9 @@ const Navbar = () => {
         {/* Logo section */}
         <div className="flex items-center">
           <Image
-            src="/sistemaslogo.png"
+            src="/img/logos/ingenieria-de-sistemas.png"
             alt="Logo"
-            className="mr-2 w-10 rounded-xl"
+            className="mr-2 w-12 rounded-xl"
             width={100}
             height={50}
           />
