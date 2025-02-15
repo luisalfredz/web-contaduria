@@ -110,7 +110,7 @@ const Navbar = () => {
                   <MenubarItem>
                     <Link href="/acerca-de">Autoridades</Link>
                   </MenubarItem>
-                  <MenubarSub>
+                  {/* <MenubarSub>
                     <MenubarSubTrigger>
                       Investigación y desarrollo
                     </MenubarSubTrigger>
@@ -120,7 +120,7 @@ const Navbar = () => {
                       <MenubarItem>Trabajos dirigidos</MenubarItem>
                       <MenubarItem>Instituto de investigación</MenubarItem>
                     </MenubarSubContent>
-                  </MenubarSub>
+                  </MenubarSub> */}
                 </MenubarContent>
               </MenubarMenu>
 
@@ -142,27 +142,17 @@ const Navbar = () => {
                   <MenubarItem>
                     <Link href="/noticias-comunicados">Avisos</Link>
                   </MenubarItem>
-                  <MenubarSub>
-                    <MenubarSubTrigger>Eventos</MenubarSubTrigger>
-                    <MenubarSubContent>
-                      <MenubarItem>Cursos</MenubarItem>
-                      <MenubarItem>Seminarios</MenubarItem>
-                    </MenubarSubContent>
-                  </MenubarSub>
+                  <MenubarItem>
+                    <Link href="/noticias-comunicados">Cursos</Link>
+                  </MenubarItem>
+                  <MenubarItem>
+                    <Link href="/noticias-comunicados">Seminarios</Link>
+                  </MenubarItem>
                 </MenubarContent>
               </MenubarMenu>
-
-              <Link
-                href="contactos"
-                className={`${
-                  pathname === "/contactos" && isActive
-                } px-3 py-1.5 rounded-md text-sm font-medium font-bold bg-background`}
-              >
-                Contactos
-              </Link>
             </div>
           </Menubar>
-          <ModeToggle/>
+          <ModeToggle />
 
           <Drawer>
             <DrawerTrigger className="lg:hidden">
@@ -216,7 +206,7 @@ const Navbar = () => {
                       <Link href="/acerca-de">Historia</Link>
                       <Link href="/acerca-de">Mision, visión y objetivos</Link>
                       <Link href="/acerca-de">Autoridades</Link>
-                      <div className="space-y-2">
+                      {/* <div className="space-y-2">
                         <h4 className="font-medium">
                           Investigación y desarrollo
                         </h4>
@@ -228,7 +218,7 @@ const Navbar = () => {
                             Instituto de investigación
                           </Link>
                         </div>
-                      </div>
+                      </div> */}
                     </div>
                   </div>
 
@@ -242,27 +232,10 @@ const Navbar = () => {
                       <Link href="/noticias-comunicados">Convocatorias</Link>
                       <Link href="/noticias-comunicados">Comunicados</Link>
                       <Link href="/noticias-comunicados">Avisos</Link>
-                      <div className="space-y-2">
-                        <h4 className="font-medium">Eventos</h4>
-                        <div className="flex flex-col space-y-2 pl-4">
-                          <Link href="/noticias-comunicados">Cursos</Link>
-                          <Link href="/noticias-comunicados">Seminarios</Link>
-                        </div>
-                      </div>
+                      <Link href="/noticias-comunicados">Cursos</Link>
+                      <Link href="/noticias-comunicados">Seminarios</Link>
                     </div>
                   </div>
-
-                  <Separator />
-                  <Link
-                    href="/contactos"
-                    className={`${
-                      pathname === "/contactos"
-                        ? "text-blue-600 dark:text-blue-400"
-                        : ""
-                    } text-lg font-medium`}
-                  >
-                    Contactos
-                  </Link>
                 </div>
               </DrawerHeader>
               <DrawerFooter>

@@ -189,30 +189,6 @@ const AcercaDe = () => {
           </Card>
         </div>
       </Section>
-
-      {/* Seccion para investigacion y desarrollo */}
-      <Section bgBackground>
-        <SectionTitle>Investigación y desarrollo</SectionTitle>
-        <Carousel className="mt-5 w-3/4 md:w-full mx-auto">
-          <CarouselContent>
-            {Array.from({ length: 5 }).map((_, index) => (
-              <CarouselItem key={index}>
-                <div className="p-1">
-                  <Card>
-                    <CardContent className="flex w-full aspect-square items-center justify-center h-[20rem]">
-                      <span className="text-4xl font-semibold">
-                        {index + 1}
-                      </span>
-                    </CardContent>
-                  </Card>
-                </div>
-              </CarouselItem>
-            ))}
-          </CarouselContent>
-          <CarouselPrevious />
-          <CarouselNext />
-        </Carousel>
-      </Section>
     </>
   );
 };
