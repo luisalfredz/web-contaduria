@@ -5,8 +5,8 @@ import Footer from "@/components/layout/Footer";
 import { ThemeProvider } from "@/components/theme-provider";
 
 export const metadata: Metadata = {
-  title: "Ingenieria de Sistemas",
-  description: "Portal de la carrera de ingenieria de sistemas.",
+  title: process.env.APP_NAME,
+  description: "Portal de la carrera de " + process.env.APP_NAME,
 };
 
 export default function RootLayout({

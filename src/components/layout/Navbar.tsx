@@ -42,7 +42,7 @@ const Navbar = () => {
             width={100}
             height={50}
           />
-          Ingenieria de Sistemas
+          {process.env.NEXT_PUBLIC_APP_NAME}
         </div>
         {/* Navigation section */}
         <div className="flex items-center gap-2">

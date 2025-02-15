@@ -10,7 +10,8 @@ const Footer = () => {
       <div className="container mx-auto flex flex-col md:flex-row justify-between items-center">
         {/* Texto y derechos reservados */}
         <p className="text-sm text-gray-600 dark:text-gray-400">
-          © {new Date().getFullYear()} MiSitio. Todos los derechos reservados.
+          © {new Date().getFullYear()} {process.env.NEXT_PUBLIC_APP_NAME}. Todos
+          los derechos reservados.
         </p>
 
         {/* Enlaces de redes sociales */}
