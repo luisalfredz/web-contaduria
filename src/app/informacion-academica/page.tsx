@@ -3,7 +3,7 @@ import PdfPreviewer from "@/components/PdfPreviewer";
 import Section from "@/components/Section";
 import SectionText from "@/components/SectionText";
 import SectionTitle from "@/components/SectionTitle";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import {
   Card,
   CardContent,
@@ -22,17 +22,31 @@ const InformacionAcademica = () => {
       <Banner title="Información Academica" />
       <Section>
         {/* <SectionTitle title="Recursos virtuales" /> */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-5">
+        <div className="flex flex-wrap gap-4">
           {recursosVirtuales.map((data) => (
-            <Card key={`recurso-${data.id}`}>
-              <CardHeader>
-                <CardTitle>{data.name}</CardTitle>
+            <Card
+              key={`recurso-${data.id}`}
+              className="mx-auto bg-white dark:bg-gray-800 transition-shadow duration-300 hover:shadow-lg flex-grow basis-[300px] max-w-sm"
+            >
+              <CardHeader className="pb-1">
+                <CardTitle className="text-center">
+                  {data.name}
+                </CardTitle>
               </CardHeader>
-              <CardContent>
-                <Image src={data.logo} alt="" width={500} height={300} />
+              <CardContent className="py-0 px-1">
+                <div className="relative overflow-hidden rounded-md h-48">
+                  <Image
+                    src={data.logo}
+                    alt={`Logo de ${data.name}`}
+                    fill
+                    className="object-contain transition-transform duration-300 hover:scale-105"
+                  />
+                </div>
               </CardContent>
-              <CardFooter>
-                <Link href={data.url}>Visitar..</Link>
+              <CardFooter className="flex justify-center">
+                <Link href={data.url} className={buttonVariants()}>
+                  Visitar ahora
+                </Link>
               </CardFooter>
             </Card>
           ))}
