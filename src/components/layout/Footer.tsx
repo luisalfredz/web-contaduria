@@ -9,6 +9,7 @@ import {
   Youtube,
   Twitter,
   Mail,
+  Music2Icon,
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -17,11 +18,26 @@ const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   const socialLinks = [
-    { icon: Facebook, label: "Facebook", href: "#" },
-    { icon: Instagram, label: "Instagram", href: "#" },
-    { icon: Linkedin, label: "LinkedIn", href: "#" },
-    { icon: Youtube, label: "YouTube", href: "#" },
-    { icon: Twitter, label: "Twitter", href: "#" },
+    {
+      icon: Facebook,
+      label: "Facebook",
+      href: "https://www.facebook.com/Ingenieriadesistemasupeafuturo",
+    },
+    {
+      icon: Instagram,
+      label: "Instagram",
+      href: "https://www.instagram.com/ingenieriadesistemasupea/",
+    },
+    {
+      icon: Youtube,
+      label: "YouTube",
+      href: "https://www.youtube.com/channel/UC0-UP3pIjdC_OoL-GIUcScQ",
+    },
+    {
+      icon: Music2Icon,
+      label: "TikTok",
+      href: "https://www.tiktok.com/@ing.sistemas.upea",
+    },
   ];
 
   const contactInfo = [
@@ -80,6 +96,7 @@ const Footer = () => {
                   key={index}
                   href={social.href}
                   aria-label={social.label}
+                  target="_blank"
                   className="bg-gray-800 hover:bg-gray-700 p-2 rounded-full transition-colors duration-200"
                 >
                   <social.icon className="h-6 w-6" />
