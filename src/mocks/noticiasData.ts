@@ -91,3 +91,25 @@ export const seminarios = [
     status: "1",
   },
 ];
+
+
+export const eventos = [
+  {
+    image:
+      "/img/noticias-comunicados/comunicados/5e38abef-1e51-4857-ad8d-1a4bbadcda50.jpg",
+    title: "TALLER TECNICO",
+    description: "<p>HABOCK-CON congreso de seguridad informática&nbsp;</p>",
+    cost: 10,
+    externalCost: 50,
+    professionalCost: 100,
+    quota: 100,
+    mode: "Presencial",
+    location: "Auditorio Victor Mamani",
+    startDate: "2024-10-04T00:00:00.000Z",
+    endDate: "2024-10-05T00:00:00.000Z",
+    code: "e31e0e5b-644c-43be-a7fe-7cc17439fc70",
+    startTime: "09:00:00",
+    versiom: "1",
+    status: "1",
+  },
+];

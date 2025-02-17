@@ -139,16 +139,19 @@ const Navbar = () => {
                 </MenubarTrigger>
                 <MenubarContent>
                   <MenubarItem>
-                    <Link href="/noticias-comunicados">Convocatorias</Link>
-                  </MenubarItem>
-                  <MenubarItem>
-                    <Link href="/noticias-comunicados">Comunicados</Link>
-                  </MenubarItem>
-                  <MenubarItem>
                     <Link href="/noticias-comunicados">Cursos</Link>
                   </MenubarItem>
                   <MenubarItem>
                     <Link href="/noticias-comunicados">Seminarios</Link>
+                  </MenubarItem>
+                  <MenubarItem>
+                    <Link href="/noticias-comunicados">Eventos</Link>
+                  </MenubarItem>
+                  <MenubarItem>
+                    <Link href="/noticias-comunicados">Convocatorias</Link>
+                  </MenubarItem>
+                  <MenubarItem>
+                    <Link href="/noticias-comunicados">Comunicados</Link>
                   </MenubarItem>
                 </MenubarContent>
               </MenubarMenu>
@@ -254,18 +257,6 @@ const Navbar = () => {
                         href="/noticias-comunicados"
                         onNavigate={handleNavigation}
                       >
-                        Convocatorias
-                      </DrawerLink>
-                      <DrawerLink
-                        href="/noticias-comunicados"
-                        onNavigate={handleNavigation}
-                      >
-                        Comunicados
-                      </DrawerLink>
-                      <DrawerLink
-                        href="/noticias-comunicados"
-                        onNavigate={handleNavigation}
-                      >
                         Cursos
                       </DrawerLink>
                       <DrawerLink
@@ -273,6 +264,24 @@ const Navbar = () => {
                         onNavigate={handleNavigation}
                       >
                         Seminarios
+                      </DrawerLink>
+                      <DrawerLink
+                        href="/noticias-comunicados"
+                        onNavigate={handleNavigation}
+                      >
+                        Eventos
+                      </DrawerLink>
+                      <DrawerLink
+                        href="/noticias-comunicados"
+                        onNavigate={handleNavigation}
+                      >
+                        Convocatorias
+                      </DrawerLink>
+                      <DrawerLink
+                        href="/noticias-comunicados"
+                        onNavigate={handleNavigation}
+                      >
+                        Comunicados
                       </DrawerLink>
                     </div>
                   </div>
