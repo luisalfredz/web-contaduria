@@ -4,9 +4,6 @@ import {
   MenubarContent,
   MenubarItem,
   MenubarMenu,
-  MenubarSub,
-  MenubarSubContent,
-  MenubarSubTrigger,
   MenubarTrigger,
 } from "@/components/ui/menubar";
 import Link from "next/link";
@@ -21,20 +18,28 @@ import {
   DrawerTitle,
   DrawerTrigger,
 } from "../ui/drawer";
-import { Menu } from "lucide-react";
+import { CircleX, Menu } from "lucide-react";
 import { Separator } from "../ui/separator";
 import Image from "next/image";
+import { useState } from "react";
+import DrawerLink from "../DrawerLink";
 
 const Navbar = () => {
   const pathname = usePathname();
+  const [isOpen, setIsOpen] = useState(false);
   const isActive =
     "rounded-none border-b-4 border-b-blue-900 dark:border-b-blue-300";
+
+  // Función auxiliar para manejar la navegación
+  const handleNavigation = () => {
+    setIsOpen(false);
+  };
 
   return (
     <div className="fixed z-[10000] top-0 left-0 right-0 bg-background">
       <div className="container mx-auto flex items-center justify-between h-[4rem] ">
         {/* Logo section */}
-        <div className="flex items-center">
+        <div className="flex items-center uppercase font-bold">
           <Image
             src="/img/logos/ingenieria-de-sistemas.png"
             alt="Logo"
@@ -52,7 +57,7 @@ const Navbar = () => {
                 href="/"
                 className={`${
                   pathname === "/" && isActive
-                } px-3 py-1.5 rounded-md text-sm font-medium font-bold bg-background`}
+                } px-3 py-1.5 rounded-md text-sm font-medium bg-background uppercase`}
               >
                 Principal
               </Link>
@@ -61,7 +66,7 @@ const Navbar = () => {
                 <MenubarTrigger
                   className={`${
                     pathname === "/informacion-academica" && isActive
-                  } font-bold`}
+                  } uppercase`}
                 >
                   Información Académica
                 </MenubarTrigger>
@@ -96,7 +101,7 @@ const Navbar = () => {
                 <MenubarTrigger
                   className={`${
                     pathname === "/acerca-de" && isActive
-                  } font-bold`}
+                  } uppercase`}
                 >
                   Acerca de la carrera
                 </MenubarTrigger>
@@ -128,7 +133,7 @@ const Navbar = () => {
                 <MenubarTrigger
                   className={`${
                     pathname === "/noticias-comunicados" && isActive
-                  } font-bold`}
+                  } uppercase`}
                 >
                   Noticias y comunicados
                 </MenubarTrigger>
@@ -151,7 +156,7 @@ const Navbar = () => {
           </Menubar>
           <ModeToggle />
 
-          <Drawer>
+          <Drawer open={isOpen} onOpenChange={setIsOpen}>
             <DrawerTrigger className="lg:hidden">
               <Menu />
             </DrawerTrigger>
@@ -161,14 +166,15 @@ const Navbar = () => {
                   Menú de Navegación
                 </DrawerTitle>
                 <div className="flex flex-col space-y-4">
-                  <Link
+                  <DrawerLink
                     href="/"
+                    onNavigate={handleNavigation}
                     className={`${
                       pathname === "/" ? "text-blue-600 dark:text-blue-400" : ""
                     } text-lg font-medium`}
                   >
                     Principal
-                  </Link>
+                  </DrawerLink>
 
                   <Separator />
 
@@ -176,21 +182,36 @@ const Navbar = () => {
                   <div className="space-y-2">
                     <h3 className="text-lg font-bold">Información Académica</h3>
                     <div className="flex flex-col space-y-2 pl-4">
-                      <Link href="/informacion-academica">
+                      <DrawerLink
+                        href="/informacion-academica"
+                        onNavigate={handleNavigation}
+                      >
                         Recursos virtuales
-                      </Link>
-                      <Link href="/informacion-academica">
+                      </DrawerLink>
+                      <DrawerLink
+                        href="/informacion-academica"
+                        onNavigate={handleNavigation}
+                      >
                         Plan de estudios
-                      </Link>
-                      <Link href="/informacion-academica">
+                      </DrawerLink>
+                      <DrawerLink
+                        href="/informacion-academica"
+                        onNavigate={handleNavigation}
+                      >
                         Horarios Académicos
-                      </Link>
-                      <Link href="/informacion-academica">
+                      </DrawerLink>
+                      <DrawerLink
+                        href="/informacion-academica"
+                        onNavigate={handleNavigation}
+                      >
                         Calendario Academico
-                      </Link>
-                      <Link href="/informacion-academica">
+                      </DrawerLink>
+                      <DrawerLink
+                        href="/informacion-academica"
+                        onNavigate={handleNavigation}
+                      >
                         Reglamentos y Modalidad de Graduación
-                      </Link>
+                      </DrawerLink>
                     </div>
                   </div>
 
@@ -200,45 +221,66 @@ const Navbar = () => {
                   <div className="space-y-2">
                     <h3 className="text-lg font-bold">Acerca de la carrera</h3>
                     <div className="flex flex-col space-y-2 pl-4">
-                      <Link href="/acerca-de">Historia</Link>
-                      <Link href="/acerca-de">Mision, visión y objetivos</Link>
-                      <Link href="/acerca-de">Autoridades</Link>
-                      {/* <div className="space-y-2">
-                        <h4 className="font-medium">
-                          Investigación y desarrollo
-                        </h4>
-                        <div className="flex flex-col space-y-2 pl-4">
-                          <Link href="/acerca-de">Pasantias</Link>
-                          <Link href="/acerca-de">Convenios</Link>
-                          <Link href="/acerca-de">Trabajos dirigidos</Link>
-                          <Link href="/acerca-de">
-                            Instituto de investigación
-                          </Link>
-                        </div>
-                      </div> */}
+                      <DrawerLink
+                        href="/acerca-de"
+                        onNavigate={handleNavigation}
+                      >
+                        Historia
+                      </DrawerLink>
+                      <DrawerLink
+                        href="/acerca-de"
+                        onNavigate={handleNavigation}
+                      >
+                        Mision, visión y objetivos
+                      </DrawerLink>
+                      <DrawerLink
+                        href="/acerca-de"
+                        onNavigate={handleNavigation}
+                      >
+                        Autoridades
+                      </DrawerLink>
                     </div>
                   </div>
 
                   <Separator />
+
                   {/* Noticias y comunicados Section */}
                   <div className="space-y-2">
                     <h3 className="text-lg font-bold">
                       Noticias y comunicados
                     </h3>
                     <div className="flex flex-col space-y-2 pl-4">
-                      <Link href="/noticias-comunicados">Convocatorias</Link>
-                      <Link href="/noticias-comunicados">Comunicados</Link>
-                      <Link href="/noticias-comunicados">Cursos</Link>
-                      <Link href="/noticias-comunicados">Seminarios</Link>
+                      <DrawerLink
+                        href="/noticias-comunicados"
+                        onNavigate={handleNavigation}
+                      >
+                        Convocatorias
+                      </DrawerLink>
+                      <DrawerLink
+                        href="/noticias-comunicados"
+                        onNavigate={handleNavigation}
+                      >
+                        Comunicados
+                      </DrawerLink>
+                      <DrawerLink
+                        href="/noticias-comunicados"
+                        onNavigate={handleNavigation}
+                      >
+                        Cursos
+                      </DrawerLink>
+                      <DrawerLink
+                        href="/noticias-comunicados"
+                        onNavigate={handleNavigation}
+                      >
+                        Seminarios
+                      </DrawerLink>
                     </div>
                   </div>
                 </div>
               </DrawerHeader>
               <DrawerFooter>
-                <DrawerClose>
-                  {/* <Button variant="outline" className="w-full">
-                  Cerrar menú
-                </Button> */}
+                <DrawerClose className="flex justify-center">
+                  <CircleX size={30} />
                 </DrawerClose>
               </DrawerFooter>
             </DrawerContent>
