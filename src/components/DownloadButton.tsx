@@ -1,5 +1,6 @@
 import { cn } from "@/lib/utils";
 import { buttonVariants } from "./ui/button";
+import { Download } from "lucide-react";
 
 interface DownloadButtonProps {
   href: string;
@@ -13,7 +14,7 @@ const DownloadButton = ({ href, text = "Descargar" }: DownloadButtonProps) => {
       className={cn(buttonVariants({ variant: "default" }), "font-bold")}
       download
     >
-      {text}
+      <Download /> {text}
     </a>
   );
 };
