@@ -46,6 +46,7 @@ const InformacionAcademica = () => {
                 <Link
                   href={data.url}
                   className={buttonVariants({ className: "font-bold" })}
+                  target="_blank"
                 >
                   Visitar ahora
                   <ArrowRightIcon className="ml-2 h-4 w-4" />
