@@ -1,9 +1,16 @@
-const SectionText = ({
-  children,
-}: Readonly<{
+import { cn } from "@/lib/utils";
+
+interface SectionText {
+  className?: string;
   children: React.ReactNode;
-}>) => {
-  return <p className="text-gray-400 text-justify text-base/8">{children}</p>;
+}
+
+const SectionText = ({ children, className }: SectionText) => {
+  return (
+    <p className={cn(className, "text-gray-400 text-justify text-base/8")}>
+      {children}
+    </p>
+  );
 };
 
 export default SectionText;
