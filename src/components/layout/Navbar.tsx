@@ -140,9 +140,6 @@ const Navbar = () => {
                     <Link href="/noticias-comunicados">Comunicados</Link>
                   </MenubarItem>
                   <MenubarItem>
-                    <Link href="/noticias-comunicados">Avisos</Link>
-                  </MenubarItem>
-                  <MenubarItem>
                     <Link href="/noticias-comunicados">Cursos</Link>
                   </MenubarItem>
                   <MenubarItem>
@@ -231,7 +228,6 @@ const Navbar = () => {
                     <div className="flex flex-col space-y-2 pl-4">
                       <Link href="/noticias-comunicados">Convocatorias</Link>
                       <Link href="/noticias-comunicados">Comunicados</Link>
-                      <Link href="/noticias-comunicados">Avisos</Link>
                       <Link href="/noticias-comunicados">Cursos</Link>
                       <Link href="/noticias-comunicados">Seminarios</Link>
                     </div>
