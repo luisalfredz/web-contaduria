@@ -15,6 +15,7 @@ import { recursosVirtuales } from "./data/recursos-virtuales";
 import Link from "next/link";
 import Image from "next/image";
 import DownloadButton from "@/components/DownloadButton";
+import { ArrowRightIcon } from "lucide-react";
 
 const InformacionAcademica = () => {
   return (
@@ -29,9 +30,7 @@ const InformacionAcademica = () => {
               className="mx-auto bg-white dark:bg-gray-800 transition-shadow duration-300 hover:shadow-lg flex-grow basis-[300px] max-w-sm"
             >
               <CardHeader className="pb-1">
-                <CardTitle className="text-center">
-                  {data.name}
-                </CardTitle>
+                <CardTitle className="text-center">{data.name}</CardTitle>
               </CardHeader>
               <CardContent className="py-0 px-1">
                 <div className="relative overflow-hidden rounded-md h-48">
@@ -44,8 +43,12 @@ const InformacionAcademica = () => {
                 </div>
               </CardContent>
               <CardFooter className="flex justify-center">
-                <Link href={data.url} className={buttonVariants()}>
+                <Link
+                  href={data.url}
+                  className={buttonVariants({ className: "font-bold" })}
+                >
                   Visitar ahora
+                  <ArrowRightIcon className="ml-2 h-4 w-4" />
                 </Link>
               </CardFooter>
             </Card>
@@ -54,8 +57,8 @@ const InformacionAcademica = () => {
       </Section>
 
       <Section bgBackground>
-        <div className="grid grid-cols-1 md:grid-cols-2">
-          <div className="w-full md:w-[20rem] mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-0">
+          <div className="w-full md:w-[20rem] mx-auto order-3 md:order-none">
             <PdfPreviewer url="/img/informacion-academica/plan-academico.pdf" />
           </div>
           <div className="flex flex-col gap-5 justify-center">
@@ -79,7 +82,7 @@ const InformacionAcademica = () => {
       </Section>
 
       <Section>
-        <div className="grid grid-cols-1 md:grid-cols-2">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-0">
           <div className="flex flex-col gap-5 justify-center">
             <SectionTitle>Horario Academico</SectionTitle>
             <SectionText>
@@ -102,8 +105,8 @@ const InformacionAcademica = () => {
       </Section>
 
       <Section bgBackground>
-        <div className="grid grid-cols-1 md:grid-cols-2">
-          <div className="flex items-center justify-center">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-0">
+          <div className="flex items-center justify-center order-3 order-3 md:order-none">
             <Image
               src="/img/informacion-academica/calendario.jpg"
               width={350}
@@ -132,7 +135,7 @@ const InformacionAcademica = () => {
       </Section>
 
       <Section>
-        <div className="grid grid-cols-1 md:grid-cols-2">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-0">
           <div className="flex flex-col gap-5 justify-center">
             <SectionTitle>Reglamento y Modalidad de graduación</SectionTitle>
             <SectionText>
