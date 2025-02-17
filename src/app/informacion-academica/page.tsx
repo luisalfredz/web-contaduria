@@ -11,7 +11,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { recursosVirtuales } from "./data/recursos-virtuales";
+import { recursosVirtuales } from "../../mocks/recursos-virtuales";
 import Link from "next/link";
 import Image from "next/image";
 import DownloadButton from "@/components/DownloadButton";
