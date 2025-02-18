@@ -30,24 +30,6 @@ export const convocatorias = [
     startDate: "2024-07-24T01:42:09.000Z",
     endDate: "2024-07-22T00:00:00.000Z",
   },
-  {
-    image:
-      "/img/noticias-comunicados/comunicados/5e38abef-1e51-4857-ad8d-1a4bbadcda50.jpg",
-    title: "CONVOCATORIA INTERNA A DOCENCIA II-2024",
-    description: "<p>Convocatoria interna a Docente gestión II-2024</p>",
-    status: "1",
-    startDate: "2024-07-24T01:42:09.000Z",
-    endDate: "2024-07-22T00:00:00.000Z",
-  },
-  {
-    image:
-      "/img/noticias-comunicados/comunicados/5e38abef-1e51-4857-ad8d-1a4bbadcda50.jpg",
-    title: "CONVOCATORIA INTERNA A DOCENCIA II-2024",
-    description: "<p>Convocatoria interna a Docente gestión II-2024</p>",
-    status: "1",
-    startDate: "2024-07-24T01:42:09.000Z",
-    endDate: "2024-07-22T00:00:00.000Z",
-  },
 ];
 export const cursos = [
   {
@@ -92,16 +74,15 @@ export const seminarios = [
   },
 ];
 
-
 export const eventos = [
   {
-    image:
-      "/img/noticias-comunicados/comunicados/5e38abef-1e51-4857-ad8d-1a4bbadcda50.jpg",
-    title: "TALLER TECNICO",
-    description: "<p>HABOCK-CON congreso de seguridad informática&nbsp;</p>",
-    cost: 10,
-    externalCost: 50,
-    professionalCost: 100,
+    image: "/img/noticias-comunicados/eventos/flisol-2025.jpeg",
+    title: "FLISOL 2025",
+    description:
+      "El Festival Latinoamericano de Instalación de Software Libre es el mayor evento de difusión del Software libre que se realiza desde el año 2005 en diferentes países de manera simultánea. En la primera edición participaron 106 ciudades de 13 países, ​ números que fueron creciendo a través de los años.",
+    cost: 0,
+    externalCost: 0,
+    professionalCost: 0,
     quota: 100,
     mode: "Presencial",
     location: "Auditorio Victor Mamani",

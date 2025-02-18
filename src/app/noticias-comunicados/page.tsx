@@ -22,16 +22,18 @@ const NoticiasComunicados = () => {
       <Section>
         <div className="flex justify-between items-center mb-8">
           <SectionTitle className="text-3xl font-bold">Cursos</SectionTitle>
-          <CustomLink
-            href={"/"}
-            className="group flex items-center text-primary hover:text-primary/80 transition-colors"
-          >
-            Ver todos
-            <ChevronRight className="h-4 w-4 ml-1 group-hover:translate-x-1 transition-transform" />
-          </CustomLink>
+          {cursos.length > 8 && (
+            <CustomLink
+              href={"/noticias-comunicados/cursos/"}
+              className="group flex items-center text-primary hover:text-primary/80 transition-colors"
+            >
+              Ver todos
+              <ChevronRight className="h-4 w-4 ml-1 group-hover:translate-x-1 transition-transform" />
+            </CustomLink>
+          )}
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {cursos.map((data, _index) => (
+          {cursos.slice(0, 8).map((data, _index) => (
             <NewsCard
               key={`cursos-${_index}`}
               image={data.image}
@@ -46,16 +48,18 @@ const NoticiasComunicados = () => {
       <Section bgBackground>
         <div className="flex justify-between items-center mb-8">
           <SectionTitle className="text-3xl font-bold">Seminarios</SectionTitle>
-          <CustomLink
-            href={"/"}
-            className="group flex items-center text-primary hover:text-primary/80 transition-colors"
-          >
-            Ver todos
-            <ChevronRight className="h-4 w-4 ml-1 group-hover:translate-x-1 transition-transform" />
-          </CustomLink>
+          {seminarios.length > 8 && (
+            <CustomLink
+              href={"/noticias-comunicados/seminarios/"}
+              className="group flex items-center text-primary hover:text-primary/80 transition-colors"
+            >
+              Ver todos
+              <ChevronRight className="h-4 w-4 ml-1 group-hover:translate-x-1 transition-transform" />
+            </CustomLink>
+          )}
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {seminarios.map((data, _index) => (
+          {seminarios.slice(0, 8).map((data, _index) => (
             <NewsCard
               key={`seminarios-${_index}`}
               image={data.image}
@@ -70,16 +74,18 @@ const NoticiasComunicados = () => {
       <Section>
         <div className="flex justify-between items-center mb-8">
           <SectionTitle className="text-3xl font-bold">Eventos</SectionTitle>
-          <CustomLink
-            href={"/"}
-            className="group flex items-center text-primary hover:text-primary/80 transition-colors"
-          >
-            Ver todos
-            <ChevronRight className="h-4 w-4 ml-1 group-hover:translate-x-1 transition-transform" />
-          </CustomLink>
+          {eventos.length > 8 && (
+            <CustomLink
+              href={"/noticias-comunicados/eventos"}
+              className="group flex items-center text-primary hover:text-primary/80 transition-colors"
+            >
+              Ver todos
+              <ChevronRight className="h-4 w-4 ml-1 group-hover:translate-x-1 transition-transform" />
+            </CustomLink>
+          )}
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {eventos.map((data, _index) => (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 md:gap-6">
+          {eventos.slice(0, 8).map((data, _index) => (
             <NewsCard
               key={`seminarios-${_index}`}
               image={data.image}
@@ -96,16 +102,18 @@ const NoticiasComunicados = () => {
           <SectionTitle className="text-3xl font-bold">
             Convocatorias
           </SectionTitle>
-          <CustomLink
-            href={"/"}
-            className="group flex items-center text-primary hover:text-primary/80 transition-colors"
-          >
-            Ver todas
-            <ChevronRight className="h-4 w-4 ml-1 group-hover:translate-x-1 transition-transform" />
-          </CustomLink>
+          {convocatorias.length > 8 && (
+            <CustomLink
+              href={"/noticias-comunicados/convocatorias"}
+              className="group flex items-center text-primary hover:text-primary/80 transition-colors"
+            >
+              Ver todas
+              <ChevronRight className="h-4 w-4 ml-1 group-hover:translate-x-1 transition-transform" />
+            </CustomLink>
+          )}
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {convocatorias.map((data, _index) => (
+          {convocatorias.slice(0, 8).map((data, _index) => (
             <NewsCard
               key={`convocatoria-${_index}`}
               image={data.image}
@@ -122,16 +130,18 @@ const NoticiasComunicados = () => {
           <SectionTitle className="text-3xl font-bold">
             Comunicados
           </SectionTitle>
-          <CustomLink
-            href={"/"}
-            className="group flex items-center text-primary hover:text-primary/80 transition-colors"
-          >
-            Ver todos
-            <ChevronRight className="h-4 w-4 ml-1 group-hover:translate-x-1 transition-transform" />
-          </CustomLink>
+          {comunicados.length > 8 && (
+            <CustomLink
+              href={"/noticias-comunicados/comunicados/"}
+              className="group flex items-center text-primary hover:text-primary/80 transition-colors"
+            >
+              Ver todos
+              <ChevronRight className="h-4 w-4 ml-1 group-hover:translate-x-1 transition-transform" />
+            </CustomLink>
+          )}
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {comunicados.map((data, _index) => (
+          {comunicados.slice(0,8).map((data, _index) => (
             <NewsCard
               key={`comunicados-${_index}`}
               image={data.image}
