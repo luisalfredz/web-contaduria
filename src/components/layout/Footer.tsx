@@ -98,7 +98,7 @@ const Footer = () => {
                   href={social.href}
                   aria-label={social.label}
                   target="_blank"
-                  className="bg-gray-800 hover:bg-gray-700 p-2 rounded-full transition-colors duration-200"
+                  className="bg-gray-300 dark:bg-gray-800 hover:bg-gray-400 dark:hover:bg-gray-700 p-2 rounded-full transition-colors duration-200"
                 >
                   <social.icon className="h-6 w-6" />
                 </Link>
@@ -107,7 +107,7 @@ const Footer = () => {
 
             <div className="flex flex-wrap justify-center gap-4 my-6">
               {logoImages.map((logo, index) => (
-                <div key={index} className="bg-gray-800 rounded-xl p-2">
+                <div key={index} className="bg-gray-300 dark:bg-gray-800 rounded-xl p-2">
                   <Image
                     src={logo.src}
                     alt={logo.alt}
