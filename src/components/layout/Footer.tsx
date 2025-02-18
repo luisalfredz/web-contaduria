@@ -5,9 +5,7 @@ import {
   Smartphone,
   Facebook,
   Instagram,
-  Linkedin,
   Youtube,
-  Twitter,
   Mail,
   Music2Icon,
 } from "lucide-react";
@@ -63,22 +61,25 @@ const Footer = () => {
   ];
 
   return (
-    <footer className="w-full bg-black dark:bg-gray-900 text-white dark:text-gray-200">
-      <div className="container mx-auto px-4 py-12">
+    <footer className="relative w-full bg-black dark:bg-gray-900 text-white dark:text-gray-200 opacity-90">
+      <div className="container relative mx-auto px-4 py-12 z-10">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {/* Mapa */}
-          <div className="h-[20rem] rounded-lg overflow-hidden border border-gray-800">
-            <iframe
-              className="w-full h-full border-0"
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3825.678553338397!2d-68.19589318451965!3d-16.491806444888784!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x915ede3378ea9d6d%3A0x26cac4a2caefcb29!2sUniversidad%20P%C3%BAblica%20de%20El%20Alto!5e0!3m2!1ses!2sbo!4v1621349240107!5m2!1ses!2sbo"
-              allowFullScreen
-              loading="lazy"
-              title="Ubicación UPEA"
-            ></iframe>
+          {/* Mapa con contenedor */}
+          <div className="relative h-[20rem] rounded-lg overflow-hidden border border-gray-800">
+            <div className="absolute inset-0 z-20">
+              <iframe
+                className="w-full h-full border-0"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3825.678553338397!2d-68.19589318451965!3d-16.491806444888784!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x915ede3378ea9d6d%3A0x26cac4a2caefcb29!2sUniversidad%20P%C3%BAblica%20de%20El%20Alto!5e0!3m2!1ses!2sbo!4v1621349240107!5m2!1ses!2sbo"
+                allowFullScreen
+                loading="lazy"
+                title="Ubicación UPEA"
+                style={{ pointerEvents: 'auto' }}
+              ></iframe>
+            </div>
           </div>
 
           {/* Información de contacto */}
-          <div className="flex flex-col space-y-6">
+          <div className="flex flex-col space-y-6 relative z-10">
             {contactInfo.map((item, index) => (
               <div key={index} className="flex items-start gap-4">
                 <item.icon className="flex-shrink-0 h-6 w-6 text-gray-400" />
@@ -88,7 +89,7 @@ const Footer = () => {
           </div>
 
           {/* Redes sociales y logos */}
-          <div className="flex flex-col items-center">
+          <div className="flex flex-col items-center relative z-10">
             <h5 className="text-xl font-semibold mb-6">Síguenos en</h5>
             <div className="flex flex-wrap justify-center gap-4 mb-8">
               {socialLinks.map((social, index) => (
@@ -122,7 +123,7 @@ const Footer = () => {
 
         <Separator className="my-8 bg-gray-800 dark:bg-gray-700" />
 
-        <div className="text-center">
+        <div className="text-center relative z-10">
           <p className="text-sm text-gray-400">
             © Universidad Pública de El Alto {currentYear} - Todos los derechos
             reservados.

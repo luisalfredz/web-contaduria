@@ -99,7 +99,7 @@ const AcercaDe = () => {
             whileHover={{ scale: 1.08 }}
             className=" lg:my-auto lg:h-3/4 order-2 lg:order-none"
           >
-            <Card className="h-full shadow-xl bg-gradient-to-br from-gray-50 to-white dark:from-gray-900 dark:to-gray-800 border-none">
+            <Card className="h-full shadow-xl border-none opacity-90">
               <CardHeader>
                 <CardTitle className="text-blue-100 lg:text-foreground flex">
                   <EyeIcon className="w-6 h-6 mr-2" /> Visión
@@ -117,7 +117,7 @@ const AcercaDe = () => {
           </motion.div>
 
           <motion.div whileHover={{ scale: 1.08 }}>
-            <Card className="h-full shadow-xl bg-gradient-to-br from-blue-950 to-blue-900 lg:from-blue-950 lg:to-blue-900 text-white border-none">
+            <Card className="h-full shadow-xl bg-gradient-to-br from-blue-950 to-blue-900 lg:from-blue-950 lg:to-blue-900 text-white border-none opacity-90">
               <CardHeader>
                 <CardTitle className="lg:text-blue-100 flex">
                   <FlagIcon className="w-6 h-6 mr-2" /> Misión
@@ -143,7 +143,7 @@ const AcercaDe = () => {
             whileHover={{ scale: 1.08 }}
             className=" lg:my-auto lg:h-3/4 order-3 lg:order-none"
           >
-            <Card className="h-full shadow-xl bg-gradient-to-br from-gray-50 to-white dark:from-gray-900 dark:to-gray-800 border-none">
+            <Card className="h-full shadow-xl border-none opacity-90">
               <CardHeader>
                 <CardTitle className="flex">
                   <TargetIcon className="w-6 h-6 mr-2" /> Objetivos
@@ -171,7 +171,7 @@ const AcercaDe = () => {
           {autoridades.map((data, _index) => (
             <Card
               key={`autoridad-${_index}`}
-              className="overflow-hidden transition-all duration-300 hover:shadow-lg group"
+              className="overflow-hidden transition-all duration-300 hover:shadow-lg group opacity-90"
             >
               <div className="relative h-[25rem] overflow-hidden">
                 <Image

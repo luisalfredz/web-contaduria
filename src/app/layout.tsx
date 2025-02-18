@@ -3,6 +3,7 @@ import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import { ThemeProvider } from "@/components/theme-provider";
+import ParticlesBackground from "@/components/Particles";
 
 export const metadata: Metadata = {
   title: process.env.APP_NAME,
@@ -23,6 +24,7 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
+          <ParticlesBackground />
           <div className="min-h-screen relative">
             <Navbar />
             <main className="w-full">{children}</main>
