@@ -132,7 +132,7 @@ const Navbar = () => {
               <MenubarMenu>
                 <MenubarTrigger
                   className={`${
-                    pathname === "/noticias-comunicados" && isActive
+                    pathname.includes("/noticias-comunicados") && isActive
                   } uppercase`}
                 >
                   Noticias y comunicados
