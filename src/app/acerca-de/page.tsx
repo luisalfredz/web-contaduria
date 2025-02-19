@@ -23,6 +23,24 @@ import Image from "next/image";
 import { EyeIcon, FlagIcon, TargetIcon } from "lucide-react";
 import { autoridades } from "@/mocks/autoridades";
 
+const historia = [
+  {
+    urlImage: "/img/historia/_1.jpg",
+  },
+  {
+    urlImage: "/img/historia/_2.jpg",
+  },
+  {
+    urlImage: "/img/historia/_3.jpg",
+  },
+  {
+    urlImage: "/img/historia/_4.jpg",
+  },
+  {
+    urlImage: "/img/historia/_5.jpg",
+  },
+];
+
 const AcercaDe = () => {
   return (
     <>
@@ -30,7 +48,7 @@ const AcercaDe = () => {
 
       {/* seccion para la historia */}
       <Section id="historia">
-        <div className="grid grid-cols-1 lg:grid-cols-2">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
           <div className="flex flex-col gap-5 justify-center">
             <SectionTitle>Histora de la carrera</SectionTitle>
             <SectionText>
@@ -64,7 +82,6 @@ const AcercaDe = () => {
             </SectionText>
           </div>
           <Carousel
-            className="w-3/4 mx-auto"
             plugins={[
               Autoplay({
                 delay: 3000,
@@ -72,22 +89,19 @@ const AcercaDe = () => {
             ]}
           >
             <CarouselContent>
-              {Array.from({ length: 5 }).map((_, index) => (
-                <CarouselItem key={index}>
-                  <div className="p-1">
-                    <Card>
-                      <CardContent className="flex aspect-square items-center justify-center p-6">
-                        <span className="text-4xl font-semibold">
-                          {index + 1}
-                        </span>
-                      </CardContent>
-                    </Card>
-                  </div>
+              {historia.map((data, index) => (
+                <CarouselItem key={index} className="rounded-xl w-full">
+                  <Image
+                    src={data.urlImage}
+                    alt=""
+                    width={1000}
+                    height={3000}
+                    className="w-full h-[20rem] lg:h-[40rem] object-cover rounded-xl"
+                    priority
+                  />
                 </CarouselItem>
               ))}
             </CarouselContent>
-            <CarouselPrevious />
-            <CarouselNext />
           </Carousel>
         </div>
       </Section>
