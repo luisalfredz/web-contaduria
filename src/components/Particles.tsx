@@ -45,7 +45,7 @@ const ParticlesBackground = () => {
             mode: "push",
           },
           onHover: {
-            enable: true,
+            enable: false,
             mode: "repulse",
           },
         },
@@ -61,13 +61,13 @@ const ParticlesBackground = () => {
       },
       particles: {
         color: {
-          value: resolvedTheme === "dark" ? "#ffffff" : "#000000", // Color de partículas según el tema
+          value: resolvedTheme === "dark" ? "hsl(237, 32%, 86%)" : "hsl(224, 95%, 65%)", // Color de partículas según el tema
         },
         links: {
-          color: resolvedTheme === "dark" ? "#ffffff" : "#000000", // Color de enlaces según el tema
-          distance: 150,
+          color: resolvedTheme === "dark" ? "hsl(237, 32%, 86%)" : "hsl(224, 95%, 65%)", // Color de enlaces según el tema
+          distance: 200,
           enable: true,
-          opacity: 0.4,
+          opacity: 0.5,
           width: 1,
         },
         move: {
@@ -77,14 +77,14 @@ const ParticlesBackground = () => {
             default: OutMode.out,
           },
           random: false,
-          speed: 2,
+          speed: 0.5,
           straight: false,
         },
         number: {
           density: {
             enable: true,
           },
-          value: 80,
+          value: 60,
         },
         opacity: {
           value: 0.4,

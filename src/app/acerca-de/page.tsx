@@ -117,9 +117,9 @@ const AcercaDe = () => {
           </motion.div>
 
           <motion.div whileHover={{ scale: 1.08 }}>
-            <Card className="h-full shadow-xl bg-gradient-to-br from-blue-950 to-blue-900 lg:from-blue-950 lg:to-blue-900 text-white border-none opacity-90">
+            <Card className="h-full shadow-xl bg-background lg:from-blue-950 lg:to-blue-900 border-none opacity-90">
               <CardHeader>
-                <CardTitle className="lg:text-blue-100 flex">
+                <CardTitle className=" flex">
                   <FlagIcon className="w-6 h-6 mr-2" /> Misión
                 </CardTitle>
               </CardHeader>
@@ -182,11 +182,11 @@ const AcercaDe = () => {
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
               </div>
-              <CardHeader className="text-center bg-gradient-to-b from-gray-50 to-white dark:from-gray-900 dark:to-gray-800">
-                <CardTitle className="text-xl font-bold text-primary">
+              <CardHeader className="text-center">
+                <CardTitle className="text-xl font-bold">
                   {data.name}
                 </CardTitle>
-                <CardDescription className="font-medium text-gray-600 dark:text-gray-300">
+                <CardDescription className="font-medium">
                   {data.position}
                 </CardDescription>
               </CardHeader>

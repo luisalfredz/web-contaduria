@@ -61,7 +61,7 @@ const Footer = () => {
   ];
 
   return (
-    <footer className="relative w-full bg-gray-200 dark:bg-gray-900 dark:text-gray-200 opacity-90">
+    <footer className="relative w-full bg-gray-200 dark:bg-card opacity-90">
       <div className="container relative mx-auto px-4 py-12 z-10">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {/* Mapa con contenedor */}

@@ -27,7 +27,7 @@ const InformacionAcademica = () => {
           {recursosVirtuales.map((data) => (
             <Card
               key={`recurso-${data.id}`}
-              className="mx-auto bg-white dark:bg-gray-800 transition-shadow duration-300 hover:shadow-lg flex-grow basis-[300px] max-w-sm opacity-80"
+              className="mx-auto transition-shadow duration-300 hover:shadow-lg flex-grow basis-[300px] max-w-sm opacity-80"
             >
               <CardHeader className="pb-1">
                 <CardTitle className="text-center">{data.name}</CardTitle>

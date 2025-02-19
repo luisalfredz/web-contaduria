@@ -17,7 +17,7 @@ interface NewsCardProps {
 }
 const NewsCard = ({ image, title, date }: NewsCardProps) => {
   return (
-    <Card className="overflow-hidden transition-all duration-300 hover:shadow-xl group bg-white dark:bg-gray-800 opacity-80">
+    <Card className="overflow-hidden transition-all duration-300 hover:shadow-xl group opacity-90">
       <div className="relative h-64 overflow-hidden">
         <Image
           src={image}
@@ -29,7 +29,7 @@ const NewsCard = ({ image, title, date }: NewsCardProps) => {
         <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
       </div>
       <CardHeader className="relative -mt-20 z-10 pb-0 ">
-        <div className="p-4 bg-white dark:bg-gray-800 rounded-t-lg">
+        <div className="p-4 bg-card rounded-t-lg">
           <CardTitle className="text-xl font-bold text-gray-900 dark:text-white line-clamp-2">
             {title}
           </CardTitle>
@@ -39,7 +39,7 @@ const NewsCard = ({ image, title, date }: NewsCardProps) => {
           </CardDescription>
         </div>
       </CardHeader>
-      <CardContent className="bg-white dark:bg-gray-800 pt-0">
+      <CardContent className=" pt-0">
         <div className="flex justify-end p-4">
           <Button size="sm">
             Ver detalles

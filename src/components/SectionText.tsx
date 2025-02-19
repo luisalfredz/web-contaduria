@@ -7,7 +7,7 @@ interface SectionText {
 
 const SectionText = ({ children, className }: SectionText) => {
   return (
-    <p className={cn(className, "text-gray-400 text-justify text-base/8")}>
+    <p className={cn(className, "text-gray-600 dark:text-gray-400 text-justify text-base/8")}>
       {children}
     </p>
   );
