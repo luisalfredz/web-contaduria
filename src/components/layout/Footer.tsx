@@ -50,7 +50,7 @@ const Footer = () => {
 
   const logoImages = [
     {
-      src: "/img/logos/ingenieria-de-sistemas.png",
+      src: "/img/logos/upea.png",
       alt: "Ingeniería de Sistemas",
     },
     {
@@ -73,7 +73,7 @@ const Footer = () => {
                 allowFullScreen
                 loading="lazy"
                 title="Ubicación UPEA"
-                style={{ pointerEvents: 'auto' }}
+                style={{ pointerEvents: "auto" }}
               ></iframe>
             </div>
           </div>
@@ -107,7 +107,10 @@ const Footer = () => {
 
             <div className="flex flex-wrap justify-center gap-4 my-6">
               {logoImages.map((logo, index) => (
-                <div key={index} className="bg-gray-300 dark:bg-gray-800 rounded-xl p-2">
+                <div
+                  key={index}
+                  className="bg-gray-300 dark:bg-gray-800 rounded-xl p-2"
+                >
                   <Image
                     src={logo.src}
                     alt={logo.alt}
@@ -124,9 +127,20 @@ const Footer = () => {
         <Separator className="my-8 bg-gray-800 dark:bg-gray-700" />
 
         <div className="text-center relative z-10">
-          <p className="text-sm text-gray-400">
+          <p className="text-muted-foreground">
             © Universidad Pública de El Alto {currentYear} - Todos los derechos
             reservados.
+          </p>
+          <p className="text-muted-foreground">
+            Desarrollado por{" "}
+            <Link
+              href={
+                "https://www.linkedin.com/in/luis-alfredo-cc?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"
+              }
+              className="text-primary"
+            >
+              L-Canaviri
+            </Link>
           </p>
         </div>
       </div>
