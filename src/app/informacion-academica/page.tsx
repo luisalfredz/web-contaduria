@@ -21,7 +21,7 @@ const InformacionAcademica = () => {
   return (
     <>
       <Banner title="Información Academica" />
-      <Section>
+      <Section id="recursos-virtuales">
         {/* <SectionTitle title="Recursos virtuales" /> */}
         <div className="flex flex-wrap gap-4">
           {recursosVirtuales.map((data) => (
@@ -57,7 +57,7 @@ const InformacionAcademica = () => {
         </div>
       </Section>
 
-      <Section bgBackground>
+      <Section id="plan-estudios" bgBackground>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-0">
           <div className="w-full md:w-[20rem] mx-auto order-3 md:order-none">
             <PdfPreviewer url="/img/informacion-academica/plan-academico.pdf" />
@@ -82,7 +82,7 @@ const InformacionAcademica = () => {
         </div>
       </Section>
 
-      <Section>
+      <Section id="horarios">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-0">
           <div className="flex flex-col gap-5 justify-center">
             <SectionTitle>Horario Academico</SectionTitle>
@@ -105,7 +105,7 @@ const InformacionAcademica = () => {
         </div>
       </Section>
 
-      <Section bgBackground>
+      <Section id="calendario" bgBackground>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-0">
           <div className="flex items-center justify-center order-3 order-3 md:order-none">
             <Image
@@ -135,7 +135,7 @@ const InformacionAcademica = () => {
         </div>
       </Section>
 
-      <Section>
+      <Section id="reglamentos">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-0">
           <div className="flex flex-col gap-5 justify-center">
             <SectionTitle>Reglamento y Modalidad de graduación</SectionTitle>
@@ -149,7 +149,9 @@ const InformacionAcademica = () => {
               demandas del mercado laboral.
             </SectionText>
             <div className="flex">
-              <Button className="w-auto font-bold">Descargar</Button>
+              <DownloadButton
+                href={"/img/informacion-academica/calendario.jpg"}
+              />
             </div>
           </div>
           <div className="flex items-center w-full md:w-[20rem] mx-auto">

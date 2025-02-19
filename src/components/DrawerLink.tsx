@@ -2,9 +2,9 @@ import Link from "next/link";
 
 interface DrawerLinkProps {
   href: string;
+  onNavigate: (e: React.MouseEvent<HTMLAnchorElement, MouseEvent>) => void;
   children: React.ReactNode;
   className?: string;
-  onNavigate: () => void;
 }
 
 const DrawerLink: React.FC<DrawerLinkProps> = ({

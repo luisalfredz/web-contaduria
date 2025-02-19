@@ -19,7 +19,7 @@ const NoticiasComunicados = () => {
       <Banner title="Noticias y comunicados" />
 
       {/* Sección para Cursos */}
-      <Section>
+      <Section id="cursos">
         <div className="flex justify-between items-center mb-8">
           <SectionTitle className="text-3xl font-bold">Cursos</SectionTitle>
           {cursos.length > 8 && (
@@ -45,7 +45,7 @@ const NoticiasComunicados = () => {
       </Section>
 
       {/* Sección para Seminarios */}
-      <Section bgBackground>
+      <Section id="seminarios" bgBackground>
         <div className="flex justify-between items-center mb-8">
           <SectionTitle className="text-3xl font-bold">Seminarios</SectionTitle>
           {seminarios.length > 8 && (
@@ -71,7 +71,7 @@ const NoticiasComunicados = () => {
       </Section>
 
       {/* Sección para Seminarios */}
-      <Section>
+      <Section id="eventos">
         <div className="flex justify-between items-center mb-8">
           <SectionTitle className="text-3xl font-bold">Eventos</SectionTitle>
           {eventos.length > 8 && (
@@ -97,7 +97,7 @@ const NoticiasComunicados = () => {
       </Section>
 
       {/* Sección para convocatorias */}
-      <Section bgBackground>
+      <Section id="convocatorias" bgBackground>
         <div className="flex justify-between items-center mb-8">
           <SectionTitle className="text-3xl font-bold">
             Convocatorias
@@ -125,7 +125,7 @@ const NoticiasComunicados = () => {
       </Section>
 
       {/* Sección para comunicados */}
-      <Section>
+      <Section id="comunicados">
         <div className="flex justify-between items-center mb-8">
           <SectionTitle className="text-3xl font-bold">
             Comunicados

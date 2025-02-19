@@ -29,7 +29,7 @@ const AcercaDe = () => {
       <Banner title="Acerca de la Carrera" />
 
       {/* seccion para la historia */}
-      <Section>
+      <Section id="historia">
         <div className="grid grid-cols-1 lg:grid-cols-2">
           <div className="flex flex-col gap-5 justify-center">
             <SectionTitle>Histora de la carrera</SectionTitle>
@@ -93,7 +93,7 @@ const AcercaDe = () => {
       </Section>
 
       {/* Seccion para la mision vision y objetivos */}
-      <Section bgBackground>
+      <Section id="mision-vision" bgBackground>
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
           <motion.div
             whileHover={{ scale: 1.08 }}
@@ -165,7 +165,7 @@ const AcercaDe = () => {
       </Section>
 
       {/* Seccion para las autoridades */}
-      <Section>
+      <Section id="autoridades">
         <SectionTitle>Autoridades</SectionTitle>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mt-5">
           {autoridades.map((data, _index) => (
@@ -183,9 +183,7 @@ const AcercaDe = () => {
                 />
               </div>
               <CardHeader className="text-center">
-                <CardTitle className="text-xl font-bold">
-                  {data.name}
-                </CardTitle>
+                <CardTitle className="text-xl font-bold">{data.name}</CardTitle>
                 <CardDescription className="font-medium">
                   {data.position}
                 </CardDescription>
