@@ -127,11 +127,11 @@ const Footer = () => {
         <Separator className="my-8 bg-gray-800 dark:bg-gray-700" />
 
         <div className="text-center relative z-10">
-          <p className="text-muted-foreground">
+          <p className="text-muted-foreground text-sm">
             © Universidad Pública de El Alto {currentYear} - Todos los derechos
             reservados.
           </p>
-          <p className="text-muted-foreground">
+          <p className="text-muted-foreground text-sm">
             Desarrollado por{" "}
             <Link
               href={
