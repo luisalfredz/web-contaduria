@@ -3,6 +3,7 @@ import {
   Card,
   CardContent,
   CardDescription,
+  CardFooter,
   CardHeader,
   CardTitle,
 } from "./ui/card";
@@ -28,25 +29,15 @@ const NewsCard = ({ image, title, date }: NewsCardProps) => {
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
       </div>
-      <CardHeader className="relative -mt-20 z-10 pb-0 ">
-        <div className="p-4 bg-card rounded-t-lg">
-          <CardTitle className="text-xl font-bold text-gray-900 dark:text-white line-clamp-2">
-            {title}
-          </CardTitle>
-          <CardDescription className="flex items-center gap-1 text-gray-600 dark:text-gray-300 mt-2">
-            <CalendarIcon className="h-4 w-4" />
-            {dayjs(date).locale("es").format("D [de] MMMM [de] YYYY")}
-          </CardDescription>
-        </div>
+      <CardHeader className="mt-0">
+        <CardTitle className="uppercase text-lg line-clamp-2 cursor-pointer hover:underline">
+          {title}
+        </CardTitle>
+        <CardDescription className="flex gap-1 items-center">
+          <CalendarIcon className="h-4 w-4" />
+          {dayjs(date).locale("es").format("D [de] MMMM [de] YYYY")}
+        </CardDescription>
       </CardHeader>
-      <CardContent className=" pt-0">
-        <div className="flex justify-end p-4">
-          <Button size="sm">
-            Ver detalles
-            <ArrowRightIcon className="ml-2 h-4 w-4" />
-          </Button>
-        </div>
-      </CardContent>
     </Card>
   );
 };
