@@ -42,14 +42,58 @@ const historia = [
 ];
 
 const AcercaDe = () => {
+  // Variantes para animaciones de texto y contenido
+  const textVariants = {
+    hidden: { opacity: 0, y: 20 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: {
+        duration: 0.6,
+      },
+    },
+  };
+
+  // Variantes para animaciones de tarjetas
+  const cardVariants = {
+    hidden: { opacity: 0, scale: 0.8 },
+    visible: {
+      opacity: 1,
+      scale: 1,
+      transition: {
+        duration: 0.5,
+      },
+    },
+  };
+
+  // Variantes para el contenedor de autoridades
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.2,
+      },
+    },
+  };
+
   return (
     <>
       <Banner title="Acerca de la Carrera" />
 
       {/* seccion para la historia */}
       <Section id="historia">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-          <div className="flex flex-col gap-5 justify-center bg-background opacity-85">
+        <motion.div
+          className="grid grid-cols-1 lg:grid-cols-2 gap-5"
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ margin: "-100px" }}
+          variants={containerVariants}
+        >
+          <motion.div
+            className="flex flex-col gap-5 justify-center bg-background opacity-85"
+            variants={textVariants}
+          >
             <SectionTitle>Histora de la carrera</SectionTitle>
             <SectionText>
               <b>El Alto, 21 oct.-</b> Con la presencia del Rector de la
@@ -60,11 +104,11 @@ const AcercaDe = () => {
               aumentada dirigido al campo de salud.
             </SectionText>
             <SectionText>
-              “Felicitamos a la Dirección de Ingeniería de Sistemas, también a
+              "Felicitamos a la Dirección de Ingeniería de Sistemas, también a
               su Centro de Estudiantes. Nos sentimos orgullosos que nuestra UPEA
               muestre ante la sociedad sus producciones en ciencia y tecnología,
               su impacto social a nivel nacional e internacional es lo más
-              importante”, manifestó el Rector, Dr. Carlos Condori, al momento
+              importante", manifestó el Rector, Dr. Carlos Condori, al momento
               de ser entrevistado por los medios de comunicación
               institucionales.
             </SectionText>
@@ -76,42 +120,52 @@ const AcercaDe = () => {
             <SectionText>
               El Univ. Ramiro Nina, impulsor de proyectos de Ingeniería de
               Sistemas insistió en la utilidad que posee la máquina de control
-              numérico (plásticos). “Se pueden construir muchas cosas
+              numérico (plásticos). "Se pueden construir muchas cosas
               dependiendo la imaginación de cada persona, el trabajo se hizo
-              mediante el sistema arduino”, concluyó.
+              mediante el sistema arduino", concluyó.
             </SectionText>
-          </div>
-          <Carousel
-            plugins={[
-              Autoplay({
-                delay: 3000,
-              }),
-            ]}
-          >
-            <CarouselContent>
-              {historia.map((data, index) => (
-                <CarouselItem key={index} className="rounded-xl w-full">
-                  <Image
-                    src={data.urlImage}
-                    alt=""
-                    width={1000}
-                    height={3000}
-                    className="w-full h-[20rem] lg:h-[40rem] object-cover rounded-xl"
-                    priority
-                  />
-                </CarouselItem>
-              ))}
-            </CarouselContent>
-          </Carousel>
-        </div>
+          </motion.div>
+          <motion.div variants={cardVariants} className="w-full h-full">
+            <Carousel
+              plugins={[
+                Autoplay({
+                  delay: 3000,
+                }),
+              ]}
+              className="w-full h-full"
+            >
+              <CarouselContent>
+                {historia.map((data, index) => (
+                  <CarouselItem key={index} className="rounded-xl w-full">
+                    <Image
+                      src={data.urlImage}
+                      alt=""
+                      width={1000}
+                      height={3000}
+                      className="w-full h-[20rem] lg:h-[40rem] object-cover rounded-xl"
+                      priority
+                    />
+                  </CarouselItem>
+                ))}
+              </CarouselContent>
+            </Carousel>
+          </motion.div>
+        </motion.div>
       </Section>
 
       {/* Seccion para la mision vision y objetivos */}
       <Section id="mision-vision" bgBackground>
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <motion.div
+          className="grid grid-cols-1 lg:grid-cols-3 gap-5"
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ margin: "-100px" }}
+          variants={containerVariants}
+        >
           <motion.div
+            variants={cardVariants}
             whileHover={{ scale: 1.08 }}
-            className=" lg:my-auto lg:h-3/4 order-2 lg:order-none"
+            className="lg:my-auto lg:h-3/4 order-2 lg:order-none"
           >
             <Card className="h-full shadow-xl border-none opacity-90">
               <CardHeader>
@@ -130,10 +184,10 @@ const AcercaDe = () => {
             </Card>
           </motion.div>
 
-          <motion.div whileHover={{ scale: 1.08 }}>
+          <motion.div variants={cardVariants} whileHover={{ scale: 1.08 }}>
             <Card className="h-full shadow-xl bg-background lg:from-blue-950 lg:to-blue-900 border-none opacity-90">
               <CardHeader>
-                <CardTitle className=" flex">
+                <CardTitle className="flex">
                   <FlagIcon className="w-6 h-6 mr-2" /> Misión
                 </CardTitle>
               </CardHeader>
@@ -154,8 +208,9 @@ const AcercaDe = () => {
           </motion.div>
 
           <motion.div
+            variants={cardVariants}
             whileHover={{ scale: 1.08 }}
-            className=" lg:my-auto lg:h-3/4 order-3 lg:order-none"
+            className="lg:my-auto lg:h-3/4 order-3 lg:order-none"
           >
             <Card className="h-full shadow-xl border-none opacity-90">
               <CardHeader>
@@ -175,36 +230,50 @@ const AcercaDe = () => {
               </CardContent>
             </Card>
           </motion.div>
-        </div>
+        </motion.div>
       </Section>
 
       {/* Seccion para las autoridades */}
       <Section id="autoridades">
-        <SectionTitle>Autoridades</SectionTitle>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mt-5">
-          {autoridades.map((data, _index) => (
-            <Card
-              key={`autoridad-${_index}`}
-              className="overflow-hidden transition-all duration-300 hover:shadow-lg group opacity-90"
-            >
-              <div className="relative h-[25rem] overflow-hidden">
-                <Image
-                  src={data.photo}
-                  alt="Fotografía del Ing. William Roque Roque"
-                  width={500}
-                  height={300}
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                />
-              </div>
-              <CardHeader className="text-center">
-                <CardTitle className="text-xl font-bold">{data.name}</CardTitle>
-                <CardDescription className="font-medium">
-                  {data.position}
-                </CardDescription>
-              </CardHeader>
-            </Card>
-          ))}
-        </div>
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ margin: "-100px" }}
+          variants={containerVariants}
+        >
+          <motion.div variants={textVariants}>
+            <SectionTitle>Autoridades</SectionTitle>
+          </motion.div>
+          <motion.div className="grid grid-cols-1 md:grid-cols-3 gap-5 mt-5">
+            {autoridades.map((data, _index) => (
+              <motion.div
+                key={`autoridad-${_index}`}
+                variants={cardVariants}
+                whileHover={{ scale: 1.05 }}
+              >
+                <Card className="overflow-hidden transition-all duration-300 hover:shadow-lg group opacity-90">
+                  <div className="relative h-[25rem] overflow-hidden">
+                    <Image
+                      src={data.photo}
+                      alt="Fotografía del Ing. William Roque Roque"
+                      width={500}
+                      height={300}
+                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                  </div>
+                  <CardHeader className="text-center">
+                    <CardTitle className="text-xl font-bold">
+                      {data.name}
+                    </CardTitle>
+                    <CardDescription className="font-medium">
+                      {data.position}
+                    </CardDescription>
+                  </CardHeader>
+                </Card>
+              </motion.div>
+            ))}
+          </motion.div>
+        </motion.div>
       </Section>
     </>
   );
