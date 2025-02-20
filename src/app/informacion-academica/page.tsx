@@ -84,7 +84,7 @@ const InformacionAcademica = () => {
 
       <Section id="horarios">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-0">
-          <div className="flex flex-col gap-5 justify-center">
+          <div className="flex flex-col gap-5 justify-center bg-background opacity-85">
             <SectionTitle>Horario Academico</SectionTitle>
             <SectionText>
               El plan de estudio de la carrera ofrece una sólida formación en
@@ -137,7 +137,7 @@ const InformacionAcademica = () => {
 
       <Section id="reglamentos">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-0">
-          <div className="flex flex-col gap-5 justify-center">
+          <div className="flex flex-col gap-5 justify-center bg-background opacity-85">
             <SectionTitle>Reglamento y Modalidad de graduación</SectionTitle>
             <SectionText>
               El plan de estudio de la carrera ofrece una sólida formación en

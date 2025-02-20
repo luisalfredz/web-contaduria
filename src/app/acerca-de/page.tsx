@@ -49,7 +49,7 @@ const AcercaDe = () => {
       {/* seccion para la historia */}
       <Section id="historia">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-          <div className="flex flex-col gap-5 justify-center">
+          <div className="flex flex-col gap-5 justify-center bg-background opacity-85">
             <SectionTitle>Histora de la carrera</SectionTitle>
             <SectionText>
               <b>El Alto, 21 oct.-</b> Con la presencia del Rector de la
