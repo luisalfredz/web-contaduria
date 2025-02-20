@@ -4,6 +4,7 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import { ThemeProvider } from "@/components/theme-provider";
 import ParticlesBackground from "@/components/Particles";
+import ScrollToTop from "@/components/ScrollTop";
 
 export const metadata: Metadata = {
   title: process.env.APP_NAME,
@@ -30,6 +31,7 @@ export default function RootLayout({
             <main className="w-full">{children}</main>
             <Footer />
           </div>
+          <ScrollToTop />
         </ThemeProvider>
       </body>
     </html>
