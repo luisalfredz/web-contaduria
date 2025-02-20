@@ -5,7 +5,7 @@ import { CircleAlert } from "lucide-react";
 
 const NotFoundPage = () => {
   return (
-    <div className="flex flex-col items-center justify-center min-h-screen bg-gradient-to-b from-white to-gray-50 dark:from-gray-900 dark:to-gray-800 px-4">
+    <div className="flex flex-col items-center justify-center min-h-screen px-4">
       <div className="flex flex-col items-center space-y-6 max-w-md text-center">
         <CircleAlert className="w-16 h-16 text-yellow-500 dark:text-yellow-400" />
 
@@ -23,8 +23,6 @@ const NotFoundPage = () => {
 
         <Button
           asChild
-          className="mt-8 px-8 py-6 text-lg shadow-lg hover:shadow-xl transition-all duration-300"
-          variant="default"
         >
           <Link href="/">Volver al inicio</Link>
         </Button>
