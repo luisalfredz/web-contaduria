@@ -57,7 +57,7 @@ const Banner = ({ title }: BannerProps) => {
     <div className="pt-16">
       <div
         ref={ref}
-        className="h-[50vh] lg:h-[80vh] bg-[url(/_5.jpg)] bg-cover bg-center"
+        className="h-[50vh] lg:h-[100vh] bg-[url(/_5.jpg)] bg-cover bg-center"
       >
         <div className="h-full inset-0 bg-black/55 flex">
           <div className="container mx-auto my-auto lg:px-4">
