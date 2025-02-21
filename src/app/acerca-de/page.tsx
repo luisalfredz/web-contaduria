@@ -14,14 +14,12 @@ import {
   Carousel,
   CarouselContent,
   CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
 } from "@/components/ui/carousel";
 import { motion } from "motion/react";
 import Autoplay from "embla-carousel-autoplay";
 import Image from "next/image";
 import { EyeIcon, FlagIcon, TargetIcon } from "lucide-react";
-import { autoridades } from "@/mocks/autoridades";
+import { useInstitutionData } from "@/hooks/useInstitutionData";
 
 const historia = [
   {
@@ -42,6 +40,8 @@ const historia = [
 ];
 
 const AcercaDe = () => {
+  const { institionData } = useInstitutionData();
+
   // Variantes para animaciones de texto y contenido
   const textVariants = {
     hidden: { opacity: 0, y: 20 },
@@ -95,35 +95,7 @@ const AcercaDe = () => {
             variants={textVariants}
           >
             <SectionTitle>Histora de la carrera</SectionTitle>
-            <SectionText>
-              <b>El Alto, 21 oct.-</b> Con la presencia del Rector de la
-              Universidad Pública de El Alto (UPEA), Dr. Carlos Condori la
-              Carrera de Ingeniería de Sistemas expuso ante los medios de
-              comunicación diferentes innovaciones, una mano robótica, traductor
-              del alfabeto dactilológico y una poderosa aplicación de realidad
-              aumentada dirigido al campo de salud.
-            </SectionText>
-            <SectionText>
-              "Felicitamos a la Dirección de Ingeniería de Sistemas, también a
-              su Centro de Estudiantes. Nos sentimos orgullosos que nuestra UPEA
-              muestre ante la sociedad sus producciones en ciencia y tecnología,
-              su impacto social a nivel nacional e internacional es lo más
-              importante", manifestó el Rector, Dr. Carlos Condori, al momento
-              de ser entrevistado por los medios de comunicación
-              institucionales.
-            </SectionText>
-            <SectionText>
-              Por su parte, el Ing. David Mamani, Director de Carrera dijo que
-              Ingeniería de Sistemas posee dos menciones, Informática y
-              Comunicaciones, Gestión y Producción (impresiones 3D y robots).
-            </SectionText>
-            <SectionText>
-              El Univ. Ramiro Nina, impulsor de proyectos de Ingeniería de
-              Sistemas insistió en la utilidad que posee la máquina de control
-              numérico (plásticos). "Se pueden construir muchas cosas
-              dependiendo la imaginación de cada persona, el trabajo se hizo
-              mediante el sistema arduino", concluyó.
-            </SectionText>
+            <SectionText>{institionData?.institucion_historia}</SectionText>
           </motion.div>
           <motion.div variants={cardVariants} className="w-full h-full">
             <Carousel
@@ -174,12 +146,7 @@ const AcercaDe = () => {
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <SectionText>
-                  Lograr una carrera con excelencia académica, a través de la
-                  investigación e innovación en el campo de la tecnología
-                  informática y gestión producción, con amplios conocimientos en
-                  el área.
-                </SectionText>
+                <SectionText>{institionData?.institucion_vision}</SectionText>
               </CardContent>
             </Card>
           </motion.div>
@@ -192,17 +159,7 @@ const AcercaDe = () => {
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <SectionText>
-                  Formar profesionales íntegros y emprendedores altamente
-                  competitivos de excelente nivel académico en pre-grado y
-                  post-grado, con amplio conocimiento científico y tecnológico,
-                  capaces de resolver problemas con soluciones ingenieriles en
-                  todas las áreas, a través de un trabajo interdisciplinario en
-                  el ámbito de sus competencias, mediante programas académicos
-                  actualizados, proyectos de investigación e interacción social
-                  con identidad pluricultural, para responder a las necesidades
-                  actuales y futuras de nuestra sociedad en el área productiva
-                </SectionText>
+                <SectionText>{institionData?.institucion_mision}</SectionText>
               </CardContent>
             </Card>
           </motion.div>
@@ -220,12 +177,7 @@ const AcercaDe = () => {
               </CardHeader>
               <CardContent>
                 <SectionText>
-                  Formar Ingenieros de Sistemas en las áreas de: informática
-                  comunicaciones Y gestión Y Y producción, capaces de
-                  desarrollar sistemas tecnológicos adecuados para solucionar la
-                  problemática planteada en las empresas e instituciones,
-                  contando con una formación integral en las áreas de sistemas,
-                  redes de comunicaciones y un manejo de modernas y eficaces
+                  {institionData?.institucion_objetivos}
                 </SectionText>
               </CardContent>
             </Card>
@@ -245,7 +197,7 @@ const AcercaDe = () => {
             <SectionTitle>Autoridades</SectionTitle>
           </motion.div>
           <motion.div className="grid grid-cols-1 md:grid-cols-3 gap-5 mt-5">
-            {autoridades.map((data, _index) => (
+            {institionData?.autoridad.map((data, _index) => (
               <motion.div
                 key={`autoridad-${_index}`}
                 variants={cardVariants}
@@ -253,9 +205,9 @@ const AcercaDe = () => {
               >
                 <Card className="overflow-hidden transition-all duration-300 hover:shadow-lg group opacity-90">
                   <div className="relative h-[25rem] overflow-hidden">
-                    <Image
-                      src={data.photo}
-                      alt="Fotografía del Ing. William Roque Roque"
+                    <img
+                      src={`${process.env.NEXT_PUBLIC_API_URL}/InstitucionUpea/Autoridad/${data.foto_autoridad}`}
+                      alt={`Fotografía del ${data.nombre_autoridad}`}
                       width={500}
                       height={300}
                       className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
@@ -263,10 +215,10 @@ const AcercaDe = () => {
                   </div>
                   <CardHeader className="text-center">
                     <CardTitle className="text-xl font-bold">
-                      {data.name}
+                      {data.nombre_autoridad}
                     </CardTitle>
                     <CardDescription className="font-medium">
-                      {data.position}
+                      {data.cargo_autoridad}
                     </CardDescription>
                   </CardHeader>
                 </Card>

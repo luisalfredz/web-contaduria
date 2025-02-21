@@ -4,7 +4,7 @@ import PdfPreviewer from "@/components/PdfPreviewer";
 import Section from "@/components/Section";
 import SectionText from "@/components/SectionText";
 import SectionTitle from "@/components/SectionTitle";
-import { Button, buttonVariants } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 import {
   Card,
   CardContent,
@@ -12,49 +12,20 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { recursosVirtuales } from "../../mocks/recursos-virtuales";
 import Link from "next/link";
 import Image from "next/image";
 import DownloadButton from "@/components/DownloadButton";
 import { ArrowRightIcon } from "lucide-react";
 import { motion } from "motion/react";
-import {
-  getInstitucion,
-  getLinksExternos,
-  Institution,
-  LinksExternos,
-} from "@/services/data";
-import { useEffect, useState } from "react";
+import { useExternalLinks } from "@/hooks/useExternalLinks";
+import { useAcademicData } from "@/hooks/useAcademicData";
 
 const InformacionAcademica = () => {
-  const [data, setData] = useState<Institution>();
-  const [externalLinks, setExternalLinks] = useState<LinksExternos[] | null>(
-    null
-  );
-
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const result = await getInstitucion();
-        console.log("data...", result);
-        setData(result); // Uncomment if you want to use the state
-      } catch (error) {
-        console.error("Error in useEffect:", error);
-      }
-    };
-    const fetchLinks = async () => {
-      try {
-        const result = await getLinksExternos();
-        console.log("data...", result);
-        setExternalLinks(result); // Uncomment if you want to use the state
-      } catch (error) {
-        console.error("Error in useEffect:", error);
-      }
-    };
-
-    fetchLinks();
-    fetchData();
-  }, []);
+  const { links: externalLinks, error: linksError } = useExternalLinks();
+  const {
+    academicData: { horario, calendario, planEstudio },
+    error: academicError,
+  } = useAcademicData();
 
   // Variantes para animaciones de contenedores
   const containerVariants = {
@@ -90,7 +61,6 @@ const InformacionAcademica = () => {
       },
     },
   };
-
   return (
     <>
       <Banner title="Información Academica" />
@@ -118,7 +88,7 @@ const InformacionAcademica = () => {
                 <CardContent className="px-0">
                   <div className="relative overflow-hidden rounded-md h-48 flex">
                     <img
-                      src={`https://serviciopagina.upea.bo/InstitucionUpea/LinksExternos/${data.ei_imagen}`}
+                      src={`${process.env.NEXT_PUBLIC_API_URL}/InstitucionUpea/LinksExternos/${data.ei_imagen}`}
                       alt={`Logo de ${data.ei_tipo}`}
                       className="object-contain transition-transform duration-300 hover:scale-105 m-auto"
                     />
@@ -152,13 +122,21 @@ const InformacionAcademica = () => {
             className="w-full md:w-[20rem] mx-auto order-3 md:order-none"
             whileHover={{ scale: 1.02 }}
           >
-            <PdfPreviewer url="/img/informacion-academica/plan-academico.pdf" />
+            <PdfPreviewer
+              url={
+                planEstudio
+                  ? `${process.env.NEXT_PUBLIC_API_URL}/Gaceta/${planEstudio.gaceta_documento}`
+                  : "/img/informacion-academica/plan-academico.pdf"
+              }
+            />
           </motion.div>
           <motion.div
             className="flex flex-col gap-5 justify-center"
             variants={sectionVariants}
           >
-            <SectionTitle>Plan de Estudios</SectionTitle>
+            <SectionTitle>
+              {planEstudio ? planEstudio.gaceta_titulo : "Plan de Estudios"}
+            </SectionTitle>
             <SectionText>
               El plan de estudio de la carrera ofrece una sólida formación en
               las áreas fundamentales de la disciplina, así como opciones de
@@ -170,7 +148,11 @@ const InformacionAcademica = () => {
             </SectionText>
             <motion.div className="flex" whileHover={{ scale: 1.05 }}>
               <DownloadButton
-                href={"/img/informacion-academica/plan-academico.pdf"}
+                href={
+                  planEstudio
+                    ? `${process.env.NEXT_PUBLIC_API_URL}/Gaceta/${planEstudio.gaceta_documento}`
+                    : "/img/informacion-academica/plan-academico.pdf"
+                }
               />
             </motion.div>
           </motion.div>
@@ -189,7 +171,9 @@ const InformacionAcademica = () => {
             className="flex flex-col gap-5 justify-center bg-background opacity-85"
             variants={sectionVariants}
           >
-            <SectionTitle>Horario Academico</SectionTitle>
+            <SectionTitle>
+              {horario ? horario.gaceta_titulo : "Horario Academico"}
+            </SectionTitle>
             <SectionText>
               El plan de estudio de la carrera ofrece una sólida formación en
               las áreas fundamentales de la disciplina, así como opciones de
@@ -200,14 +184,26 @@ const InformacionAcademica = () => {
               demandas del mercado laboral.
             </SectionText>
             <motion.div className="flex" whileHover={{ scale: 1.05 }}>
-              <DownloadButton href={"/img/informacion-academica/horario.pdf"} />
+              <DownloadButton
+                href={
+                  horario
+                    ? `${process.env.NEXT_PUBLIC_API_URL}/Gaceta/${horario.gaceta_documento}`
+                    : "/img/informacion-academica/horario.pdf"
+                }
+              />
             </motion.div>
           </motion.div>
           <motion.div
             className="w-full md:w-[20rem] mx-auto"
             whileHover={{ scale: 1.02 }}
           >
-            <PdfPreviewer url="/img/informacion-academica/horario.pdf" />
+            <PdfPreviewer
+              url={
+                horario
+                  ? `${process.env.NEXT_PUBLIC_API_URL}/Gaceta/${horario.gaceta_documento}`
+                  : "/img/informacion-academica/horario.pdf"
+              }
+            />
           </motion.div>
         </motion.div>
       </Section>
@@ -235,7 +231,9 @@ const InformacionAcademica = () => {
             className="flex flex-col gap-5 justify-center"
             variants={sectionVariants}
           >
-            <SectionTitle>Calendario academico</SectionTitle>
+            <SectionTitle>
+              {calendario ? calendario.gaceta_titulo : "Calendario academico"}
+            </SectionTitle>
             <SectionText>
               El calendario académico de la Universidad Pública de El Alto está
               diseñado para ofrecer a los estudiantes una estructura clara de
@@ -247,7 +245,11 @@ const InformacionAcademica = () => {
             </SectionText>
             <motion.div className="flex" whileHover={{ scale: 1.05 }}>
               <DownloadButton
-                href={"/img/informacion-academica/calendario.jpg"}
+                href={
+                  calendario
+                    ? `${process.env.NEXT_PUBLIC_API_URL}/Gaceta/${calendario?.gaceta_documento}`
+                    : "/img/informacion-academica/calendario.jpg"
+                }
               />
             </motion.div>
           </motion.div>

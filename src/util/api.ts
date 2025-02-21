@@ -1,0 +1,50 @@
+import { AcademicGazette } from "@/types/academicGazette";
+import { ExternalLink } from "@/types/externalLinks";
+import { Institution } from "@/types/institution";
+
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL;
+const INSTITUTION_ID = process.env.NEXT_PUBLIC_ID_INSTITUCION;
+
+class ApiError extends Error {
+  constructor(public status: number, message: string) {
+    super(message);
+    this.name = "ApiError";
+  }
+}
+
+async function fetchApi<T>(endpoint: string): Promise<T> {
+  try {
+    const response = await fetch(`${API_BASE_URL}/api/${endpoint}`);
+
+    if (!response.ok) {
+      throw new ApiError(
+        response.status,
+        `API request failed: ${response.statusText}`
+      );
+    }
+
+    const data = await response.json();
+    if (endpoint === `InstitucionUPEA/${INSTITUTION_ID}`) return data.Descripcion;
+    return data;
+  } catch (error) {
+    if (error instanceof ApiError) {
+      throw error;
+    }
+    throw new Error(
+      `Failed to fetch data: ${
+        error instanceof Error ? error.message : "Unknown error"
+      }`
+    );
+  }
+}
+
+export const institutionApi = {
+  getInstitution: () =>
+    fetchApi<Institution>(`InstitucionUPEA/${INSTITUTION_ID}`),
+
+  getExternalLinks: () =>
+    fetchApi<ExternalLink[]>(`linksIntExtAll/${INSTITUTION_ID}`),
+
+  getAcademicGazette: () =>
+    fetchApi<AcademicGazette[]>(`gacetaunivAll/${INSTITUTION_ID}`),
+};
