@@ -18,8 +18,44 @@ import Image from "next/image";
 import DownloadButton from "@/components/DownloadButton";
 import { ArrowRightIcon } from "lucide-react";
 import { motion } from "motion/react";
+import {
+  getInstitucion,
+  getLinksExternos,
+  Institution,
+  LinksExternos,
+} from "@/services/data";
+import { useEffect, useState } from "react";
 
 const InformacionAcademica = () => {
+  const [data, setData] = useState<Institution>();
+  const [externalLinks, setExternalLinks] = useState<LinksExternos[] | null>(
+    null
+  );
+
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const result = await getInstitucion();
+        console.log("data...", result);
+        setData(result); // Uncomment if you want to use the state
+      } catch (error) {
+        console.error("Error in useEffect:", error);
+      }
+    };
+    const fetchLinks = async () => {
+      try {
+        const result = await getLinksExternos();
+        console.log("data...", result);
+        setExternalLinks(result); // Uncomment if you want to use the state
+      } catch (error) {
+        console.error("Error in useEffect:", error);
+      }
+    };
+
+    fetchLinks();
+    fetchData();
+  }, []);
+
   // Variantes para animaciones de contenedores
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -66,30 +102,31 @@ const InformacionAcademica = () => {
           whileInView="visible"
           viewport={{ margin: "-100px" }}
         >
-          {recursosVirtuales.map((data) => (
+          {externalLinks?.map((data) => (
             <motion.div
-              key={`recurso-${data.id}`}
+              key={`recurso-${data.ei_id}`}
               variants={cardVariants}
               whileHover={{ scale: 1.02 }}
               className="flex-grow basis-[300px] max-w-sm"
             >
               <Card className="mx-auto transition-shadow duration-300 hover:shadow-lg opacity-80">
                 <CardHeader className="pb-1">
-                  <CardTitle className="text-center">{data.name}</CardTitle>
+                  <CardTitle className="text-center">
+                    {data.ei_nombre}
+                  </CardTitle>
                 </CardHeader>
-                <CardContent className="py-0 px-1">
-                  <div className="relative overflow-hidden rounded-md h-48">
-                    <Image
-                      src={data.logo}
-                      alt={`Logo de ${data.name}`}
-                      fill
-                      className="object-contain transition-transform duration-300 hover:scale-105"
+                <CardContent className="px-0">
+                  <div className="relative overflow-hidden rounded-md h-48 flex">
+                    <img
+                      src={`https://serviciopagina.upea.bo/InstitucionUpea/LinksExternos/${data.ei_imagen}`}
+                      alt={`Logo de ${data.ei_tipo}`}
+                      className="object-contain transition-transform duration-300 hover:scale-105 m-auto"
                     />
                   </div>
                 </CardContent>
                 <CardFooter className="flex justify-center">
                   <Link
-                    href={data.url}
+                    href={data.ei_link}
                     className={buttonVariants({ className: "font-bold" })}
                     target="_blank"
                   >
