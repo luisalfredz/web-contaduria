@@ -207,7 +207,7 @@ const Navbar = () => {
                     {createSectionLink(
                       "/noticias-comunicados",
                       "cursos",
-                      "Curso"
+                      "Cursos"
                     )}
                   </MenubarItem>
                   <MenubarItem>

@@ -1,0 +1,40 @@
+import { Course } from "@/types/courses";
+import { institutionApi } from "@/util/api";
+import { useState, useEffect } from "react";
+
+export const useCoursesSeminars = () => {
+  const [courses, setCourses] = useState<Course[]>();
+  const [seminars, setSeminars] = useState<Course[]>();
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    const fetchCourses = async () => {
+      try {
+        const result = await institutionApi.getCourses();
+        console.log("cursos", result);
+        setCourses(
+          result.filter(
+            (data) =>
+              data.tipo_curso_otro &&
+              data.tipo_curso_otro.tipo_conv_curso_nombre === "CURSOS"
+          )
+        );
+
+        setSeminars(
+          result.filter(
+            (data) =>
+              data.tipo_curso_otro &&
+              data.tipo_curso_otro.tipo_conv_curso_nombre === "SEMINARIOS"
+          )
+        );
+      } catch (error) {
+        setError("Error al cargar los cursos y seminarios");
+        console.error("Error fetching:", error);
+      }
+    };
+
+    fetchCourses();
+  }, []);
+
+  return { courses, seminars, error };
+};

@@ -1,10 +1,14 @@
 import { AcademicGazette } from "@/types/academicGazette";
+import { Call } from "@/types/calls";
+import { Course } from "@/types/courses";
+import { Event } from "@/types/event";
 import { ExternalLink } from "@/types/externalLinks";
 import { Institution } from "@/types/institution";
 import { Video } from "@/types/videos";
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL;
-const INSTITUTION_ID = process.env.NEXT_PUBLIC_ID_INSTITUCION;
+const INSTITUTION_ID = process.env.NEXT_PUBLIC_INSTITUCION_ID;
+const CARRERA_ID = process.env.NEXT_PUBLIC_CARRERA_ID;
 
 class ApiError extends Error {
   constructor(public status: number, message: string) {
@@ -25,7 +29,8 @@ async function fetchApi<T>(endpoint: string): Promise<T> {
     }
 
     const data = await response.json();
-    if (endpoint === `InstitucionUPEA/${INSTITUTION_ID}`) return data.Descripcion;
+    if (endpoint === `InstitucionUPEA/${INSTITUTION_ID}`)
+      return data.Descripcion;
     return data;
   } catch (error) {
     if (error instanceof ApiError) {
@@ -49,6 +54,12 @@ export const institutionApi = {
   getAcademicGazette: () =>
     fetchApi<AcademicGazette[]>(`gacetaunivAll/${INSTITUTION_ID}`),
 
-  getVideos: () =>
-    fetchApi<Video[]>(`VideosAll/${INSTITUTION_ID}`),
+  getVideos: () => fetchApi<Video[]>(`VideosAll/${INSTITUTION_ID}`),
+
+  getCourses: () => fetchApi<Course[]>(`cursosAll/${CARRERA_ID}`),
+
+  getEvents: () => fetchApi<Event[]>(`eventoAll/${INSTITUTION_ID}`),
+
+  // peticion para convocatorias
+  getCalls: () => fetchApi<Call[]>(`convocatoriasAll/${CARRERA_ID}`),
 };

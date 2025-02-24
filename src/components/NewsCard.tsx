@@ -10,9 +10,9 @@ interface NewsCardProps {
 }
 const NewsCard = ({ image, title, date }: NewsCardProps) => {
   return (
-    <Card className="overflow-hidden transition-all duration-300 hover:shadow-xl group opacity-90">
+    <Card className="overflow-hidden transition-all duration-300 hover:shadow-xl group opacity-90 h-full">
       <div className="relative h-64 overflow-hidden">
-        <Image
+        <img
           src={image}
           alt={title}
           width={500}

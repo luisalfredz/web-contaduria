@@ -14,8 +14,14 @@ import {
   eventos,
   seminarios,
 } from "@/mocks/noticiasData";
+import { useCoursesSeminars } from "@/hooks/useCoursesSeminars";
+import { useEvents } from "@/hooks/useEvents";
+import { useCalls } from "@/hooks/useCalls";
 
 const NoticiasComunicados = () => {
+  const { courses, seminars } = useCoursesSeminars();
+  const { events } = useEvents();
+  const { calls } = useCalls(); //convocatorias
   // Variantes para los contenedores de sección
   const sectionVariants = {
     hidden: { opacity: 0 },
@@ -68,7 +74,7 @@ const NoticiasComunicados = () => {
             variants={headerVariants}
           >
             <SectionTitle className="text-3xl font-bold">Cursos</SectionTitle>
-            {cursos.length > 8 && (
+            {courses && courses.length > 8 && (
               <CustomLink
                 href={"/noticias-comunicados/cursos/"}
                 className="group flex items-center text-primary hover:text-primary/80 transition-colors"
@@ -79,19 +85,20 @@ const NoticiasComunicados = () => {
             )}
           </motion.div>
           <motion.div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {cursos.slice(0, 8).map((data, _index) => (
-              <motion.div
-                key={`cursos-${_index}`}
-                variants={cardVariants}
-                whileHover={{ scale: 1.03 }}
-              >
-                <NewsCard
-                  image={data.image}
-                  title={data.title}
-                  date={data.startDate}
-                />
-              </motion.div>
-            ))}
+            {courses &&
+              courses.slice(0, 8).map((data, _index) => (
+                <motion.div
+                  key={`cursos-${_index}`}
+                  variants={cardVariants}
+                  whileHover={{ scale: 1.03 }}
+                >
+                  <NewsCard
+                    image={`${process.env.NEXT_PUBLIC_API_URL}/Cursos/${data.det_img_portada}`}
+                    title={data.det_titulo}
+                    date={data.det_fecha_ini}
+                  />
+                </motion.div>
+              ))}
           </motion.div>
         </motion.div>
       </Section>
@@ -111,7 +118,7 @@ const NoticiasComunicados = () => {
             <SectionTitle className="text-3xl font-bold">
               Seminarios
             </SectionTitle>
-            {seminarios.length > 8 && (
+            {seminars && seminars.length > 8 && (
               <CustomLink
                 href={"/noticias-comunicados/seminarios/"}
                 className="group flex items-center text-primary hover:text-primary/80 transition-colors"
@@ -122,19 +129,20 @@ const NoticiasComunicados = () => {
             )}
           </motion.div>
           <motion.div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {seminarios.slice(0, 8).map((data, _index) => (
-              <motion.div
-                key={`seminarios-${_index}`}
-                variants={cardVariants}
-                whileHover={{ scale: 1.03 }}
-              >
-                <NewsCard
-                  image={data.image}
-                  title={data.title}
-                  date={data.startDate}
-                />
-              </motion.div>
-            ))}
+            {seminars &&
+              seminars.slice(0, 8).map((data, _index) => (
+                <motion.div
+                  key={`seminarios-${_index}`}
+                  variants={cardVariants}
+                  whileHover={{ scale: 1.03 }}
+                >
+                  <NewsCard
+                    image={`${process.env.NEXT_PUBLIC_API_URL}/Cursos/${data.det_img_portada}`}
+                    title={data.det_titulo}
+                    date={data.det_fecha_ini}
+                  />
+                </motion.div>
+              ))}
           </motion.div>
         </motion.div>
       </Section>
@@ -152,7 +160,7 @@ const NoticiasComunicados = () => {
             variants={headerVariants}
           >
             <SectionTitle className="text-3xl font-bold">Eventos</SectionTitle>
-            {eventos.length > 8 && (
+            {events && events.length > 8 && (
               <CustomLink
                 href={"/noticias-comunicados/eventos"}
                 className="group flex items-center text-primary hover:text-primary/80 transition-colors"
@@ -163,19 +171,20 @@ const NoticiasComunicados = () => {
             )}
           </motion.div>
           <motion.div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 md:gap-6">
-            {eventos.slice(0, 8).map((data, _index) => (
-              <motion.div
-                key={`eventos-${_index}`}
-                variants={cardVariants}
-                whileHover={{ scale: 1.03 }}
-              >
-                <NewsCard
-                  image={data.image}
-                  title={data.title}
-                  date={data.startDate}
-                />
-              </motion.div>
-            ))}
+            {events &&
+              events.slice(0, 8).map((data, _index) => (
+                <motion.div
+                  key={`eventos-${_index}`}
+                  variants={cardVariants}
+                  whileHover={{ scale: 1.03 }}
+                >
+                  <NewsCard
+                    image={`${process.env.NEXT_PUBLIC_API_URL}/Eventos/${data.evento_imagen}`}
+                    title={data.evento_titulo}
+                    date={data.evento_fecha}
+                  />
+                </motion.div>
+              ))}
           </motion.div>
         </motion.div>
       </Section>
@@ -195,7 +204,7 @@ const NoticiasComunicados = () => {
             <SectionTitle className="text-3xl font-bold">
               Convocatorias
             </SectionTitle>
-            {convocatorias.length > 8 && (
+            {calls && calls.length > 8 && (
               <CustomLink
                 href={"/noticias-comunicados/convocatorias"}
                 className="group flex items-center text-primary hover:text-primary/80 transition-colors"
@@ -206,19 +215,20 @@ const NoticiasComunicados = () => {
             )}
           </motion.div>
           <motion.div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {convocatorias.slice(0, 8).map((data, _index) => (
-              <motion.div
-                key={`convocatoria-${_index}`}
-                variants={cardVariants}
-                whileHover={{ scale: 1.03 }}
-              >
-                <NewsCard
-                  image={data.image}
-                  title={data.title}
-                  date={data.startDate}
-                />
-              </motion.div>
-            ))}
+            {calls &&
+              calls.slice(0, 8).map((data, _index) => (
+                <motion.div
+                  key={`convocatoria-${_index}`}
+                  variants={cardVariants}
+                  whileHover={{ scale: 1.03 }}
+                >
+                  <NewsCard
+                    image={`${process.env.NEXT_PUBLIC_API_URL}/Convocatorias/${data.con_foto_portada}`}
+                    title={data.con_titulo}
+                    date={data.con_fecha_inicio}
+                  />
+                </motion.div>
+              ))}
           </motion.div>
         </motion.div>
       </Section>
