@@ -1,15 +1,7 @@
 import Image from "next/image";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "./ui/card";
-import { ArrowRightIcon, CalendarIcon } from "lucide-react";
+import { Card, CardDescription, CardHeader, CardTitle } from "./ui/card";
+import { CalendarIcon } from "lucide-react";
 import dayjs from "dayjs";
-import { Button } from "./ui/button";
 
 interface NewsCardProps {
   image: string;

@@ -1,3 +1,4 @@
+'use client'
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 
@@ -9,25 +10,6 @@ const Banner = ({ title }: BannerProps) => {
   const ref = useRef(null);
   const isInView = useInView(ref, { amount: 0.5 });
   const titleArray = title.split("");
-
-  const container = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.05,
-        delayChildren: 0.5,
-      },
-    },
-  };
-
-  const child = {
-    hidden: { opacity: 0, y: 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-    },
-  };
 
   const repeatAnimation = {
     hidden: { opacity: 0 },

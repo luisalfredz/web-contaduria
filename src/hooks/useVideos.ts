@@ -1,4 +1,3 @@
-import { Institution } from "@/types/institution";
 import { Video } from "@/types/videos";
 import { institutionApi } from "@/util/api";
 import { useState, useEffect } from "react";

@@ -21,10 +21,9 @@ import { useExternalLinks } from "@/hooks/useExternalLinks";
 import { useAcademicData } from "@/hooks/useAcademicData";
 
 const InformacionAcademica = () => {
-  const { links: externalLinks, error: linksError } = useExternalLinks();
+  const { links: externalLinks } = useExternalLinks();
   const {
-    academicData: { horario, calendario, planEstudio },
-    error: academicError,
+    academicData: { horario, calendario, planEstudio }
   } = useAcademicData();
 
   // Variantes para animaciones de contenedores
