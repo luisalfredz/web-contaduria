@@ -58,7 +58,7 @@ const Banner = ({ title }: BannerProps) => {
       >
         {/* Etiqueta de acreditación */}
 
-        <div className="absolute top-4 right-4 z-20 top-20 bg-yellow-600 text-white py-3 px-4 rounded-lg shadow-lg flex items-center space-x-2 cursor-default">
+        <div className="absolute top-4 right-4 z-20 top-20 bg-yellow-600 text-white py-3 px-4 rounded-lg shadow-lg flex items-center space-x-2 cursor-default mt-20">
           <Award className="w-5 h-5" />
           <span className="font-bold text-sm md:text-base">
             ACREDITADO POR CEUB
