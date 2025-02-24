@@ -1,6 +1,7 @@
 import { AcademicGazette } from "@/types/academicGazette";
 import { ExternalLink } from "@/types/externalLinks";
 import { Institution } from "@/types/institution";
+import { Video } from "@/types/videos";
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL;
 const INSTITUTION_ID = process.env.NEXT_PUBLIC_ID_INSTITUCION;
@@ -47,4 +48,7 @@ export const institutionApi = {
 
   getAcademicGazette: () =>
     fetchApi<AcademicGazette[]>(`gacetaunivAll/${INSTITUTION_ID}`),
+
+  getVideos: () =>
+    fetchApi<Video[]>(`VideosAll/${INSTITUTION_ID}`),
 };

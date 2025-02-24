@@ -1,12 +1,8 @@
 "use client";
 import Banner from "@/components/Banner";
 import Section from "@/components/Section";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardTitle,
-} from "@/components/ui/card";
+import { Card, CardDescription, CardTitle } from "@/components/ui/card";
+import { useVideos } from "@/hooks/useVideos";
 import {
   Code2,
   BookOpen,
@@ -19,8 +15,12 @@ import {
   Github,
 } from "lucide-react";
 import { motion } from "motion/react";
+import CardVideo from "@/components/CardVideo";
+import SectionTitle from "@/components/SectionTitle";
 
 const Home = () => {
+  const { videos } = useVideos();
+
   // Animation variants
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -65,31 +65,6 @@ const Home = () => {
     },
   };
 
-  // Datos de ejemplo para videos
-  const videos = [
-    {
-      id: 1,
-      title: "Inauguración del Laboratorio de IA",
-      thumbnail: "/api/placeholder/400/225",
-      duration: "5:30",
-      date: "2024-02-15",
-    },
-    {
-      id: 2,
-      title: "Feria de Proyectos 2024",
-      thumbnail: "/api/placeholder/400/225",
-      duration: "8:45",
-      date: "2024-01-20",
-    },
-    {
-      id: 3,
-      title: "Charla: El futuro de la Programación",
-      thumbnail: "/api/placeholder/400/225",
-      duration: "15:20",
-      date: "2024-01-10",
-    },
-  ];
-
   // Datos de ejemplo para proyectos/documentos
   const projects = [
     {
@@ -133,12 +108,11 @@ const Home = () => {
           viewport={{ margin: "-100px" }}
           variants={containerVariants}
         >
-          <motion.h2
-            variants={itemVariants}
-            className="text-3xl font-bold mb-4"
-          >
-            Forma tu futuro en el mundo digital
-          </motion.h2>
+          <motion.div variants={itemVariants} className="mb-4">
+            <SectionTitle noIcon>
+              Forma tu futuro en el mundo digital
+            </SectionTitle>
+          </motion.div>
           <motion.p
             variants={itemVariants}
             className="text-lg text-gray-600 dark:text-gray-300 mb-6"
@@ -187,19 +161,16 @@ const Home = () => {
       </Section>
 
       {/* Sección ¿Por qué estudiar con nosotros? */}
-      <Section>
+      <Section bgBackground>
         <motion.div
           initial="hidden"
           whileInView="visible"
           viewport={{ margin: "-100px" }}
           variants={containerVariants}
         >
-          <motion.h2
-            variants={itemVariants}
-            className="text-3xl font-bold mb-8"
-          >
-            ¿Por qué estudiar con nosotros?
-          </motion.h2>
+          <motion.div variants={itemVariants} className="mb-8">
+            <SectionTitle noIcon>¿Por qué estudiar con nosotros?</SectionTitle>
+          </motion.div>
           <motion.div className="grid md:grid-cols-2 gap-8">
             {[
               {
@@ -262,12 +233,11 @@ const Home = () => {
           viewport={{ margin: "-100px" }}
           variants={containerVariants}
         >
-          <motion.h2
-            variants={itemVariants}
-            className="text-3xl font-bold mb-8 text-center"
-          >
-            Nuestra Carrera en Números
-          </motion.h2>
+          <motion.div variants={itemVariants} className="mb-8">
+            <SectionTitle noIcon className="mx-auto">
+              Nuestra Carrera en Números
+            </SectionTitle>
+          </motion.div>
           <motion.div className="grid md:grid-cols-4 gap-6 text-center">
             {[
               { value: "95%", label: "Empleabilidad" },
@@ -291,7 +261,7 @@ const Home = () => {
       </Section>
 
       {/* Nueva Sección de Videos */}
-      <Section>
+      <Section bgBackground>
         <motion.div
           initial="hidden"
           whileInView="visible"
@@ -299,42 +269,27 @@ const Home = () => {
           variants={containerVariants}
         >
           <div className="flex justify-between items-center mb-8">
-            <motion.h2 variants={itemVariants} className="text-3xl font-bold">
-              Videos Destacados
-            </motion.h2>
-            <motion.button
-              variants={itemVariants}
-              whileHover={{ scale: 1.05 }}
-              className="text-blue-600 hover:text-blue-800 flex items-center gap-2"
-            >
-              Ver todos <Play size={16} />
-            </motion.button>
+            <motion.div variants={itemVariants}>
+              <SectionTitle noIcon>Videos Destacados</SectionTitle>
+            </motion.div>
+            {videos && videos?.length > 3 && (
+              <motion.button
+                variants={itemVariants}
+                whileHover={{ scale: 1.05 }}
+                className="text-blue-600 hover:text-blue-800 flex items-center gap-2"
+              >
+                Ver todos <Play size={16} />
+              </motion.button>
+            )}
           </div>
           <motion.div className="grid md:grid-cols-3 gap-6">
-            {videos.map((video) => (
+            {videos?.slice(0, 3).map((video, _index) => (
               <motion.div
-                key={video.id}
+                key={`video-${_index}`}
                 variants={cardVariants}
                 whileHover={{ y: -10 }}
               >
-                <Card className="overflow-hidden shadow-lg">
-                  <div className="relative">
-                    <img
-                      src={video.thumbnail}
-                      alt={video.title}
-                      className="w-full h-48 object-cover"
-                    />
-                    <span className="absolute bottom-2 right-2 bg-black bg-opacity-75 text-white px-2 py-1 rounded text-sm">
-                      {video.duration}
-                    </span>
-                  </div>
-                  <CardContent>
-                    <CardTitle className="text-lg">{video.title}</CardTitle>
-                    <CardDescription>
-                      {new Date(video.date).toLocaleDateString()}
-                    </CardDescription>
-                  </CardContent>
-                </Card>
+                <CardVideo video={video} />
               </motion.div>
             ))}
           </motion.div>
@@ -350,9 +305,9 @@ const Home = () => {
           variants={containerVariants}
         >
           <div className="flex justify-between items-center mb-8">
-            <motion.h2 variants={itemVariants} className="text-3xl font-bold">
-              Proyectos y Documentos
-            </motion.h2>
+            <motion.div variants={itemVariants}>
+              <SectionTitle noIcon>Proyectos y Documentos</SectionTitle>
+            </motion.div>
             <motion.button
               variants={itemVariants}
               whileHover={{ scale: 1.05 }}
