@@ -1,4 +1,3 @@
-import { Offer } from "@/types/academicOffer";
 import { Publication } from "@/types/publication";
 import { institutionApi } from "@/util/api";
 import { useState, useEffect } from "react";

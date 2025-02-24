@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { Card, CardDescription, CardHeader, CardTitle } from "./ui/card";
 import { CalendarIcon } from "lucide-react";
 import dayjs from "dayjs";

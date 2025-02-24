@@ -36,20 +36,6 @@ const Banner = ({ title }: BannerProps) => {
     },
   };
 
-  const badgeAnimation = {
-    hidden: { opacity: 0, scale: 0.8 },
-    visible: {
-      opacity: 1,
-      scale: 1,
-      transition: {
-        type: "spring",
-        stiffness: 100,
-        damping: 15,
-        delay: 1.2,
-      },
-    },
-  };
-
   return (
     <div className="pt-16 relative">
       <div
