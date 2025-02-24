@@ -1,5 +1,5 @@
 "use client";
-import NewsCard from "@/components/NewsCard";
+import PublicationCard from "@/components/PublicationCard";
 import Section from "@/components/Section";
 import SectionTitle from "@/components/SectionTitle";
 import { usePublication } from "@/hooks/usePublications";
@@ -62,7 +62,7 @@ const Publicaciones = () => {
         animate={isInView ? "visible" : "hidden"}
         variants={titleAnimation}
       >
-        <SectionTitle>Convocatorias</SectionTitle>
+        <SectionTitle>Publicaciones</SectionTitle>
       </motion.div>
 
       <motion.div
@@ -81,11 +81,7 @@ const Publicaciones = () => {
                 transition: { duration: 0.2 },
               }}
             >
-              <NewsCard
-                key={`publicacion-${_index}`}
-                date={data.publicaciones_fecha}
-                image={`${process.env.NEXT_PUBLIC_API_URL}/Publicaciones/${data.publicaciones_imagen}`}
-                title={data.publicaciones_titulo}
+              <PublicationCard publication={data}
               />
             </motion.div>
           ))}

@@ -1,5 +1,6 @@
 "use client";
-import NewsCard from "@/components/NewsCard";
+
+import PublicationCard from "@/components/PublicationCard";
 import Section from "@/components/Section";
 import SectionTitle from "@/components/SectionTitle";
 import { useOffers } from "@/hooks/useOffers";
@@ -81,12 +82,7 @@ const Ofertas = () => {
                 transition: { duration: 0.2 },
               }}
             >
-              <NewsCard
-                key={`oferta-${_index}`}
-                date={data.ofertas_fecha_creacion}
-                image={`${process.env.NEXT_PUBLIC_API_URL}/Carrera/OfertasAcademicas/${data.ofertas_imagen}`}
-                title={data.ofertas_titulo}
-              />
+              <PublicationCard offer={data} />
             </motion.div>
           ))}
       </motion.div>

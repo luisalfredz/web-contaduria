@@ -1,5 +1,5 @@
 "use client";
-import NewsCard from "@/components/NewsCard";
+import PublicationCard from "@/components/PublicationCard";
 import Section from "@/components/Section";
 import SectionTitle from "@/components/SectionTitle";
 import { useCalls } from "@/hooks/useCalls";
@@ -80,11 +80,7 @@ const Convocatorias = () => {
                 transition: { duration: 0.2 },
               }}
             >
-              <NewsCard
-                date={data.con_fecha_inicio}
-                image={`${process.env.NEXT_PUBLIC_API_URL}/Convocatorias/${data.con_foto_portada}`}
-                title={data.con_titulo}
-              />
+              <PublicationCard call={data} />
             </motion.div>
           ))}
       </motion.div>

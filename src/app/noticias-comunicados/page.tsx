@@ -4,7 +4,6 @@ import { CustomLink } from "@/components/CustomLink";
 import Section from "@/components/Section";
 import SectionTitle from "@/components/SectionTitle";
 import "dayjs/locale/es";
-import NewsCard from "@/components/NewsCard";
 import { ChevronRight } from "lucide-react";
 import { motion } from "motion/react";
 import { useCoursesSeminars } from "@/hooks/useCoursesSeminars";
@@ -12,6 +11,7 @@ import { useEvents } from "@/hooks/useEvents";
 import { useCalls } from "@/hooks/useCalls";
 import { useOffers } from "@/hooks/useOffers";
 import { usePublication } from "@/hooks/usePublications";
+import PublicationCard from "@/components/PublicationCard";
 
 const NoticiasComunicados = () => {
   const { courses, seminars } = useCoursesSeminars();
@@ -89,11 +89,7 @@ const NoticiasComunicados = () => {
                   variants={cardVariants}
                   whileHover={{ scale: 1.03 }}
                 >
-                  <NewsCard
-                    image={`${process.env.NEXT_PUBLIC_API_URL}/Cursos/${data.det_img_portada}`}
-                    title={data.det_titulo}
-                    date={data.det_fecha_ini}
-                  />
+                  <PublicationCard course={data} />
                 </motion.div>
               ))}
           </motion.div>
@@ -133,11 +129,7 @@ const NoticiasComunicados = () => {
                   variants={cardVariants}
                   whileHover={{ scale: 1.03 }}
                 >
-                  <NewsCard
-                    image={`${process.env.NEXT_PUBLIC_API_URL}/Cursos/${data.det_img_portada}`}
-                    title={data.det_titulo}
-                    date={data.det_fecha_ini}
-                  />
+                  <PublicationCard seminar={data} />
                 </motion.div>
               ))}
           </motion.div>
@@ -175,11 +167,7 @@ const NoticiasComunicados = () => {
                   variants={cardVariants}
                   whileHover={{ scale: 1.03 }}
                 >
-                  <NewsCard
-                    image={`${process.env.NEXT_PUBLIC_API_URL}/Eventos/${data.evento_imagen}`}
-                    title={data.evento_titulo}
-                    date={data.evento_fecha}
-                  />
+                  <PublicationCard event={data} />
                 </motion.div>
               ))}
           </motion.div>
@@ -219,11 +207,7 @@ const NoticiasComunicados = () => {
                   variants={cardVariants}
                   whileHover={{ scale: 1.03 }}
                 >
-                  <NewsCard
-                    image={`${process.env.NEXT_PUBLIC_API_URL}/Convocatorias/${data.con_foto_portada}`}
-                    title={data.con_titulo}
-                    date={data.con_fecha_inicio}
-                  />
+                  <PublicationCard call={data} />
                 </motion.div>
               ))}
           </motion.div>
@@ -259,15 +243,11 @@ const NoticiasComunicados = () => {
             {offers &&
               offers.slice(0, 8).map((data, _index) => (
                 <motion.div
-                  key={`comunicados-${_index}`}
+                  key={`ofertas-${_index}`}
                   variants={cardVariants}
                   whileHover={{ scale: 1.03 }}
                 >
-                  <NewsCard
-                    image={`${process.env.NEXT_PUBLIC_API_URL}/Carrera/OfertasAcademicas/${data.ofertas_imagen}`}
-                    title={data.ofertas_titulo}
-                    date={data.ofertas_fecha_creacion}
-                  />
+                  <PublicationCard offer={data} />
                 </motion.div>
               ))}
           </motion.div>
@@ -307,11 +287,7 @@ const NoticiasComunicados = () => {
                   variants={cardVariants}
                   whileHover={{ scale: 1.03 }}
                 >
-                  <NewsCard
-                    image={`${process.env.NEXT_PUBLIC_API_URL}/Publicaciones/${data.publicaciones_imagen}`}
-                    title={data.publicaciones_titulo}
-                    date={data.publicaciones_fecha}
-                  />
+                  <PublicationCard publication={data} />
                 </motion.div>
               ))}
           </motion.div>

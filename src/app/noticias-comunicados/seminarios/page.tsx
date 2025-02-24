@@ -1,5 +1,5 @@
 "use client";
-import NewsCard from "@/components/NewsCard";
+import PublicationCard from "@/components/PublicationCard";
 import Section from "@/components/Section";
 import SectionTitle from "@/components/SectionTitle";
 import { useCoursesSeminars } from "@/hooks/useCoursesSeminars";
@@ -79,11 +79,7 @@ const Seminarios = () => {
                 transition: { duration: 0.2 },
               }}
             >
-              <NewsCard
-                date={data.det_fecha_ini}
-                image={`${process.env.NEXT_PUBLIC_API_URL}/Cursos/${data.det_img_portada}`}
-                title={data.det_titulo}
-              />
+              <PublicationCard seminar={data} />
             </motion.div>
           ))}
       </motion.div>
