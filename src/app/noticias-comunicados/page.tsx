@@ -7,21 +7,18 @@ import "dayjs/locale/es";
 import NewsCard from "@/components/NewsCard";
 import { ChevronRight } from "lucide-react";
 import { motion } from "motion/react";
-import {
-  comunicados,
-  convocatorias,
-  cursos,
-  eventos,
-  seminarios,
-} from "@/mocks/noticiasData";
 import { useCoursesSeminars } from "@/hooks/useCoursesSeminars";
 import { useEvents } from "@/hooks/useEvents";
 import { useCalls } from "@/hooks/useCalls";
+import { useOffers } from "@/hooks/useOffers";
+import { usePublication } from "@/hooks/usePublications";
 
 const NoticiasComunicados = () => {
   const { courses, seminars } = useCoursesSeminars();
   const { events } = useEvents();
   const { calls } = useCalls(); //convocatorias
+  const { offers } = useOffers();
+  const { publication } = usePublication();
   // Variantes para los contenedores de sección
   const sectionVariants = {
     hidden: { opacity: 0 },
@@ -248,7 +245,7 @@ const NoticiasComunicados = () => {
             <SectionTitle className="text-3xl font-bold">
               Ofertas académicas
             </SectionTitle>
-            {comunicados.length > 8 && (
+            {offers && offers.length > 8 && (
               <CustomLink
                 href={"/noticias-comunicados/comunicados/"}
                 className="group flex items-center text-primary hover:text-primary/80 transition-colors"
@@ -259,19 +256,20 @@ const NoticiasComunicados = () => {
             )}
           </motion.div>
           <motion.div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {comunicados.slice(0, 8).map((data, _index) => (
-              <motion.div
-                key={`comunicados-${_index}`}
-                variants={cardVariants}
-                whileHover={{ scale: 1.03 }}
-              >
-                <NewsCard
-                  image={data.image}
-                  title={data.title}
-                  date={data.startDate}
-                />
-              </motion.div>
-            ))}
+            {offers &&
+              offers.slice(0, 8).map((data, _index) => (
+                <motion.div
+                  key={`comunicados-${_index}`}
+                  variants={cardVariants}
+                  whileHover={{ scale: 1.03 }}
+                >
+                  <NewsCard
+                    image={`${process.env.NEXT_PUBLIC_API_URL}/Carrera/OfertasAcademicas/${data.ofertas_imagen}`}
+                    title={data.ofertas_titulo}
+                    date={data.ofertas_fecha_creacion}
+                  />
+                </motion.div>
+              ))}
           </motion.div>
         </motion.div>
       </Section>
@@ -291,7 +289,7 @@ const NoticiasComunicados = () => {
             <SectionTitle className="text-3xl font-bold">
               Publicaciones
             </SectionTitle>
-            {comunicados.length > 8 && (
+            {publication && publication.length > 8 && (
               <CustomLink
                 href={"/noticias-comunicados/comunicados/"}
                 className="group flex items-center text-primary hover:text-primary/80 transition-colors"
@@ -302,19 +300,20 @@ const NoticiasComunicados = () => {
             )}
           </motion.div>
           <motion.div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {comunicados.slice(0, 8).map((data, _index) => (
-              <motion.div
-                key={`comunicados-${_index}`}
-                variants={cardVariants}
-                whileHover={{ scale: 1.03 }}
-              >
-                <NewsCard
-                  image={data.image}
-                  title={data.title}
-                  date={data.startDate}
-                />
-              </motion.div>
-            ))}
+            {publication &&
+              publication.slice(0, 8).map((data, _index) => (
+                <motion.div
+                  key={`comunicados-${_index}`}
+                  variants={cardVariants}
+                  whileHover={{ scale: 1.03 }}
+                >
+                  <NewsCard
+                    image={`${process.env.NEXT_PUBLIC_API_URL}/Publicaciones/${data.publicaciones_imagen}`}
+                    title={data.publicaciones_titulo}
+                    date={data.publicaciones_fecha}
+                  />
+                </motion.div>
+              ))}
           </motion.div>
         </motion.div>
       </Section>

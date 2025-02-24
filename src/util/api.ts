@@ -1,9 +1,11 @@
 import { AcademicGazette } from "@/types/academicGazette";
+import { Offer } from "@/types/academicOffer";
 import { Call } from "@/types/calls";
 import { Course } from "@/types/courses";
 import { Event } from "@/types/event";
 import { ExternalLink } from "@/types/externalLinks";
 import { Institution } from "@/types/institution";
+import { Publication } from "@/types/publication";
 import { Video } from "@/types/videos";
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL;
@@ -62,4 +64,9 @@ export const institutionApi = {
 
   // peticion para convocatorias
   getCalls: () => fetchApi<Call[]>(`convocatoriasAll/${CARRERA_ID}`),
+
+  getOffers: () => fetchApi<Offer[]>(`OfertasAcademicasAll/${CARRERA_ID}`),
+
+  getPublication: () =>
+    fetchApi<Publication[]>(`publicacionesAll/${INSTITUTION_ID}`),
 };
