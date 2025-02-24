@@ -234,8 +234,15 @@ const Navbar = () => {
                   <MenubarItem>
                     {createSectionLink(
                       "/noticias-comunicados",
-                      "comunicados",
-                      "Comunicados"
+                      "ofertas",
+                      "Ofertas académicas"
+                    )}
+                  </MenubarItem>
+                  <MenubarItem>
+                    {createSectionLink(
+                      "/noticias-comunicados",
+                      "publicaciones",
+                      "Publicaciones"
                     )}
                   </MenubarItem>
                 </MenubarContent>
@@ -342,11 +349,7 @@ const Navbar = () => {
                       <DrawerLink
                         href="/acerca-de?section=historia"
                         onNavigate={(e) =>
-                          handleNavigation(
-                            "/acerca-de",
-                            "historia",
-                            e
-                          )
+                          handleNavigation("/acerca-de", "historia", e)
                         }
                       >
                         Historia
@@ -354,11 +357,7 @@ const Navbar = () => {
                       <DrawerLink
                         href="/acerca-de?section=mision-vision"
                         onNavigate={(e) =>
-                          handleNavigation(
-                            "/acerca-de",
-                            "mision-vision",
-                            e
-                          )
+                          handleNavigation("/acerca-de", "mision-vision", e)
                         }
                       >
                         Mision, visión y objetivos
@@ -366,11 +365,7 @@ const Navbar = () => {
                       <DrawerLink
                         href="/acerca-de?section=autoridades"
                         onNavigate={(e) =>
-                          handleNavigation(
-                            "/acerca-de",
-                            "autoridades",
-                            e
-                          )
+                          handleNavigation("/acerca-de", "autoridades", e)
                         }
                       >
                         Autoridades
@@ -431,16 +426,28 @@ const Navbar = () => {
                         Convocatorias
                       </DrawerLink>
                       <DrawerLink
-                        href="/noticias-comunicados?section=comunicados"
+                        href="/noticias-comunicados?section=ofertas"
                         onNavigate={(e) =>
                           handleNavigation(
                             "/noticias-comunicados",
-                            "comunicados",
+                            "ofertas",
                             e
                           )
                         }
                       >
-                        Comunicados
+                        Ofertas académicas
+                      </DrawerLink>
+                      <DrawerLink
+                        href="/noticias-comunicados?section=publicaciones"
+                        onNavigate={(e) =>
+                          handleNavigation(
+                            "/noticias-comunicados",
+                            "publicaciones",
+                            e
+                          )
+                        }
+                      >
+                        Publicaciones
                       </DrawerLink>
                     </div>
                   </div>

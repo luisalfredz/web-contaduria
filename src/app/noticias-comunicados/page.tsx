@@ -233,8 +233,8 @@ const NoticiasComunicados = () => {
         </motion.div>
       </Section>
 
-      {/* Sección para comunicados */}
-      <Section id="comunicados">
+      {/* Sección para ofertas */}
+      <Section id="ofertas">
         <motion.div
           initial="hidden"
           whileInView="visible"
@@ -246,7 +246,50 @@ const NoticiasComunicados = () => {
             variants={headerVariants}
           >
             <SectionTitle className="text-3xl font-bold">
-              Comunicados
+              Ofertas académicas
+            </SectionTitle>
+            {comunicados.length > 8 && (
+              <CustomLink
+                href={"/noticias-comunicados/comunicados/"}
+                className="group flex items-center text-primary hover:text-primary/80 transition-colors"
+              >
+                Ver todos
+                <ChevronRight className="h-4 w-4 ml-1 group-hover:translate-x-1 transition-transform" />
+              </CustomLink>
+            )}
+          </motion.div>
+          <motion.div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {comunicados.slice(0, 8).map((data, _index) => (
+              <motion.div
+                key={`comunicados-${_index}`}
+                variants={cardVariants}
+                whileHover={{ scale: 1.03 }}
+              >
+                <NewsCard
+                  image={data.image}
+                  title={data.title}
+                  date={data.startDate}
+                />
+              </motion.div>
+            ))}
+          </motion.div>
+        </motion.div>
+      </Section>
+
+      {/* Sección para publicaciones */}
+      <Section id="publicaciones" bgBackground>
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ margin: "-100px" }}
+          variants={sectionVariants}
+        >
+          <motion.div
+            className="flex justify-between items-center mb-8"
+            variants={headerVariants}
+          >
+            <SectionTitle className="text-3xl font-bold">
+              Publicaciones
             </SectionTitle>
             {comunicados.length > 8 && (
               <CustomLink
