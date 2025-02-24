@@ -74,6 +74,7 @@ const Navbar = () => {
       <Link
         href={fullHref}
         onClick={(e) => handleNavigation(href, sectionId, e)}
+        className="block w-full h-full"
       >
         {text}
       </Link>
