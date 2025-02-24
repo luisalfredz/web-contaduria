@@ -1,6 +1,7 @@
-'use client'
+"use client";
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
+import { Award } from "lucide-react";
 
 interface BannerProps {
   title: string;
@@ -35,12 +36,35 @@ const Banner = ({ title }: BannerProps) => {
     },
   };
 
+  const badgeAnimation = {
+    hidden: { opacity: 0, scale: 0.8 },
+    visible: {
+      opacity: 1,
+      scale: 1,
+      transition: {
+        type: "spring",
+        stiffness: 100,
+        damping: 15,
+        delay: 1.2,
+      },
+    },
+  };
+
   return (
-    <div className="pt-16">
+    <div className="pt-16 relative">
       <div
         ref={ref}
         className="h-[50vh] lg:h-[100vh] bg-[url(/_5.jpg)] bg-cover bg-center"
       >
+        {/* Etiqueta de acreditación */}
+
+        <div className="absolute top-4 right-4 z-20 top-20 bg-yellow-600 text-white py-3 px-4 rounded-lg shadow-lg flex items-center space-x-2 cursor-default">
+          <Award className="w-5 h-5" />
+          <span className="font-bold text-sm md:text-base">
+            ACREDITADO POR CEUB
+          </span>
+        </div>
+
         <div className="h-full inset-0 bg-black/55 flex">
           <div className="container mx-auto my-auto lg:px-4">
             <motion.div
