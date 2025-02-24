@@ -1,4 +1,6 @@
+"use client";
 import { Separator } from "@/components/ui/separator";
+import { useInstitutionData } from "@/hooks/useInstitutionData";
 import {
   MapPin,
   Phone,
@@ -13,13 +15,14 @@ import Image from "next/image";
 import Link from "next/link";
 
 const Footer = () => {
+  const { institionData } = useInstitutionData();
   const currentYear = new Date().getFullYear();
 
   const socialLinks = [
     {
       icon: Facebook,
       label: "Facebook",
-      href: "https://www.facebook.com/Ingenieriadesistemasupeafuturo",
+      href: institionData ? institionData.institucion_facebook : "/",
     },
     {
       icon: Instagram,
@@ -41,23 +44,34 @@ const Footer = () => {
   const contactInfo = [
     {
       icon: MapPin,
-      text: "Av. Sucre Z. Villa Esperanza, Campus Upea Edificio Tecnológico Torre A",
+      text: institionData?.institucion_direccion,
     },
-    { icon: Mail, text: "ing.sistemas@upea.bo" },
-    { icon: Phone, text: "Tel: 2115224" },
-    { icon: Smartphone, text: "Cel: +591 7483647" },
+    {
+      icon: Mail,
+      text: institionData?.institucion_correo1,
+    },
+    {
+      icon: Phone,
+      text: `Tel: ${institionData?.institucion_telefono1}`,
+    },
+    {
+      icon: Smartphone,
+      text: `Cel: ${institionData?.institucion_celular1}`,
+    },
   ];
 
   const logoImages = [
     {
       src: "/img/logos/upea.png",
-      alt: "Ingeniería de Sistemas",
+      alt: "Universidad Pública de El Alto",
+      urlSitio: "https://www.upea.bo/",
     },
     {
       src: "/img/logos/ingenieria-de-sistemas.png",
       alt: "Ingeniería de Sistemas",
+      urlSitio: "/",
     },
-    { src: "/img/logos/utic.png", alt: "UTIC" },
+    { src: "/img/logos/utic.png", alt: "UTIC", urlSitio: "https://utic.upea.bo" },
   ];
 
   return (
@@ -111,13 +125,15 @@ const Footer = () => {
                   key={index}
                   className="bg-gray-300 dark:bg-gray-800 rounded-xl p-2"
                 >
-                  <Image
-                    src={logo.src}
-                    alt={logo.alt}
-                    className="w-16 h-16 object-contain"
-                    width={64}
-                    height={64}
-                  />
+                  <Link href={logo.urlSitio} target="_blank">
+                    <Image
+                      src={logo.src}
+                      alt={logo.alt}
+                      className="w-16 h-16 object-contain"
+                      width={64}
+                      height={64}
+                    />
+                  </Link>
                 </div>
               ))}
             </div>
