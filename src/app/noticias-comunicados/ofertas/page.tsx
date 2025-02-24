@@ -1,28 +1,30 @@
-import Banner from "@/components/Banner";
+"use client";
 import NewsCard from "@/components/NewsCard";
 import Section from "@/components/Section";
 import SectionTitle from "@/components/SectionTitle";
-import { comunicados } from "@/mocks/noticiasData";
+import { useOffers } from "@/hooks/useOffers";
 
-const Comunicados = () => {
+
+const Ofertas = () => {
+  const { offers } = useOffers();
   return (
     <>
-    <Banner title="Comunidados"/>
       <Section>
-        <SectionTitle>Comunicados</SectionTitle>
+        <SectionTitle>Ofertas académicas</SectionTitle>
         <div className="grid grid-cols-4 mt-8 gap-6">
-          {comunicados.map((data, _index) => (
-            <NewsCard
-              key={`evento-${_index}`}
-              date={data.startDate}
-              image={data.image}
-              title={data.title}
-            />
-          ))}
+          {offers &&
+            offers.map((data, _index) => (
+              <NewsCard
+                key={`oferta-${_index}`}
+                date={data.ofertas_fecha_creacion}
+                image={`${process.env.NEXT_PUBLIC_API_URL}/Carrera/OfertasAcademicas/${data.ofertas_imagen}`}
+                title={data.ofertas_titulo}
+              />
+            ))}
         </div>
       </Section>
     </>
   );
 };
 
-export default Comunicados;
+export default Ofertas;
