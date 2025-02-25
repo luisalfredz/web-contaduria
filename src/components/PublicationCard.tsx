@@ -8,9 +8,11 @@ import { Offer } from "@/types/academicOffer";
 import { Publication } from "@/types/publication";
 import { formatDate } from "@/util/formatDate";
 import PublicationDialog from "./PublicationDialog";
+import { Badge } from "./ui/badge";
 
 export type CardItem = {
   title: string;
+  etiqueta?: string;
   imagePath: string;
   date: string;
   fullData: Course | Event | Call | Offer | Publication;
@@ -71,6 +73,7 @@ const PublicationCard = ({
       date: formatDate(call.con_fecha_inicio),
       fullData: call,
       type: "call",
+      etiqueta: call.tipo_conv_comun.tipo_conv_comun_titulo,
     };
   } else if (offer) {
     cardData = {
@@ -106,6 +109,11 @@ const PublicationCard = ({
           <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
         </div>
         <CardHeader className="mt-0">
+          {cardData.etiqueta && (
+            <div className="flex">
+              <Badge>{cardData.etiqueta}</Badge>
+            </div>
+          )}
           <CardTitle
             className="uppercase text-lg line-clamp-2 cursor-pointer hover:underline"
             onClick={() => setIsDialogOpen(true)}
