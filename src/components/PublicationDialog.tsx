@@ -17,52 +17,139 @@ import parse from "html-react-parser";
 // Mapa de renderizadores de contenido según tipo
 const contentRenderers = {
   course: (data: Course) => (
-    <div>
-      <div className="mb-4">{parse(data.det_descripcion)}</div>
-      <div className="grid grid-cols-2 gap-4 mt-4">
-        <div>
-          <h4 className="font-semibold">Costos:</h4>
-          <p>
-            <span>Estudiantes: </span>
-            {data.det_costo}
-          </p>
-          <p>
-            <span>Esternos: </span>
-            {data.det_costo_ext}
-          </p>
-          <p>
-            <span>Profesionales: </span>
-            {data.det_costo_profe}
-          </p>
+    <div className="flex flex-col">
+      <div className="mb-6">{parse(data.det_descripcion)}</div>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="border p-4 rounded-lg">
+          <h4 className="uppercase text-lg font-bold mb-3 border-b pb-2">
+            Información
+          </h4>
+          <div className="space-y-3">
+            <div>
+              <h4 className="font-semibold uppercase">Modalidad:</h4>
+              <p>{data.det_modalidad}</p>
+            </div>
+            <div>
+              <h4 className="font-semibold uppercase">Lugar:</h4>
+              <p>{data.det_lugar_curso}</p>
+            </div>
+            <div>
+              <h4 className="font-semibold uppercase">Carga horaria:</h4>
+              <p>{data.det_carga_horaria}</p>
+            </div>
+          </div>
         </div>
-        <div>
-          <h4 className="font-semibold">Carga horaria:</h4>
-          <p>{data.det_carga_horaria}</p>
+
+        <div className="border p-4 rounded-lg">
+          <h3 className="uppercase text-lg font-bold mb-3 border-b pb-2">
+            Fechas y horarios
+          </h3>
+          <div className="space-y-3">
+            <div>
+              <h4 className="font-semibold uppercase">Inicio:</h4>
+              <p>{formatDate(data.det_fecha_ini)}</p>
+            </div>
+            <div>
+              <h4 className="font-semibold uppercase">
+                Finalización:
+              </h4>
+              <p>{formatDate(data.det_fecha_fin)}</p>
+            </div>
+            <div>
+              <h4 className="font-semibold uppercase">Hora de inicio:</h4>
+              <p>{data.det_hora_ini}</p>
+            </div>
+          </div>
         </div>
-        <div>
-          <h4 className="font-semibold">Lugar:</h4>
-          <p>{data.det_lugar_curso}</p>
-        </div>
-        <div>
-          <h4 className="font-semibold">Modalidad:</h4>
-          <p>{data.det_modalidad}</p>
-        </div>
-        <div>
-          <h4 className="font-semibold">Fecha inicio:</h4>
-          <p>{formatDate(data.det_fecha_ini)}</p>
-        </div>
-        <div>
-          <h4 className="font-semibold">Fecha finalización:</h4>
-          <p>{formatDate(data.det_fecha_fin)}</p>
-        </div>
-        <div>
-          <h4 className="font-semibold">Hora de inicio:</h4>
-          <p>{data.det_hora_ini}</p>
+
+        <div className="border p-4 rounded-lg col-span-1 md:col-span-2">
+          <h3 className="text-lg font-bold mb-3 border-b pb-2">Costos</h3>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div className="p-3  rounded shadow-sm">
+              <h4 className="uppercase">Estudiantes:</h4>
+              <p className="text-lg font-bold">{data.det_costo} Bs.</p>
+            </div>
+            <div className="p-3 rounded shadow-sm">
+              <h4 className="uppercase">Externos:</h4>
+              <p className="text-lg font-bold">{data.det_costo_ext} Bs.</p>
+            </div>
+            <div className="p-3 rounded shadow-sm">
+              <h4 className="uppercase">Profesionales:</h4>
+              <p className="text-lg font-bold">{data.det_costo_profe} Bs.</p>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   ),
+  seminar: (data: Course) => (
+    <div className="flex flex-col">
+      <div className="mb-6">{parse(data.det_descripcion)}</div>
 
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="border p-4 rounded-lg">
+          <h4 className="uppercase text-lg font-bold mb-3 border-b pb-2">
+            Información
+          </h4>
+          <div className="space-y-3">
+            <div>
+              <h4 className="font-semibold uppercase">Modalidad:</h4>
+              <p>{data.det_modalidad}</p>
+            </div>
+            <div>
+              <h4 className="font-semibold uppercase">Lugar:</h4>
+              <p>{data.det_lugar_curso}</p>
+            </div>
+            <div>
+              <h4 className="font-semibold uppercase">Carga horaria:</h4>
+              <p>{data.det_carga_horaria}</p>
+            </div>
+          </div>
+        </div>
+
+        <div className="border p-4 rounded-lg">
+          <h3 className="uppercase text-lg font-bold mb-3 border-b pb-2">
+            Fechas y horarios
+          </h3>
+          <div className="space-y-3">
+            <div>
+              <h4 className="font-semibold uppercase">Inicio:</h4>
+              <p>{formatDate(data.det_fecha_ini)}</p>
+            </div>
+            <div>
+              <h4 className="font-semibold uppercase">
+                Finalización:
+              </h4>
+              <p>{formatDate(data.det_fecha_fin)}</p>
+            </div>
+            <div>
+              <h4 className="font-semibold uppercase">Hora de inicio:</h4>
+              <p>{data.det_hora_ini}</p>
+            </div>
+          </div>
+        </div>
+
+        <div className="border p-4 rounded-lg col-span-1 md:col-span-2">
+          <h3 className="text-lg font-bold mb-3 border-b pb-2">Costos</h3>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div className="p-3  rounded shadow-sm">
+              <h4 className="uppercase">Estudiantes:</h4>
+              <p className="text-lg font-bold">{data.det_costo} Bs.</p>
+            </div>
+            <div className="p-3 rounded shadow-sm">
+              <h4 className="uppercase">Externos:</h4>
+              <p className="text-lg font-bold">{data.det_costo_ext} Bs.</p>
+            </div>
+            <div className="p-3 rounded shadow-sm">
+              <h4 className="uppercase">Profesionales:</h4>
+              <p className="text-lg font-bold">{data.det_costo_profe} Bs.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  ),
   event: (data: Event) => (
     <>
       <p className="mb-4">{data.evento_descripcion}</p>
@@ -117,7 +204,7 @@ const PublicationDialog = ({
 
   return (
     <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
-      <DialogContent className="max-w-[50%] max-h-[80vh] overflow-y-auto">
+      <DialogContent className="max-w-[95%] md:max-w-[80%] lg:max-w-[50%] max-h-[80vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle className="text-xl">{data.title}</DialogTitle>
           <DialogDescription className="flex items-center gap-1">
@@ -126,7 +213,7 @@ const PublicationDialog = ({
           </DialogDescription>
         </DialogHeader>
 
-        <div className="grid grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
           <div className="max-h-[70vh]">
             <img
               src={data.imagePath}
