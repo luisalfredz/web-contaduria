@@ -374,14 +374,14 @@ const Home = () => {
           >
             Únete a nuestra comunidad de futuros ingenieros de sistemas
           </motion.p>
-          <motion.iframe
+          {/* <motion.iframe
             variants={itemVariants}
             src="https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2Ftu_pagina%2Fposts%2FID_DE_PUBLICACION"
             width="500"
             height="600"
             className="border: none; overflow: hidden;"
             scrolling="no"
-          ></motion.iframe>
+          ></motion.iframe> */}
         </motion.div>
       </Section>
     </>
