@@ -114,7 +114,7 @@ const PdfPreviewer = ({ url }: PdfPreviewerProps) => {
         console.error("Error al cargar el PDF:", err);
         if (isMounted) {
           setError(
-            "Error al cargar el PDF. Por favor, inténtelo de nuevo más tarde."
+            "Error al cargar el PDF. Por favor, inténtelo de nuevo más tarde.",
           );
           setLoading(false);
         }

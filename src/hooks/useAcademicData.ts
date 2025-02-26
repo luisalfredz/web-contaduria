@@ -1,8 +1,7 @@
-
 // hooks/useAcademicData.ts
-import { AcademicGazette } from '@/types/academicGazette';
-import { institutionApi } from '@/util/api';
-import { useState, useEffect } from 'react';
+import { AcademicGazette } from "@/types/academicGazette";
+import { institutionApi } from "@/util/api";
+import { useState, useEffect } from "react";
 
 export const useAcademicData = () => {
   const [academicData, setAcademicData] = useState<{
@@ -21,13 +20,19 @@ export const useAcademicData = () => {
       try {
         const result = await institutionApi.getAcademicGazette();
         setAcademicData({
-          horario: result.find((data) => data.gaceta_tipo === "HORARIO") ?? null,
-          calendario: result.find((data) => data.gaceta_tipo === "CALENDARIO ACADEMICO") ?? null,
-          planEstudio: result.find((data) => data.gaceta_tipo === "PLAN DE ESTUDIO") ?? null,
+          horario:
+            result.find((data) => data.gaceta_tipo === "HORARIO") ?? null,
+          calendario:
+            result.find(
+              (data) => data.gaceta_tipo === "CALENDARIO ACADEMICO",
+            ) ?? null,
+          planEstudio:
+            result.find((data) => data.gaceta_tipo === "PLAN DE ESTUDIO") ??
+            null,
         });
       } catch (error) {
-        setError('Error al cargar la información académica');
-        console.error('Error fetching academic gazette:', error);
+        setError("Error al cargar la información académica");
+        console.error("Error fetching academic gazette:", error);
       }
     };
 

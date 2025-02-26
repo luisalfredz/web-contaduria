@@ -81,8 +81,7 @@ const Publicaciones = () => {
                 transition: { duration: 0.2 },
               }}
             >
-              <PublicationCard publication={data}
-              />
+              <PublicationCard publication={data} />
             </motion.div>
           ))}
       </motion.div>

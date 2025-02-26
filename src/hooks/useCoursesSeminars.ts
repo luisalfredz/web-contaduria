@@ -16,16 +16,16 @@ export const useCoursesSeminars = () => {
           result.filter(
             (data) =>
               data.tipo_curso_otro &&
-              data.tipo_curso_otro.tipo_conv_curso_nombre === "CURSOS"
-          )
+              data.tipo_curso_otro.tipo_conv_curso_nombre === "CURSOS",
+          ),
         );
 
         setSeminars(
           result.filter(
             (data) =>
               data.tipo_curso_otro &&
-              data.tipo_curso_otro.tipo_conv_curso_nombre === "SEMINARIOS"
-          )
+              data.tipo_curso_otro.tipo_conv_curso_nombre === "SEMINARIOS",
+          ),
         );
       } catch (error) {
         setError("Error al cargar los cursos y seminarios");

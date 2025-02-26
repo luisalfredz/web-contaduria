@@ -42,7 +42,13 @@ const DownloadButton = ({ href, text = "Descargar" }: DownloadButtonProps) => {
       className={cn(buttonVariants({ variant: "default" }), "font-bold")}
       disabled={loading}
     >
-      {loading ? "Descargando..." : <><Download /> {text}</>}
+      {loading ? (
+        "Descargando..."
+      ) : (
+        <>
+          <Download /> {text}
+        </>
+      )}
     </button>
   );
 };

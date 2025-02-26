@@ -9,7 +9,7 @@ interface BannerProps {
 }
 
 const Banner = ({ title }: BannerProps) => {
-  const {institionData} = useInstitutionData()
+  const { institionData } = useInstitutionData();
   const [randomBackground, setRandomBackground] = useState<string>("");
   const ref = useRef(null);
   const isInView = useInView(ref, { amount: 0.5 });
@@ -23,7 +23,7 @@ const Banner = ({ title }: BannerProps) => {
       institionData.portada.length > 0
     ) {
       const randomIndex = Math.floor(
-        Math.random() * institionData.portada.length
+        Math.random() * institionData.portada.length,
       );
       setRandomBackground(institionData.portada[randomIndex].portada_imagen);
     }
@@ -59,9 +59,7 @@ const Banner = ({ title }: BannerProps) => {
         ref={ref}
         className="h-[50vh] lg:h-[100vh] bg-cover bg-center"
         style={{
-          backgroundImage:
-             `url(${process.env.NEXT_PUBLIC_API_URL}/InstitucionUpea/Portada/${randomBackground})`
-         
+          backgroundImage: `url(${process.env.NEXT_PUBLIC_API_URL}/InstitucionUpea/Portada/${randomBackground})`,
         }}
       >
         {/* Etiqueta de acreditación */}

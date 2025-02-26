@@ -1,6 +1,6 @@
-import { ExternalLink } from '@/types/externalLinks';
-import { institutionApi } from '@/util/api';
-import { useState, useEffect } from 'react';
+import { ExternalLink } from "@/types/externalLinks";
+import { institutionApi } from "@/util/api";
+import { useState, useEffect } from "react";
 
 export const useExternalLinks = () => {
   const [links, setLinks] = useState<ExternalLink[] | null>(null);
@@ -12,8 +12,8 @@ export const useExternalLinks = () => {
         const result = await institutionApi.getExternalLinks();
         setLinks(result);
       } catch (error) {
-        setError('Error al cargar los enlaces externos');
-        console.error('Error fetching external links:', error);
+        setError("Error al cargar los enlaces externos");
+        console.error("Error fetching external links:", error);
       }
     };
 

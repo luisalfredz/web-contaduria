@@ -1,6 +1,6 @@
-import { Institution } from '@/types/institution';
-import { institutionApi } from '@/util/api';
-import { useState, useEffect } from 'react';
+import { Institution } from "@/types/institution";
+import { institutionApi } from "@/util/api";
+import { useState, useEffect } from "react";
 
 export const useInstitutionData = () => {
   const [institionData, setInstitionData] = useState<Institution | null>(null);
@@ -12,8 +12,8 @@ export const useInstitutionData = () => {
         const result = await institutionApi.getInstitution();
         setInstitionData(result);
       } catch (error) {
-        setError('Error al cargar los datos de la institución');
-        console.error('Error fetching insitutions:', error);
+        setError("Error al cargar los datos de la institución");
+        console.error("Error fetching insitutions:", error);
       }
     };
 

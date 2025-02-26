@@ -42,7 +42,7 @@ const Navbar = () => {
   const handleNavigation = (
     href: string,
     sectionId: string,
-    e: React.MouseEvent<HTMLAnchorElement, MouseEvent>
+    e: React.MouseEvent<HTMLAnchorElement, MouseEvent>,
   ): void => {
     setIsOpen(false);
 
@@ -64,7 +64,7 @@ const Navbar = () => {
   const createSectionLink = (
     href: string,
     sectionId: string,
-    text: string
+    text: string,
   ): JSX.Element => {
     const fullHref = `${href}${
       pathname !== href ? `?section=${sectionId}` : ""
@@ -120,35 +120,35 @@ const Navbar = () => {
                     {createSectionLink(
                       "/informacion-academica",
                       "recursos-virtuales",
-                      "Recursos virtuales"
+                      "Recursos virtuales",
                     )}
                   </MenubarItem>
                   <MenubarItem>
                     {createSectionLink(
                       "/informacion-academica",
                       "plan-estudios",
-                      "Plan de estudios"
+                      "Plan de estudios",
                     )}
                   </MenubarItem>
                   <MenubarItem>
                     {createSectionLink(
                       "/informacion-academica",
                       "horarios",
-                      "Horarios Académicos"
+                      "Horarios Académicos",
                     )}
                   </MenubarItem>
                   <MenubarItem>
                     {createSectionLink(
                       "/informacion-academica",
                       "calendario",
-                      "Calendario Academico"
+                      "Calendario Academico",
                     )}
                   </MenubarItem>
                   <MenubarItem>
                     {createSectionLink(
                       "/informacion-academica",
                       "reglamentos",
-                      "Reglamentos y Modalidad de Graduación"
+                      "Reglamentos y Modalidad de Graduación",
                     )}
                   </MenubarItem>
                 </MenubarContent>
@@ -170,14 +170,14 @@ const Navbar = () => {
                     {createSectionLink(
                       "/acerca-de",
                       "mision-vision",
-                      "Misión visión y objetivos"
+                      "Misión visión y objetivos",
                     )}
                   </MenubarItem>
                   <MenubarItem>
                     {createSectionLink(
                       "/acerca-de",
                       "autoridades",
-                      "Autoridades"
+                      "Autoridades",
                     )}
                   </MenubarItem>
                   {/* <MenubarSub>
@@ -207,42 +207,42 @@ const Navbar = () => {
                     {createSectionLink(
                       "/noticias-comunicados",
                       "cursos",
-                      "Cursos"
+                      "Cursos",
                     )}
                   </MenubarItem>
                   <MenubarItem>
                     {createSectionLink(
                       "/noticias-comunicados",
                       "seminarios",
-                      "Seminarios"
+                      "Seminarios",
                     )}
                   </MenubarItem>
                   <MenubarItem>
                     {createSectionLink(
                       "/noticias-comunicados",
                       "eventos",
-                      "Eventos"
+                      "Eventos",
                     )}
                   </MenubarItem>
                   <MenubarItem>
                     {createSectionLink(
                       "/noticias-comunicados",
                       "convocatorias",
-                      "Convocatorias"
+                      "Convocatorias",
                     )}
                   </MenubarItem>
                   <MenubarItem>
                     {createSectionLink(
                       "/noticias-comunicados",
                       "ofertas",
-                      "Ofertas académicas"
+                      "Ofertas académicas",
                     )}
                   </MenubarItem>
                   <MenubarItem>
                     {createSectionLink(
                       "/noticias-comunicados",
                       "publicaciones",
-                      "Publicaciones"
+                      "Publicaciones",
                     )}
                   </MenubarItem>
                 </MenubarContent>
@@ -283,7 +283,7 @@ const Navbar = () => {
                           handleNavigation(
                             "/informacion-academica",
                             "recursos-virtuales",
-                            e
+                            e,
                           )
                         }
                       >
@@ -295,7 +295,7 @@ const Navbar = () => {
                           handleNavigation(
                             "/informacion-academcia",
                             "plan-estudios",
-                            e
+                            e,
                           )
                         }
                       >
@@ -307,7 +307,7 @@ const Navbar = () => {
                           handleNavigation(
                             "/informacion-academica",
                             "horarios",
-                            e
+                            e,
                           )
                         }
                       >
@@ -319,7 +319,7 @@ const Navbar = () => {
                           handleNavigation(
                             "/informacion-academica",
                             "calendario",
-                            e
+                            e,
                           )
                         }
                       >
@@ -331,7 +331,7 @@ const Navbar = () => {
                           handleNavigation(
                             "/informacion-academica",
                             "reglamentos",
-                            e
+                            e,
                           )
                         }
                       >
@@ -395,7 +395,7 @@ const Navbar = () => {
                           handleNavigation(
                             "/noticias-comunicados",
                             "seminarios",
-                            e
+                            e,
                           )
                         }
                       >
@@ -407,7 +407,7 @@ const Navbar = () => {
                           handleNavigation(
                             "/noticias-comunicados",
                             "eventos",
-                            e
+                            e,
                           )
                         }
                       >
@@ -419,7 +419,7 @@ const Navbar = () => {
                           handleNavigation(
                             "/noticias-comunicados",
                             "convocatorias",
-                            e
+                            e,
                           )
                         }
                       >
@@ -431,7 +431,7 @@ const Navbar = () => {
                           handleNavigation(
                             "/noticias-comunicados",
                             "ofertas",
-                            e
+                            e,
                           )
                         }
                       >
@@ -443,7 +443,7 @@ const Navbar = () => {
                           handleNavigation(
                             "/noticias-comunicados",
                             "publicaciones",
-                            e
+                            e,
                           )
                         }
                       >
