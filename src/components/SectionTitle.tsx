@@ -14,7 +14,7 @@ const SectionTitle = ({
 }: TitleSectionProps) => {
   return (
     <div className="flex items-center gap-2">
-      {!noIcon && <Play />}
+      {!noIcon && <Play className="hidden md:inline"/>}
 
       <h2 className={cn("font-bold text-2xl md:text-3xl flex", className)}>
         {children}
