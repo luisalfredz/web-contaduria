@@ -17,6 +17,7 @@ import {
 import { motion } from "motion/react";
 import CardVideo from "@/components/CardVideo";
 import SectionTitle from "@/components/SectionTitle";
+import Image from "next/image";
 
 const Home = () => {
   const { videos } = useVideos();
@@ -146,7 +147,9 @@ const Home = () => {
                   <CardTitle className="text-lg font-semibold mb-2">
                     {item.title}
                   </CardTitle>
-                  <CardDescription className="leading-loose">{item.description}</CardDescription>
+                  <CardDescription className="leading-loose">
+                    {item.description}
+                  </CardDescription>
                 </Card>
               </motion.div>
             ))}
@@ -356,18 +359,32 @@ const Home = () => {
           viewport={{ margin: "-100px" }}
           variants={containerVariants}
         >
-          <motion.h2
+          <motion.div
             variants={itemVariants}
-            className="text-3xl font-bold mb-4"
+            className="grid grid-cols-1 md:grid-cols-3 gap-4"
           >
-            ¿Listo para comenzar tu futuro?
-          </motion.h2>
-          <motion.p
-            variants={itemVariants}
-            className="text-lg text-gray-600 dark:text-gray-300 mb-6"
-          >
-            Únete a nuestra comunidad de futuros ingenieros de sistemas
-          </motion.p>
+            <div className="my-auto text-center">
+              <h3 className="text-3xl font-bold mb-4">
+                ¿Listo para comenzar tu futuro?
+              </h3>
+              <p className="text-lg text-gray-600 dark:text-gray-300 mb-6">
+                Únete a nuestra comunidad de futuros ingenieros de sistemas
+              </p>
+            </div>
+            <motion.div
+              variants={cardVariants}
+              whileHover={{ y: -10 }}
+              className="col-span-2"
+            >
+              <Image
+                src={"/img/historia/5.jpg"}
+                alt="comunidad"
+                width={600}
+                height={300}
+                className="w-3/4 mx-auto shadown-xl rounded-lg"
+              />
+            </motion.div>
+          </motion.div>
           {/* <motion.iframe
             variants={itemVariants}
             src="https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2Ftu_pagina%2Fposts%2FID_DE_PUBLICACION"
