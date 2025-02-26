@@ -204,7 +204,7 @@ const PublicationDialog = ({
 
   return (
     <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
-      <DialogContent className="max-w-[95%] md:max-w-[80%] lg:max-w-[50%] max-h-[80vh] overflow-y-auto">
+      <DialogContent className="max-w-[95%] md:max-w-[80%] xxl:max-w-[50%] max-h-[90vh] overflow-y-auto z-[99999]">
         <DialogHeader>
           <DialogTitle className="text-xl">{data.title}</DialogTitle>
           <DialogDescription className="flex items-center gap-1">
