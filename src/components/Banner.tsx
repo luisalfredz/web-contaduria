@@ -75,7 +75,8 @@ const Banner = ({ title }: BannerProps) => {
               }}
               className="text-center lg:text-start text-lg md:text-xl text-white/90"
             >
-              Aqui el lema de la carrera
+              La Universidad Pública de El Alto, forjando profesionales para el
+              desarrollo de Bolivia.
             </motion.p>
           </div>
         </div>
