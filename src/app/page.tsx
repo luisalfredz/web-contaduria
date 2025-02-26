@@ -121,25 +121,19 @@ const Home = () => {
             transformación digital y desarrollar soluciones tecnológicas
             innovadoras que impacten en la sociedad.
           </motion.p>
-          <motion.div className="grid md:grid-cols-3 gap-6">
+          <motion.div className="grid md:grid-cols-2 gap-6">
             {[
               {
                 icon: <Code2 className="w-12 h-12 mb-4 text-primary" />,
-                title: "Desarrollo de Software",
+                title: "Informática y Telecomunicaciones",
                 description:
-                  "Aprende a crear aplicaciones y sistemas utilizando las últimas tecnologías.",
+                  "Domina el desarrollo de software, aplicaciones web/móviles y la gestión de infraestructuras de redes con tecnologías de vanguardia. Aprenderás arquitectura de sistemas, ciberseguridad y protocolos de comunicación para crear soluciones tecnológicas innovadoras que respondan a los desafíos del mundo digital actual.",
               },
               {
                 icon: <BrainCircuit className="w-12 h-12 mb-4 text-primary" />,
-                title: "Inteligencia Artificial",
+                title: "Control y Automatización",
                 description:
-                  "Explora el futuro con machine learning y sistemas inteligentes.",
-              },
-              {
-                icon: <Laptop className="w-12 h-12 mb-4 text-primary" />,
-                title: "Infraestructura TI",
-                description:
-                  "Diseña y gestiona sistemas y redes empresariales.",
+                  "Especialízate en el diseño de sistemas inteligentes que revolucionan industrias mediante inteligencia artificial y robótica avanzada. Desarrollarás competencias en análisis de datos, algoritmos predictivos y sistemas de control para liderar proyectos de automatización industrial y transformación digital.",
               },
             ].map((item, index) => (
               <motion.div
@@ -152,7 +146,7 @@ const Home = () => {
                   <CardTitle className="text-lg font-semibold mb-2">
                     {item.title}
                   </CardTitle>
-                  <CardDescription>{item.description}</CardDescription>
+                  <CardDescription className="leading-loose">{item.description}</CardDescription>
                 </Card>
               </motion.div>
             ))}
@@ -297,7 +291,7 @@ const Home = () => {
       </Section>
 
       {/* Nueva Sección de Proyectos y Documentos */}
-      <Section>
+      {/* <Section>
         <motion.div
           initial="hidden"
           whileInView="visible"
@@ -352,7 +346,7 @@ const Home = () => {
             ))}
           </motion.div>
         </motion.div>
-      </Section>
+      </Section> */}
 
       {/* Sección CTA */}
       <Section>
