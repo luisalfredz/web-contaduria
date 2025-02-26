@@ -13,11 +13,13 @@ import {
   FileText,
   Play,
   Github,
+  ChevronRight,
 } from "lucide-react";
 import { motion } from "motion/react";
 import CardVideo from "@/components/CardVideo";
 import SectionTitle from "@/components/SectionTitle";
 import Image from "next/image";
+import { CustomLink } from "@/components/CustomLink";
 
 const Home = () => {
   const { videos } = useVideos();
@@ -270,13 +272,13 @@ const Home = () => {
               <SectionTitle noIcon>Videos Destacados</SectionTitle>
             </motion.div>
             {videos && videos?.length > 3 && (
-              <motion.button
-                variants={itemVariants}
-                whileHover={{ scale: 1.05 }}
-                className="text-blue-600 hover:text-blue-800 flex items-center gap-2"
+              <CustomLink
+                href={"/videos/"}
+                className="group flex items-center text-primary hover:text-primary/80 transition-colors"
               >
-                Ver todos <Play size={16} />
-              </motion.button>
+                Ver todos
+                <ChevronRight className="h-4 w-4 ml-1 group-hover:translate-x-1 transition-transform" />
+              </CustomLink>
             )}
           </div>
           <motion.div className="grid md:grid-cols-3 gap-6">
