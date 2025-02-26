@@ -152,16 +152,16 @@ const Footer = () => {
             reservados.
           </p>
           <p className="text-muted-foreground text-sm">
-            Desarrollado por{" "}
+            Desarrollado por: {" "}
             <Link
               href={
                 "https://www.linkedin.com/in/luis-alfredo-cc?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"
               }
               className="text-primary"
+              target="_blank"
             >
-              L-Canaviri
-            </Link>{" "}
-            - Luna
+              L-Canaviri - Luna
+            </Link>{" "}            
           </p>
         </div>
       </div>
