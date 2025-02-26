@@ -65,6 +65,7 @@ const PublicationCard = ({
       date: formatDate(event.evento_fecha),
       fullData: event,
       type: "event",
+      etiqueta: event.evento_tipo
     };
   } else if (call) {
     cardData = {

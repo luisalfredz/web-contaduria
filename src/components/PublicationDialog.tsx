@@ -13,6 +13,8 @@ import { Call } from "@/types/calls";
 import { formatDate } from "@/util/formatDate";
 import { Dispatch, SetStateAction } from "react";
 import parse from "html-react-parser";
+import { Offer } from "@/types/academicOffer";
+import { Publication } from "@/types/publication";
 
 // Mapa de renderizadores de contenido según tipo
 const contentRenderers = {
@@ -51,9 +53,7 @@ const contentRenderers = {
               <p>{formatDate(data.det_fecha_ini)}</p>
             </div>
             <div>
-              <h4 className="font-semibold uppercase">
-                Finalización:
-              </h4>
+              <h4 className="font-semibold uppercase">Finalización:</h4>
               <p>{formatDate(data.det_fecha_fin)}</p>
             </div>
             <div>
@@ -118,9 +118,7 @@ const contentRenderers = {
               <p>{formatDate(data.det_fecha_ini)}</p>
             </div>
             <div>
-              <h4 className="font-semibold uppercase">
-                Finalización:
-              </h4>
+              <h4 className="font-semibold uppercase">Finalización:</h4>
               <p>{formatDate(data.det_fecha_fin)}</p>
             </div>
             <div>
@@ -151,29 +149,111 @@ const contentRenderers = {
     </div>
   ),
   event: (data: Event) => (
-    <>
-      <p className="mb-4">{data.evento_descripcion}</p>
-      <div className="mt-4">
-        <h4 className="font-semibold">Lugar:</h4>
-        <p>{data.evento_lugar}</p>
+    <div className="flex flex-col space-y-6">
+      {/* Descripción del evento */}
+      <div>{parse(data.evento_descripcion)}</div>
+
+      {/* Información y Fechas */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {/* Bloque de Información */}
+        <div className="shadow-sm border border-gray-100 p-5 rounded-lg">
+          <h3 className="text-lg font-bold uppercase mb-4 border-b pb-2">
+            Información
+          </h3>
+          <div className="space-y-4">
+            <div>
+              <h4 className="font-semibold uppercase mb-1">Lugar:</h4>
+              <p>{data.evento_lugar}</p>
+            </div>
+
+            {/* Puedes agregar más información aquí si es necesario */}
+          </div>
+        </div>
+
+        {/* Bloque de Fechas y Horarios */}
+        <div className="shadow-sm border border-gray-100 p-5 rounded-lg">
+          <h3 className="text-lg font-bold uppercase mb-4 border-b pb-2">
+            Fechas y horarios
+          </h3>
+          <div className="space-y-4">
+            <div>
+              <h4 className="font-semibold uppercase mb-1">Inicio:</h4>
+              <p>{formatDate(data.evento_fecha)}</p>
+            </div>
+            <div>
+              <h4 className="font-semibold uppercase mb-1">Hora de inicio:</h4>
+              <p>{data.evento_hora}</p>
+            </div>
+          </div>
+        </div>
       </div>
-    </>
+    </div>
   ),
 
   call: (data: Call) => (
-    <>
-      <p className="mb-4">{data.con_descripcion}</p>
-      <div className="grid grid-cols-2 gap-4 mt-4">
-        <div>
-          <h4 className="font-semibold">Fecha inicio:</h4>
-          <p>{formatDate(data.con_fecha_inicio)}</p>
-        </div>
-        <div>
-          <h4 className="font-semibold">Fecha fin:</h4>
-          <p>{formatDate(data.con_fecha_fin)}</p>
+    <div className="flex flex-col">
+      <div className="mb-6">{parse(data.con_descripcion)}</div>
+
+      <div className="border p-4 rounded-lg">
+        <h3 className="uppercase text-lg font-bold mb-3 border-b pb-2">
+          Fechas y horarios
+        </h3>
+        <div className="space-y-3">
+          <div>
+            <h4 className="font-semibold uppercase">Inicio:</h4>
+            <p>{formatDate(data.con_fecha_inicio)}</p>
+          </div>
+          <div>
+            <h4 className="font-semibold uppercase">Finalización:</h4>
+            <p>{formatDate(data.con_fecha_fin)}</p>
+          </div>
         </div>
       </div>
-    </>
+    </div>
+  ),
+  offer: (data: Offer) => (
+    <div className="flex flex-col space-y-6">
+      {/* Descripción de la oferta */}
+      <div className="mb-6">{parse(data.ofertas_descripcion)}</div>
+
+      {/* Fechas y horarios */}
+      <div className="border p-5 rounded-lg shadow-sm">
+        <h3 className="uppercase text-lg font-bold mb-4 border-b pb-2">
+          Fechas y horarios
+        </h3>
+        <div className="space-y-4">
+          <div>
+            <h4 className="font-semibold uppercase mb-1">Inicio:</h4>
+            <p>{formatDate(data.ofertas_inscripciones_ini)}</p>
+          </div>
+          <div>
+            <h4 className="font-semibold uppercase mb-1">Finalización:</h4>
+            <p>{formatDate(data.ofertas_inscripciones_fin)}</p>
+          </div>
+          <div>
+            <h4 className="font-semibold uppercase mb-1">Examen:</h4>
+            <p>{formatDate(data.ofertas_fecha_examen)}</p>
+          </div>
+        </div>
+      </div>
+
+      {/* Referencias */}
+      <div className="border p-5 rounded-lg shadow-sm col-span-1 md:col-span-2">
+        <h3 className="text-lg font-bold mb-4 border-b pb-2">Referencias</h3>
+        <p className="text-lg font-bold">{data.ofertas_referencia}</p>
+      </div>
+    </div>
+  ),
+
+  publication: (data: Publication) => (
+    <div className="flex flex-col space-y-6">
+      {/* Descripción del evento */}
+      <div>{parse(data.publicaciones_descripcion)}</div>
+      <div>
+        <h4 className="font-semibold uppercase mb-1">Fecha:</h4>
+        <p>{formatDate(data.publicaciones_fecha)}</p>
+      </div>
+    </div>
   ),
 };
 
