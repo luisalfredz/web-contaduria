@@ -3,7 +3,6 @@ import CardVideo from "@/components/CardVideo";
 import Section from "@/components/Section";
 import SectionTitle from "@/components/SectionTitle";
 import { useVideos } from "@/hooks/useVideos";
-import { Play } from "lucide-react";
 import { motion, useInView } from "motion/react";
 import { useRef } from "react";
 
@@ -11,26 +10,6 @@ const VideosPage = () => {
   const { videos } = useVideos();
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, amount: 0.3 });
-
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.2,
-      },
-    },
-  };
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: 0.5,
-      },
-    },
-  };
 
   const cardVariants = {
     hidden: { opacity: 0, scale: 0.8 },

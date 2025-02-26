@@ -10,9 +10,6 @@ import {
   Laptop,
   Trophy,
   BrainCircuit,
-  FileText,
-  Play,
-  Github,
   ChevronRight,
 } from "lucide-react";
 import { motion } from "motion/react";
@@ -69,35 +66,35 @@ const Home = () => {
   };
 
   // Datos de ejemplo para proyectos/documentos
-  const projects = [
-    {
-      id: 1,
-      title: "Sistema de Gestión Hospitalaria",
-      type: "Proyecto",
-      description:
-        "Desarrollo de un sistema integral para la gestión de hospitales usando React y Node.js",
-      authors: "Equipo de estudiantes 2024",
-      link: "#",
-    },
-    {
-      id: 2,
-      title: "Machine Learning en Agricultura",
-      type: "Investigación",
-      description:
-        "Investigación sobre la aplicación de ML en la optimización de cultivos",
-      authors: "Dr. García y estudiantes",
-      link: "#",
-    },
-    {
-      id: 3,
-      title: "Plan Curricular 2024",
-      type: "Documento",
-      description:
-        "Plan de estudios actualizado de la carrera de Ingeniería de Sistemas",
-      authors: "Comité Académico",
-      link: "#",
-    },
-  ];
+  // const projects = [
+  //   {
+  //     id: 1,
+  //     title: "Sistema de Gestión Hospitalaria",
+  //     type: "Proyecto",
+  //     description:
+  //       "Desarrollo de un sistema integral para la gestión de hospitales usando React y Node.js",
+  //     authors: "Equipo de estudiantes 2024",
+  //     link: "#",
+  //   },
+  //   {
+  //     id: 2,
+  //     title: "Machine Learning en Agricultura",
+  //     type: "Investigación",
+  //     description:
+  //       "Investigación sobre la aplicación de ML en la optimización de cultivos",
+  //     authors: "Dr. García y estudiantes",
+  //     link: "#",
+  //   },
+  //   {
+  //     id: 3,
+  //     title: "Plan Curricular 2024",
+  //     type: "Documento",
+  //     description:
+  //       "Plan de estudios actualizado de la carrera de Ingeniería de Sistemas",
+  //     authors: "Comité Académico",
+  //     link: "#",
+  //   },
+  // ];
 
   return (
     <>

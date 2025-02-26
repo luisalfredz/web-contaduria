@@ -2,7 +2,6 @@
 import { motion, useInView } from "framer-motion";
 import { useRef, useState, useEffect } from "react";
 import { Award } from "lucide-react";
-import { useAcademicData } from "@/hooks/useAcademicData";
 import { useInstitutionData } from "@/hooks/useInstitutionData";
 
 interface BannerProps {
