@@ -1,13 +1,14 @@
-'use client'
-import NewsCard from "@/components/NewsCard";
+"use client";
+import PublicationCard from "@/components/PublicationCard";
 import Section from "@/components/Section";
 import SectionTitle from "@/components/SectionTitle";
-import { convocatorias } from "@/mocks/noticiasData";
+import { useCalls } from "@/hooks/useCalls";
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
 
 const Convocatorias = () => {
+  const { calls } = useCalls();
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, amount: 0.3 });
 
@@ -69,22 +70,19 @@ const Convocatorias = () => {
         initial="hidden"
         animate={isInView ? "visible" : "hidden"}
       >
-        {convocatorias.map((data, _index) => (
-          <motion.div
-            key={`evento-${_index}`}
-            variants={item}
-            whileHover={{
-              scale: 1.03,
-              transition: { duration: 0.2 },
-            }}
-          >
-            <NewsCard
-              date={data.startDate}
-              image={data.image}
-              title={data.title}
-            />
-          </motion.div>
-        ))}
+        {calls &&
+          calls.map((data, _index) => (
+            <motion.div
+              key={`evento-${_index}`}
+              variants={item}
+              whileHover={{
+                scale: 1.03,
+                transition: { duration: 0.2 },
+              }}
+            >
+              <PublicationCard call={data} />
+            </motion.div>
+          ))}
       </motion.div>
     </Section>
   );

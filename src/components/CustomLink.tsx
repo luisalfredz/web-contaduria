@@ -13,7 +13,7 @@ export function CustomLink({ href, children, className }: LinkProps) {
       href={href}
       className={cn(
         "text-primary hover:text-primary/80 transition-colors",
-        className
+        className,
       )}
     >
       {children}

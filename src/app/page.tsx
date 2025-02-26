@@ -1,12 +1,8 @@
 "use client";
 import Banner from "@/components/Banner";
 import Section from "@/components/Section";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardTitle,
-} from "@/components/ui/card";
+import { Card, CardDescription, CardTitle } from "@/components/ui/card";
+import { useVideos } from "@/hooks/useVideos";
 import {
   Code2,
   BookOpen,
@@ -14,13 +10,17 @@ import {
   Laptop,
   Trophy,
   BrainCircuit,
-  FileText,
-  Play,
-  Github,
+  ChevronRight,
 } from "lucide-react";
 import { motion } from "motion/react";
+import CardVideo from "@/components/CardVideo";
+import SectionTitle from "@/components/SectionTitle";
+import Image from "next/image";
+import { CustomLink } from "@/components/CustomLink";
 
 const Home = () => {
+  const { videos } = useVideos();
+
   // Animation variants
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -65,61 +65,36 @@ const Home = () => {
     },
   };
 
-  // Datos de ejemplo para videos
-  const videos = [
-    {
-      id: 1,
-      title: "Inauguración del Laboratorio de IA",
-      thumbnail: "/api/placeholder/400/225",
-      duration: "5:30",
-      date: "2024-02-15",
-    },
-    {
-      id: 2,
-      title: "Feria de Proyectos 2024",
-      thumbnail: "/api/placeholder/400/225",
-      duration: "8:45",
-      date: "2024-01-20",
-    },
-    {
-      id: 3,
-      title: "Charla: El futuro de la Programación",
-      thumbnail: "/api/placeholder/400/225",
-      duration: "15:20",
-      date: "2024-01-10",
-    },
-  ];
-
   // Datos de ejemplo para proyectos/documentos
-  const projects = [
-    {
-      id: 1,
-      title: "Sistema de Gestión Hospitalaria",
-      type: "Proyecto",
-      description:
-        "Desarrollo de un sistema integral para la gestión de hospitales usando React y Node.js",
-      authors: "Equipo de estudiantes 2024",
-      link: "#",
-    },
-    {
-      id: 2,
-      title: "Machine Learning en Agricultura",
-      type: "Investigación",
-      description:
-        "Investigación sobre la aplicación de ML en la optimización de cultivos",
-      authors: "Dr. García y estudiantes",
-      link: "#",
-    },
-    {
-      id: 3,
-      title: "Plan Curricular 2024",
-      type: "Documento",
-      description:
-        "Plan de estudios actualizado de la carrera de Ingeniería de Sistemas",
-      authors: "Comité Académico",
-      link: "#",
-    },
-  ];
+  // const projects = [
+  //   {
+  //     id: 1,
+  //     title: "Sistema de Gestión Hospitalaria",
+  //     type: "Proyecto",
+  //     description:
+  //       "Desarrollo de un sistema integral para la gestión de hospitales usando React y Node.js",
+  //     authors: "Equipo de estudiantes 2024",
+  //     link: "#",
+  //   },
+  //   {
+  //     id: 2,
+  //     title: "Machine Learning en Agricultura",
+  //     type: "Investigación",
+  //     description:
+  //       "Investigación sobre la aplicación de ML en la optimización de cultivos",
+  //     authors: "Dr. García y estudiantes",
+  //     link: "#",
+  //   },
+  //   {
+  //     id: 3,
+  //     title: "Plan Curricular 2024",
+  //     type: "Documento",
+  //     description:
+  //       "Plan de estudios actualizado de la carrera de Ingeniería de Sistemas",
+  //     authors: "Comité Académico",
+  //     link: "#",
+  //   },
+  // ];
 
   return (
     <>
@@ -133,12 +108,11 @@ const Home = () => {
           viewport={{ margin: "-100px" }}
           variants={containerVariants}
         >
-          <motion.h2
-            variants={itemVariants}
-            className="text-3xl font-bold mb-4"
-          >
-            Forma tu futuro en el mundo digital
-          </motion.h2>
+          <motion.div variants={itemVariants} className="mb-4">
+            <SectionTitle noIcon>
+              Forma tu futuro en el mundo digital
+            </SectionTitle>
+          </motion.div>
           <motion.p
             variants={itemVariants}
             className="text-lg text-gray-600 dark:text-gray-300 mb-6"
@@ -147,25 +121,19 @@ const Home = () => {
             transformación digital y desarrollar soluciones tecnológicas
             innovadoras que impacten en la sociedad.
           </motion.p>
-          <motion.div className="grid md:grid-cols-3 gap-6">
+          <motion.div className="grid md:grid-cols-2 gap-6">
             {[
               {
                 icon: <Code2 className="w-12 h-12 mb-4 text-primary" />,
-                title: "Desarrollo de Software",
+                title: "Informática y Telecomunicaciones",
                 description:
-                  "Aprende a crear aplicaciones y sistemas utilizando las últimas tecnologías.",
+                  "Domina el desarrollo de software, aplicaciones web/móviles y la gestión de infraestructuras de redes con tecnologías de vanguardia. Aprenderás arquitectura de sistemas, ciberseguridad y protocolos de comunicación para crear soluciones tecnológicas innovadoras que respondan a los desafíos del mundo digital actual.",
               },
               {
                 icon: <BrainCircuit className="w-12 h-12 mb-4 text-primary" />,
-                title: "Inteligencia Artificial",
+                title: "Control y Automatización",
                 description:
-                  "Explora el futuro con machine learning y sistemas inteligentes.",
-              },
-              {
-                icon: <Laptop className="w-12 h-12 mb-4 text-primary" />,
-                title: "Infraestructura TI",
-                description:
-                  "Diseña y gestiona sistemas y redes empresariales.",
+                  "Especialízate en el diseño de sistemas inteligentes que revolucionan industrias mediante inteligencia artificial y robótica avanzada. Desarrollarás competencias en análisis de datos, algoritmos predictivos y sistemas de control para liderar proyectos de automatización industrial y transformación digital.",
               },
             ].map((item, index) => (
               <motion.div
@@ -178,7 +146,9 @@ const Home = () => {
                   <CardTitle className="text-lg font-semibold mb-2">
                     {item.title}
                   </CardTitle>
-                  <CardDescription>{item.description}</CardDescription>
+                  <CardDescription className="leading-loose">
+                    {item.description}
+                  </CardDescription>
                 </Card>
               </motion.div>
             ))}
@@ -187,19 +157,16 @@ const Home = () => {
       </Section>
 
       {/* Sección ¿Por qué estudiar con nosotros? */}
-      <Section>
+      <Section bgBackground>
         <motion.div
           initial="hidden"
           whileInView="visible"
           viewport={{ margin: "-100px" }}
           variants={containerVariants}
         >
-          <motion.h2
-            variants={itemVariants}
-            className="text-3xl font-bold mb-8"
-          >
-            ¿Por qué estudiar con nosotros?
-          </motion.h2>
+          <motion.div variants={itemVariants} className="mb-8">
+            <SectionTitle noIcon>¿Por qué estudiar con nosotros?</SectionTitle>
+          </motion.div>
           <motion.div className="grid md:grid-cols-2 gap-8">
             {[
               {
@@ -262,12 +229,11 @@ const Home = () => {
           viewport={{ margin: "-100px" }}
           variants={containerVariants}
         >
-          <motion.h2
-            variants={itemVariants}
-            className="text-3xl font-bold mb-8 text-center"
-          >
-            Nuestra Carrera en Números
-          </motion.h2>
+          <motion.div variants={itemVariants} className="mb-8">
+            <SectionTitle noIcon className="mx-auto">
+              Nuestra Carrera en Números
+            </SectionTitle>
+          </motion.div>
           <motion.div className="grid md:grid-cols-4 gap-6 text-center">
             {[
               { value: "95%", label: "Empleabilidad" },
@@ -291,7 +257,7 @@ const Home = () => {
       </Section>
 
       {/* Nueva Sección de Videos */}
-      <Section>
+      <Section bgBackground>
         <motion.div
           initial="hidden"
           whileInView="visible"
@@ -299,42 +265,27 @@ const Home = () => {
           variants={containerVariants}
         >
           <div className="flex justify-between items-center mb-8">
-            <motion.h2 variants={itemVariants} className="text-3xl font-bold">
-              Videos Destacados
-            </motion.h2>
-            <motion.button
-              variants={itemVariants}
-              whileHover={{ scale: 1.05 }}
-              className="text-blue-600 hover:text-blue-800 flex items-center gap-2"
-            >
-              Ver todos <Play size={16} />
-            </motion.button>
+            <motion.div variants={itemVariants}>
+              <SectionTitle noIcon>Videos Destacados</SectionTitle>
+            </motion.div>
+            {videos && videos?.length > 3 && (
+              <CustomLink
+                href={"/noticias-comunicados/videos/"}
+                className="group flex items-center text-primary hover:text-primary/80 transition-colors"
+              >
+                Ver todos
+                <ChevronRight className="h-4 w-4 ml-1 group-hover:translate-x-1 transition-transform" />
+              </CustomLink>
+            )}
           </div>
           <motion.div className="grid md:grid-cols-3 gap-6">
-            {videos.map((video) => (
+            {videos?.slice(0, 3).map((video, _index) => (
               <motion.div
-                key={video.id}
+                key={`video-${_index}`}
                 variants={cardVariants}
                 whileHover={{ y: -10 }}
               >
-                <Card className="overflow-hidden shadow-lg">
-                  <div className="relative">
-                    <img
-                      src={video.thumbnail}
-                      alt={video.title}
-                      className="w-full h-48 object-cover"
-                    />
-                    <span className="absolute bottom-2 right-2 bg-black bg-opacity-75 text-white px-2 py-1 rounded text-sm">
-                      {video.duration}
-                    </span>
-                  </div>
-                  <CardContent>
-                    <CardTitle className="text-lg">{video.title}</CardTitle>
-                    <CardDescription>
-                      {new Date(video.date).toLocaleDateString()}
-                    </CardDescription>
-                  </CardContent>
-                </Card>
+                <CardVideo video={video} />
               </motion.div>
             ))}
           </motion.div>
@@ -342,7 +293,7 @@ const Home = () => {
       </Section>
 
       {/* Nueva Sección de Proyectos y Documentos */}
-      <Section>
+      {/* <Section>
         <motion.div
           initial="hidden"
           whileInView="visible"
@@ -350,9 +301,9 @@ const Home = () => {
           variants={containerVariants}
         >
           <div className="flex justify-between items-center mb-8">
-            <motion.h2 variants={itemVariants} className="text-3xl font-bold">
-              Proyectos y Documentos
-            </motion.h2>
+            <motion.div variants={itemVariants}>
+              <SectionTitle noIcon>Proyectos y Documentos</SectionTitle>
+            </motion.div>
             <motion.button
               variants={itemVariants}
               whileHover={{ scale: 1.05 }}
@@ -397,7 +348,7 @@ const Home = () => {
             ))}
           </motion.div>
         </motion.div>
-      </Section>
+      </Section> */}
 
       {/* Sección CTA */}
       <Section>
@@ -407,26 +358,40 @@ const Home = () => {
           viewport={{ margin: "-100px" }}
           variants={containerVariants}
         >
-          <motion.h2
+          <motion.div
             variants={itemVariants}
-            className="text-3xl font-bold mb-4"
+            className="grid grid-cols-1 md:grid-cols-3 gap-4"
           >
-            ¿Listo para comenzar tu futuro?
-          </motion.h2>
-          <motion.p
-            variants={itemVariants}
-            className="text-lg text-gray-600 dark:text-gray-300 mb-6"
-          >
-            Únete a nuestra comunidad de futuros ingenieros de sistemas
-          </motion.p>
-          <motion.iframe
+            <div className="my-auto text-center">
+              <h3 className="text-3xl font-bold mb-4">
+                ¿Listo para comenzar tu futuro?
+              </h3>
+              <p className="text-lg text-gray-600 dark:text-gray-300 mb-6">
+                Únete a nuestra comunidad de futuros ingenieros de sistemas
+              </p>
+            </div>
+            <motion.div
+              variants={cardVariants}
+              whileHover={{ y: -10 }}
+              className="col-span-2"
+            >
+              <Image
+                src={"/img/historia/5.jpg"}
+                alt="comunidad"
+                width={600}
+                height={300}
+                className="w-3/4 mx-auto shadown-xl rounded-lg"
+              />
+            </motion.div>
+          </motion.div>
+          {/* <motion.iframe
             variants={itemVariants}
             src="https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2Ftu_pagina%2Fposts%2FID_DE_PUBLICACION"
             width="500"
             height="600"
             className="border: none; overflow: hidden;"
             scrolling="no"
-          ></motion.iframe>
+          ></motion.iframe> */}
         </motion.div>
       </Section>
     </>

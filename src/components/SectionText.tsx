@@ -1,15 +1,37 @@
 import { cn } from "@/lib/utils";
+import parse from "html-react-parser";
 
-interface SectionText {
+interface SectionTextProps {
   className?: string;
-  children: React.ReactNode;
+  // Cambiamos el tipo para aceptar string | ReactNode
+  children?: string | React.ReactNode;
 }
 
-const SectionText = ({ children, className }: SectionText) => {
+const SectionText = ({ children, className }: SectionTextProps) => {
+  // Si children es un string, lo parseamos como HTML
+  if (typeof children === "string") {
+    return (
+      <div
+        className={cn(
+          className,
+          "text-gray-600 dark:text-gray-400 text-justify text-base/8",
+        )}
+      >
+        {parse(children)}
+      </div>
+    );
+  }
+
+  // Si no es string, lo renderizamos directamente
   return (
-    <p className={cn(className, "text-gray-600 dark:text-gray-400 text-justify text-base/8")}>
+    <div
+      className={cn(
+        className,
+        "text-gray-600 dark:text-gray-400 text-justify text-base/8",
+      )}
+    >
       {children}
-    </p>
+    </div>
   );
 };
 

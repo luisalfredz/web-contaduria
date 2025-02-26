@@ -1,33 +1,33 @@
+"use client";
 import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
+import { useRef, useState, useEffect } from "react";
+import { Award } from "lucide-react";
+import { useInstitutionData } from "@/hooks/useInstitutionData";
 
 interface BannerProps {
   title: string;
 }
 
 const Banner = ({ title }: BannerProps) => {
+  const { institionData } = useInstitutionData();
+  const [randomBackground, setRandomBackground] = useState<string>("");
   const ref = useRef(null);
   const isInView = useInView(ref, { amount: 0.5 });
   const titleArray = title.split("");
 
-  const container = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.05,
-        delayChildren: 0.5,
-      },
-    },
-  };
-
-  const child = {
-    hidden: { opacity: 0, y: 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-    },
-  };
+  // Seleccionar una imagen de fondo aleatoria cuando el componente se monta
+  useEffect(() => {
+    if (
+      institionData &&
+      institionData.portada &&
+      institionData.portada.length > 0
+    ) {
+      const randomIndex = Math.floor(
+        Math.random() * institionData.portada.length,
+      );
+      setRandomBackground(institionData.portada[randomIndex].portada_imagen);
+    }
+  }, [institionData]);
 
   const repeatAnimation = {
     hidden: { opacity: 0 },
@@ -54,18 +54,28 @@ const Banner = ({ title }: BannerProps) => {
   };
 
   return (
-    <div className="pt-16">
+    <div className="pt-16 relative">
       <div
         ref={ref}
-        className="h-[50vh] lg:h-[80vh] bg-[url(/_5.jpg)] bg-cover bg-center"
+        className="h-[50vh] lg:h-[100vh] bg-cover bg-center"
+        style={{
+          backgroundImage: `url(${process.env.NEXT_PUBLIC_API_URL}/InstitucionUpea/Portada/${randomBackground})`,
+        }}
       >
+        {/* Etiqueta de acreditación */}
+        <div className="absolute top-4 right-4 z-20 top-20 bg-yellow-600 text-white py-3 px-4 rounded-lg shadow-lg flex items-center space-x-2 cursor-default mt-20">
+          <Award className="w-5 h-5" />
+          <span className="font-bold text-sm md:text-base">
+            ACREDITADO POR CEUB
+          </span>
+        </div>
         <div className="h-full inset-0 bg-black/55 flex">
           <div className="container mx-auto my-auto lg:px-4">
             <motion.div
               variants={repeatAnimation}
               initial="hidden"
               animate={isInView ? "visible" : "hidden"}
-              className="text-center lg:text-start text-4xl md:text-6xl font-bold text-white mb-4"
+              className="text-center lg:text-start text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-4"
             >
               {titleArray.map((letter, index) => (
                 <motion.span key={index} variants={repeatChild}>
@@ -83,7 +93,8 @@ const Banner = ({ title }: BannerProps) => {
               }}
               className="text-center lg:text-start text-lg md:text-xl text-white/90"
             >
-              Aqui el lema de la carrera
+              La Universidad Pública de El Alto, forjando profesionales para el
+              desarrollo de Bolivia.
             </motion.p>
           </div>
         </div>

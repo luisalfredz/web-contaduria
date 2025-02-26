@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useState } from "react";
 import Particles, { initParticlesEngine } from "@tsparticles/react";
 import {
-  type Container,
+  // type Container,
   type ISourceOptions,
   MoveDirection,
   OutMode,
@@ -22,9 +22,9 @@ const ParticlesBackground = () => {
     });
   }, []);
 
-  const particlesLoaded = async (container?: Container): Promise<void> => {
-    // console.log(container);
-  };
+  // const particlesLoaded = async (container?: Container): Promise<void> => {
+  //   // console.log(container);
+  // };
 
   const options: ISourceOptions = useMemo(
     () => ({
@@ -61,10 +61,16 @@ const ParticlesBackground = () => {
       },
       particles: {
         color: {
-          value: resolvedTheme === "dark" ? "hsl(237, 32%, 86%)" : "hsl(224, 95%, 65%)", // Color de partículas según el tema
+          value:
+            resolvedTheme === "dark"
+              ? "hsl(237, 32%, 86%)"
+              : "hsl(224, 95%, 65%)", // Color de partículas según el tema
         },
         links: {
-          color: resolvedTheme === "dark" ? "hsl(237, 32%, 86%)" : "hsl(224, 95%, 65%)", // Color de enlaces según el tema
+          color:
+            resolvedTheme === "dark"
+              ? "hsl(237, 32%, 86%)"
+              : "hsl(224, 95%, 65%)", // Color de enlaces según el tema
           distance: 200,
           enable: true,
           opacity: 0.5,
@@ -98,7 +104,7 @@ const ParticlesBackground = () => {
       },
       detectRetina: true,
     }),
-    [resolvedTheme] // Actualizamos las opciones cuando cambie el tema
+    [resolvedTheme], // Actualizamos las opciones cuando cambie el tema
   );
 
   if (!init) {
@@ -108,7 +114,7 @@ const ParticlesBackground = () => {
   return (
     <Particles
       id="tsparticles"
-      particlesLoaded={particlesLoaded}
+      // particlesLoaded={particlesLoaded}
       options={options}
     />
   );

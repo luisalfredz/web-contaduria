@@ -5,6 +5,7 @@ import Footer from "@/components/layout/Footer";
 import { ThemeProvider } from "@/components/theme-provider";
 import ParticlesBackground from "@/components/Particles";
 import ScrollToTop from "@/components/ScrollTop";
+import { Suspense } from "react";
 
 export const metadata: Metadata = {
   title: process.env.APP_NAME,
@@ -27,7 +28,9 @@ export default function RootLayout({
         >
           <ParticlesBackground />
           <div className="min-h-screen relative">
-            <Navbar />
+            <Suspense>
+              <Navbar />
+            </Suspense>
             <main className="w-full">{children}</main>
             <Footer />
           </div>
