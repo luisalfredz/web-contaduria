@@ -273,7 +273,7 @@ const Home = () => {
             </motion.div>
             {videos && videos?.length > 3 && (
               <CustomLink
-                href={"/videos/"}
+                href={"/noticias-comunicados/videos/"}
                 className="group flex items-center text-primary hover:text-primary/80 transition-colors"
               >
                 Ver todos
