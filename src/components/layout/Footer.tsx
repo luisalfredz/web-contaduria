@@ -127,7 +127,7 @@ const Footer = () => {
               {logoImages.map((logo, index) => (
                 <div
                   key={index}
-                  className="bg-gray-300 dark:bg-gray-800 rounded-xl p-2"
+                  className="bg-gray-300 dark:bg-gray-800 rounded-xl p-2 hover:bg-gray-400 dark:hover:bg-gray-700"
                 >
                   <Link href={logo.urlSitio} target="_blank">
                     <Image
