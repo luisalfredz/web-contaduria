@@ -64,7 +64,7 @@ const Banner = ({ title }: BannerProps) => {
         }}
       >
         {/* Etiqueta de acreditación */}
-        <div className="absolute mt-[10rem] md:mt-[15rem] lg:mt-[4rem] sm:top-34 right-0 lg:right-4  left-0 lg:left-auto z-20 mx-auto text-white py-3 px-4 rounded-lg shadow text-center space-x-2 cursor-default">
+        <div className="absolute mt-[5rem] md:mt-[15rem] lg:mt-[4rem] sm:top-34 right-0 lg:right-4  left-0 lg:left-auto z-20 mx-auto text-white py-3 px-4 rounded-lg shadow text-center space-x-2 cursor-default">
           <Image
             src="/ceubLogo.png"
             width={500}
