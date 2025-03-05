@@ -37,7 +37,7 @@ body {
   .dark {
     --background: hsl(240, 25%, 6%);
     --foreground: hsl(0, 0%, 98%);
-    --card: hsl(240, 25%, 12%);
+    --card: hsl(240, 25%, 20%);
     --card-foreground: hsl(0, 0%, 98%);
     --popover: hsl(240, 25%, 6%);
     --popover-foreground: hsl(0, 0%, 98%);
