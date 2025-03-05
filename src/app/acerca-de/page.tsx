@@ -152,14 +152,14 @@ const AcercaDe = () => {
           </motion.div>
 
           <motion.div variants={cardVariants} whileHover={{ scale: 1.08 }}>
-            <Card className="h-full shadow-xl bg-background lg:from-blue-950 lg:to-blue-900 border-none opacity-90">
+            <Card className="h-full shadow-xl bg-primary text-white lg:from-blue-950 lg:to-blue-900 opacity-90">
               <CardHeader>
                 <CardTitle className="flex">
                   <FlagIcon className="w-6 h-6 mr-2" /> Misión
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <SectionText>{institionData?.institucion_mision}</SectionText>
+                <SectionText className="text-gray-300 dark:text-gray-300">{institionData?.institucion_mision}</SectionText>
               </CardContent>
             </Card>
           </motion.div>

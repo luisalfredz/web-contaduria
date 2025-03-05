@@ -8,10 +8,10 @@ interface CardVideoProps {
 
 const CardVideo = ({ video }: CardVideoProps) => {
   return (
-    <Card className="h-full shadow-lg bg-background border-0 opacity-90">
+    <Card className="h-full shadow-lg hover:shadow-xl border-0 opacity-90">
       <iframe src={video.video_enlace} className="w-full h-64 " />
       <CardHeader className="opacity-90">
-        <CardTitle className="text-lg">{video.video_titulo}</CardTitle>
+        <CardTitle className="text-lg hover:text-primary cursor-pointer">{video.video_titulo}</CardTitle>
         <CardDescription>
           {parse(video.video_breve_descripcion)}
         </CardDescription>
