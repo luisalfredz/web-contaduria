@@ -19,6 +19,12 @@ import { ArrowRightIcon } from "lucide-react";
 import { motion } from "motion/react";
 import { useExternalLinks } from "@/hooks/useExternalLinks";
 import { useAcademicData } from "@/hooks/useAcademicData";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+} from "@/components/ui/carousel";
+import Autoplay from "embla-carousel-autoplay";
 
 const InformacionAcademica = () => {
   const { links: externalLinks } = useExternalLinks();
@@ -60,52 +66,93 @@ const InformacionAcademica = () => {
       },
     },
   };
+
+  const headerVariants = {
+    hidden: { opacity: 0, y: -20 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: {
+        duration: 0.5,
+      },
+    },
+  };
+
   return (
     <>
       <Banner title="Información Academica" />
       <Section id="recursos-virtuales">
         <motion.div
-          className="flex flex-wrap gap-4"
-          variants={containerVariants}
           initial="hidden"
           whileInView="visible"
           viewport={{ margin: "-100px" }}
+          variants={sectionVariants}
         >
-          {externalLinks?.map((data) => (
-            <motion.div
-              key={`recurso-${data.ei_id}`}
-              variants={cardVariants}
-              whileHover={{ scale: 1.02 }}
-              className="flex-grow basis-[300px] max-w-sm"
+          <motion.div
+            className="flex justify-between items-center mb-8"
+            variants={headerVariants}
+          >
+            <SectionTitle className="text-3xl font-bold">
+              Recursos virtuales
+            </SectionTitle>
+          </motion.div>
+          <motion.div
+            className="flex flex-wrap gap-4 mt-8"
+            variants={containerVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ margin: "-100px" }}
+          >
+            <Carousel
+              plugins={[
+                Autoplay({
+                  stopOnFocusIn: true,
+                  stopOnInteraction: true,
+                  playOnInit: true,
+                  delay: 2000 
+                }),
+              ]}
+              className="w-full h-full"
             >
-              <Card className="mx-auto transition-shadow duration-300 hover:shadow-lg opacity-80">
-                <CardHeader className="pb-1">
-                  <CardTitle className="text-center">
-                    {data.ei_nombre}
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="px-0">
-                  <div className="relative overflow-hidden rounded-md h-48 flex">
-                    <img
-                      src={`${process.env.NEXT_PUBLIC_API_URL}/InstitucionUpea/LinksExternos/${data.ei_imagen}`}
-                      alt={`Logo de ${data.ei_tipo}`}
-                      className="object-contain transition-transform duration-300 hover:scale-105 m-auto"
-                    />
-                  </div>
-                </CardContent>
-                <CardFooter className="flex justify-center">
-                  <Link
-                    href={data.ei_link}
-                    className={buttonVariants({ className: "font-bold" })}
-                    target="_blank"
+              <CarouselContent>
+                {externalLinks?.map((data) => (
+                  <CarouselItem
+                    key={`external-links-${data.ei_id}`}
+                    className="basis-1/2 md:basic-1/4"
                   >
-                    Visitar ahora
-                    <ArrowRightIcon className="ml-2 h-4 w-4" />
-                  </Link>
-                </CardFooter>
-              </Card>
-            </motion.div>
-          ))}
+                    <Card className="mx-auto transition-shadow duration-300 hover:shadow-lg opacity-80">
+                      <CardHeader className="pb-1">
+                        <CardTitle className="text-center">
+                          {data.ei_nombre}
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="px-0">
+                        <div className="relative overflow-hidden rounded-md h-48 flex">
+                          <img
+                            src={`${process.env.NEXT_PUBLIC_API_URL}/InstitucionUpea/LinksExternos/${data.ei_imagen}`}
+                            alt={`Logo de ${data.ei_tipo}`}
+                            className="object-contain transition-transform duration-300 hover:scale-105 m-auto"
+                          />
+                        </div>
+                      </CardContent>
+                      <CardFooter className="flex justify-center">
+                        <Link
+                          href={data.ei_link}
+                          className={buttonVariants({
+                            className: "font-bold",
+                          })}
+                          target="_blank"
+                        >
+                          Visitar ahora
+                          <ArrowRightIcon className="ml-2 h-4 w-4" />
+                        </Link>
+                      </CardFooter>
+                    </Card>
+                  </CarouselItem>
+                ))}
+              </CarouselContent>
+            </Carousel>
+          </motion.div>
         </motion.div>
       </Section>
 
