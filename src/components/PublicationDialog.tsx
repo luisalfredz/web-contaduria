@@ -15,6 +15,8 @@ import { Dispatch, SetStateAction } from "react";
 import parse from "html-react-parser";
 import { Offer } from "@/types/academicOffer";
 import { Publication } from "@/types/publication";
+import { Button } from "./ui/button";
+import DownloadButton from "./DownloadButton";
 
 // Mapa de renderizadores de contenido según tipo
 const contentRenderers = {
@@ -302,6 +304,8 @@ const PublicationDialog = ({
             />
           </div>
           {renderContent()}
+
+          <DownloadButton href={data.imagePath}/>
         </div>
       </DialogContent>
     </Dialog>
