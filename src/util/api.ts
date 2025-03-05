@@ -4,6 +4,7 @@ import { Call } from "@/types/calls";
 import { Course } from "@/types/courses";
 import { Event } from "@/types/event";
 import { ExternalLink } from "@/types/externalLinks";
+import { Gazette } from "@/types/gazette";
 import { Institution } from "@/types/institution";
 import { Publication } from "@/types/publication";
 import { Video } from "@/types/videos";
@@ -15,7 +16,7 @@ const CARRERA_ID = process.env.NEXT_PUBLIC_CARRERA_ID;
 class ApiError extends Error {
   constructor(
     public status: number,
-    message: string,
+    message: string
   ) {
     super(message);
     this.name = "ApiError";
@@ -29,7 +30,7 @@ async function fetchApi<T>(endpoint: string): Promise<T> {
     if (!response.ok) {
       throw new ApiError(
         response.status,
-        `API request failed: ${response.statusText}`,
+        `API request failed: ${response.statusText}`
       );
     }
 
@@ -44,7 +45,7 @@ async function fetchApi<T>(endpoint: string): Promise<T> {
     throw new Error(
       `Failed to fetch data: ${
         error instanceof Error ? error.message : "Unknown error"
-      }`,
+      }`
     );
   }
 }
@@ -72,4 +73,6 @@ export const institutionApi = {
 
   getPublication: () =>
     fetchApi<Publication[]>(`publicacionesAll/${INSTITUTION_ID}`),
+
+  getGazette: () => fetchApi<Gazette[]>(`gacetaunivAll/${INSTITUTION_ID}`),
 };

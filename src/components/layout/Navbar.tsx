@@ -186,6 +186,13 @@ const Navbar = () => {
                       "Autoridades"
                     )}
                   </MenubarItem>
+                  <MenubarItem>
+                    {createSectionLink(
+                      "/acerca-de",
+                      "gaceta",
+                      "Gaceta"
+                    )}
+                  </MenubarItem>
                   {/* <MenubarSub>
                     <MenubarSubTrigger>
                       Investigación y desarrollo
@@ -377,6 +384,14 @@ const Navbar = () => {
                         }
                       >
                         Autoridades
+                      </DrawerLink>
+                      <DrawerLink
+                        href="/acerca-de?section=gaceta"
+                        onNavigate={(e) =>
+                          handleNavigation("/acerca-de", "gaceta", e)
+                        }
+                      >
+                        Gaceta
                       </DrawerLink>
                     </div>
                   </div>

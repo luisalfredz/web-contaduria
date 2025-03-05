@@ -3,6 +3,8 @@ import Banner from "@/components/Banner";
 import { useInstitutionData } from "@/hooks/useInstitutionData";
 import HistorySection from "@/components/sections/HistorySection";
 import AuthoritySection from "@/components/sections/AuthoritySection";
+import MisionVisionSection from "@/components/sections/MisionVisionSection";
+import GacetaSection from "@/components/sections/GazetteSection";
 
 const AcercaDe = () => {
   const { institionData } = useInstitutionData();
@@ -15,10 +17,17 @@ const AcercaDe = () => {
       <HistorySection id="historia" data={institionData} />
 
       {/* Seccion para la mision vision y objetivos */}
-      <HistorySection id="mision-vision" data={institionData} bgBackground />
+      <MisionVisionSection
+        id="mision-vision"
+        data={institionData}
+        bgBackground
+      />
 
       {/* Seccion para las autoridades */}
-      <AuthoritySection id="mision-vision" data={institionData} />
+      <AuthoritySection id="autoridades" data={institionData} />
+
+      {/* seccion para las gaceta de la carrera */}
+      <GacetaSection id="gaceta" bgBackground/>
     </>
   );
 };
