@@ -57,7 +57,7 @@ const Banner = ({ title }: BannerProps) => {
     <div className="pt-16 relative">
       <div
         ref={ref}
-        className="h-[50vh] lg:h-[100vh] bg-cover bg-center"
+        className="h-[100vh] bg-cover bg-center"
         style={{
           backgroundImage: `url(${process.env.NEXT_PUBLIC_API_URL}/InstitucionUpea/Portada/${randomBackground})`,
         }}
