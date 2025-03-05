@@ -118,7 +118,7 @@ const InformacionAcademica = () => {
                 {externalLinks?.map((data) => (
                   <CarouselItem
                     key={`external-links-${data.ei_id}`}
-                    className="basis-1/2 md:basic-1/4"
+                    className="basis-1/2 md:basis-1/4"
                   >
                     <Card className="mx-auto transition-shadow duration-300 hover:shadow-lg opacity-80">
                       <CardHeader className="pb-1">
