@@ -1,298 +1,38 @@
 "use client";
 import Banner from "@/components/Banner";
-import { CustomLink } from "@/components/CustomLink";
-import Section from "@/components/Section";
-import SectionTitle from "@/components/SectionTitle";
 import "dayjs/locale/es";
-import { ChevronRight } from "lucide-react";
-import { motion } from "motion/react";
 import { useCoursesSeminars } from "@/hooks/useCoursesSeminars";
-import { useEvents } from "@/hooks/useEvents";
-import { useCalls } from "@/hooks/useCalls";
-import { useOffers } from "@/hooks/useOffers";
-import { usePublication } from "@/hooks/usePublications";
-import PublicationCard from "@/components/PublicationCard";
+import CoursesSection from "@/components/sections/CoursesSection";
+import SeminarsSection from "@/components/sections/SeminarsSection";
+import EventsSection from "@/components/sections/EventsSection";
+import CallsSection from "@/components/sections/CallsSection";
+import OffertsSection from "@/components/sections/OffertsSection";
+import PublicationsSection from "@/components/sections/PublicationsSection";
 
 const NoticiasComunicados = () => {
   const { courses, seminars } = useCoursesSeminars();
-  const { events } = useEvents();
-  const { calls } = useCalls(); //convocatorias
-  const { offers } = useOffers();
-  const { publication } = usePublication();
-  // Variantes para los contenedores de sección
-  const sectionVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1,
-      },
-    },
-  };
-
-  // Variantes para los elementos de encabezado
-  const headerVariants = {
-    hidden: { opacity: 0, y: -20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: 0.5,
-      },
-    },
-  };
-
-  // Variantes para las tarjetas
-  const cardVariants = {
-    hidden: { opacity: 0, scale: 0.9 },
-    visible: {
-      opacity: 1,
-      scale: 1,
-      transition: {
-        duration: 0.4,
-      },
-    },
-  };
 
   return (
     <>
       <Banner title="Noticias y comunicados" />
 
       {/* Sección para Cursos */}
-      <Section id="cursos">
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ margin: "-100px" }}
-          variants={sectionVariants}
-        >
-          <motion.div
-            className="flex justify-between items-center mb-8"
-            variants={headerVariants}
-          >
-            <SectionTitle className="text-3xl font-bold">Cursos</SectionTitle>
-            {courses && courses.length > 8 && (
-              <CustomLink
-                href={"/noticias-comunicados/cursos/"}
-                className="group flex items-center text-primary hover:text-primary/80 transition-colors"
-              >
-                Ver todos
-                <ChevronRight className="h-4 w-4 ml-1 group-hover:translate-x-1 transition-transform" />
-              </CustomLink>
-            )}
-          </motion.div>
-          <motion.div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {courses &&
-              courses.slice(0, 8).map((data, _index) => (
-                <motion.div
-                  key={`cursos-${_index}`}
-                  variants={cardVariants}
-                  whileHover={{ scale: 1.03 }}
-                >
-                  <PublicationCard course={data} />
-                </motion.div>
-              ))}
-          </motion.div>
-        </motion.div>
-      </Section>
+      <CoursesSection id="cursos" data={courses} />
 
       {/* Sección para Seminarios */}
-      <Section id="seminarios" bgBackground>
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ margin: "-100px" }}
-          variants={sectionVariants}
-        >
-          <motion.div
-            className="flex justify-between items-center mb-8"
-            variants={headerVariants}
-          >
-            <SectionTitle className="text-3xl font-bold">
-              Seminarios
-            </SectionTitle>
-            {seminars && seminars.length > 8 && (
-              <CustomLink
-                href={"/noticias-comunicados/seminarios/"}
-                className="group flex items-center text-primary hover:text-primary/80 transition-colors"
-              >
-                Ver todos
-                <ChevronRight className="h-4 w-4 ml-1 group-hover:translate-x-1 transition-transform" />
-              </CustomLink>
-            )}
-          </motion.div>
-          <motion.div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {seminars &&
-              seminars.slice(0, 8).map((data, _index) => (
-                <motion.div
-                  key={`seminarios-${_index}`}
-                  variants={cardVariants}
-                  whileHover={{ scale: 1.03 }}
-                >
-                  <PublicationCard seminar={data} />
-                </motion.div>
-              ))}
-          </motion.div>
-        </motion.div>
-      </Section>
+      <SeminarsSection id="seminarios" bgBackground data={seminars} />
 
       {/* Sección para Eventos */}
-      <Section id="eventos">
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ margin: "-100px" }}
-          variants={sectionVariants}
-        >
-          <motion.div
-            className="flex justify-between items-center mb-8"
-            variants={headerVariants}
-          >
-            <SectionTitle className="text-3xl font-bold">Eventos</SectionTitle>
-            {events && events.length > 8 && (
-              <CustomLink
-                href={"/noticias-comunicados/eventos"}
-                className="group flex items-center text-primary hover:text-primary/80 transition-colors"
-              >
-                Ver todos
-                <ChevronRight className="h-4 w-4 ml-1 group-hover:translate-x-1 transition-transform" />
-              </CustomLink>
-            )}
-          </motion.div>
-          <motion.div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {events &&
-              events.slice(0, 8).map((data, _index) => (
-                <motion.div
-                  key={`eventos-${_index}`}
-                  variants={cardVariants}
-                  whileHover={{ scale: 1.03 }}
-                >
-                  <PublicationCard event={data} />
-                </motion.div>
-              ))}
-          </motion.div>
-        </motion.div>
-      </Section>
+      <EventsSection id="eventos" />
 
       {/* Sección para convocatorias */}
-      <Section id="convocatorias" bgBackground>
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ margin: "-100px" }}
-          variants={sectionVariants}
-        >
-          <motion.div
-            className="flex justify-between items-center mb-8"
-            variants={headerVariants}
-          >
-            <SectionTitle className="text-3xl font-bold">
-              Convocatorias
-            </SectionTitle>
-            {calls && calls.length > 8 && (
-              <CustomLink
-                href={"/noticias-comunicados/convocatorias"}
-                className="group flex items-center text-primary hover:text-primary/80 transition-colors"
-              >
-                Ver todas
-                <ChevronRight className="h-4 w-4 ml-1 group-hover:translate-x-1 transition-transform" />
-              </CustomLink>
-            )}
-          </motion.div>
-          <motion.div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {calls &&
-              calls.slice(0, 8).map((data, _index) => (
-                <motion.div
-                  key={`convocatoria-${_index}`}
-                  variants={cardVariants}
-                  whileHover={{ scale: 1.03 }}
-                >
-                  <PublicationCard call={data} />
-                </motion.div>
-              ))}
-          </motion.div>
-        </motion.div>
-      </Section>
+      <CallsSection id="convocatorias" />
 
       {/* Sección para ofertas */}
-      <Section id="ofertas">
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ margin: "-100px" }}
-          variants={sectionVariants}
-        >
-          <motion.div
-            className="flex justify-between items-center mb-8"
-            variants={headerVariants}
-          >
-            <SectionTitle className="text-3xl font-bold">
-              Ofertas académicas
-            </SectionTitle>
-            {offers && offers.length > 8 && (
-              <CustomLink
-                href={"/noticias-comunicados/comunicados/"}
-                className="group flex items-center text-primary hover:text-primary/80 transition-colors"
-              >
-                Ver todos
-                <ChevronRight className="h-4 w-4 ml-1 group-hover:translate-x-1 transition-transform" />
-              </CustomLink>
-            )}
-          </motion.div>
-          <motion.div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {offers &&
-              offers.slice(0, 8).map((data, _index) => (
-                <motion.div
-                  key={`ofertas-${_index}`}
-                  variants={cardVariants}
-                  whileHover={{ scale: 1.03 }}
-                >
-                  <PublicationCard offer={data} />
-                </motion.div>
-              ))}
-          </motion.div>
-        </motion.div>
-      </Section>
+      <OffertsSection id="ofertas" />
 
       {/* Sección para publicaciones */}
-      <Section id="publicaciones" bgBackground>
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ margin: "-100px" }}
-          variants={sectionVariants}
-        >
-          <motion.div
-            className="flex justify-between items-center mb-8"
-            variants={headerVariants}
-          >
-            <SectionTitle className="text-3xl font-bold">
-              Publicaciones
-            </SectionTitle>
-            {publication && publication.length > 8 && (
-              <CustomLink
-                href={"/noticias-comunicados/comunicados/"}
-                className="group flex items-center text-primary hover:text-primary/80 transition-colors"
-              >
-                Ver todos
-                <ChevronRight className="h-4 w-4 ml-1 group-hover:translate-x-1 transition-transform" />
-              </CustomLink>
-            )}
-          </motion.div>
-          <motion.div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {publication &&
-              publication.slice(0, 8).map((data, _index) => (
-                <motion.div
-                  key={`comunicados-${_index}`}
-                  variants={cardVariants}
-                  whileHover={{ scale: 1.03 }}
-                >
-                  <PublicationCard publication={data} />
-                </motion.div>
-              ))}
-          </motion.div>
-        </motion.div>
-      </Section>
+      <PublicationsSection id="publicaciones" bgBackground />
     </>
   );
 };
