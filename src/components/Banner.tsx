@@ -3,6 +3,7 @@ import { motion, useInView } from "framer-motion";
 import { useRef, useState, useEffect } from "react";
 import { Award } from "lucide-react";
 import { useInstitutionData } from "@/hooks/useInstitutionData";
+import Image from "next/image";
 
 interface BannerProps {
   title: string;
@@ -23,7 +24,7 @@ const Banner = ({ title }: BannerProps) => {
       institionData.portada.length > 0
     ) {
       const randomIndex = Math.floor(
-        Math.random() * institionData.portada.length,
+        Math.random() * institionData.portada.length
       );
       setRandomBackground(institionData.portada[randomIndex].portada_imagen);
     }
@@ -63,10 +64,16 @@ const Banner = ({ title }: BannerProps) => {
         }}
       >
         {/* Etiqueta de acreditación */}
-        <div className="absolute top-4 right-4 z-20 top-20 bg-yellow-600 text-white py-3 px-4 rounded-lg shadow-lg flex items-center space-x-2 cursor-default mt-20">
-          <Award className="w-5 h-5" />
-          <span className="font-bold text-sm md:text-base">
-            ACREDITADO POR CEUB
+        <div className="absolute mt-[10rem] md:mt-[15rem] lg:mt-[4rem] sm:top-34 right-0 lg:right-4  left-0 lg:left-auto z-20 mx-auto text-white py-3 px-4 rounded-lg shadow text-center space-x-2 cursor-default">
+          <Image
+            src="/ceubLogo.png"
+            width={500}
+            height={400}
+            className="mx-auto w-16 md:w-24 contrast-150"
+            alt="acreditación CEUB"
+          />
+          <span className="font-bold text-sm md:text-base text-yellow-500">
+            CARRERA ACREDITADA
           </span>
         </div>
         <div className="h-full inset-0 bg-black/55 flex">
