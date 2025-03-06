@@ -68,7 +68,11 @@ const GacetaSection = ({ id, bgBackground = false }: SectionProps) => {
         variants={sectionVariants}
       >
         <motion.div
-          className={`flex ${gazette && gazette?.length > maxItems ? "justify-between" : "justify-center"} items-center mb-8`}
+          className={`flex items-center mb-8 ${
+            gazette && gazette?.length > maxItems
+              ? "justify-between"
+              : "justify-center md:justify-start"
+          }`}
           variants={headerVariants}
         >
           <SectionTitle>Gacetas</SectionTitle>

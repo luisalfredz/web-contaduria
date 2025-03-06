@@ -265,7 +265,11 @@ const Home = () => {
           variants={containerVariants}
         >
           <div
-            className={`flex ${videos && videos?.length > 3 ? "justify-between" : "justify-center"} items-center mb-8`}
+            className={`flex items-center mb-8 ${
+              videos && videos?.length > 3
+                ? "justify-between"
+                : "justify-center md:justify-start"
+            }`}
           >
             <motion.div variants={itemVariants}>
               <SectionTitle noIcon>Videos Destacados</SectionTitle>
