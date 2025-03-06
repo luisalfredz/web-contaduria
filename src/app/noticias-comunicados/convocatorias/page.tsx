@@ -65,7 +65,7 @@ const Convocatorias = () => {
       </motion.div>
 
       <motion.div
-        className="grid grid-cols-4 mt-8 gap-6"
+        className="grid grid-cols-1 md:cols-2 lg:grid-cols-4 mt-8 gap-6"
         variants={container}
         initial="hidden"
         animate={isInView ? "visible" : "hidden"}

@@ -1,18 +1,12 @@
 "use client";
 import { Separator } from "@/components/ui/separator";
 import { useInstitutionData } from "@/hooks/useInstitutionData";
-import {
-  MapPin,
-  Phone,
-  Smartphone,
-  Facebook,
-  Instagram,
-  Youtube,
-  Mail,
-  Music2Icon,
-} from "lucide-react";
+import { MapPin, Phone, Smartphone, Mail } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { FaTiktok, FaYoutube } from "react-icons/fa";
+import { RiInstagramFill } from "react-icons/ri";
+import { RiFacebookFill } from "react-icons/ri";
 
 const Footer = () => {
   const { institionData } = useInstitutionData();
@@ -20,22 +14,22 @@ const Footer = () => {
 
   const socialLinks = [
     {
-      icon: Facebook,
+      icon: RiFacebookFill,
       label: "Facebook",
       href: institionData ? institionData.institucion_facebook : "/",
     },
     {
-      icon: Instagram,
+      icon: RiInstagramFill,
       label: "Instagram",
       href: "https://www.instagram.com/ingenieriadesistemasupea/",
     },
     {
-      icon: Youtube,
+      icon: FaYoutube,
       label: "YouTube",
       href: "https://www.youtube.com/channel/UC0-UP3pIjdC_OoL-GIUcScQ",
     },
     {
-      icon: Music2Icon,
+      icon: FaTiktok,
       label: "TikTok",
       href: "https://www.tiktok.com/@ing.sistemas.upea",
     },
@@ -127,7 +121,7 @@ const Footer = () => {
               {logoImages.map((logo, index) => (
                 <div
                   key={index}
-                  className="bg-gray-300 dark:bg-gray-800 rounded-xl p-2"
+                  className="bg-gray-300 dark:bg-gray-800 rounded-xl p-2 hover:bg-gray-400 dark:hover:bg-gray-700"
                 >
                   <Link href={logo.urlSitio} target="_blank">
                     <Image
@@ -154,13 +148,11 @@ const Footer = () => {
           <p className="text-muted-foreground text-sm">
             Desarrollado por:{" "}
             <Link
-              href={
-                "https://www.linkedin.com/in/luis-alfredo-cc?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"
-              }
+              href={"https://www.linkedin.com/in/luis-alfredo-cc"}
               className="text-primary"
               target="_blank"
             >
-              L-Canaviri - Luna
+              L-Canaviri & Luna
             </Link>{" "}
           </p>
         </div>

@@ -98,7 +98,7 @@ const PublicationCard = ({
 
   return (
     <>
-      <Card className="overflow-hidden transition-all duration-300 hover:shadow-xl group opacity-90 h-full">
+      <Card className="overflow-hidden transition-all duration-300 shadow-lg hover:shadow-xl group opacity-90 h-full">
         <div className="relative h-64 overflow-hidden">
           <img
             src={cardData.imagePath}
@@ -116,7 +116,7 @@ const PublicationCard = ({
             </div>
           )}
           <CardTitle
-            className="uppercase text-lg line-clamp-2 cursor-pointer hover:underline"
+            className="uppercase text-lg line-clamp-2 cursor-pointer hover:text-primary"
             onClick={() => setIsDialogOpen(true)}
           >
             {cardData.title}
