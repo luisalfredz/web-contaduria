@@ -5,7 +5,6 @@ import { motion } from "motion/react";
 import SectionTitle from "../SectionTitle";
 import SectionText from "../SectionText";
 import DownloadButton from "../DownloadButton";
-import { useAcademicData } from "@/hooks/useAcademicData";
 import { SectionProps } from "../../types/section.type";
 
 const sectionVariants = {
@@ -20,10 +19,6 @@ const sectionVariants = {
 };
 
 const StudyPlanSection = ({ id, bgBackground = false }: SectionProps) => {
-  const {
-    academicData: { planEstudio },
-  } = useAcademicData();
-
   return (
     <Section id={id} bgBackground={bgBackground}>
       <motion.div
@@ -37,21 +32,13 @@ const StudyPlanSection = ({ id, bgBackground = false }: SectionProps) => {
           className="w-full md:w-[20rem] mx-auto order-3 md:order-none"
           whileHover={{ scale: 1.02 }}
         >
-          <PdfPreviewer
-            url={
-              planEstudio
-                ? `${process.env.NEXT_PUBLIC_API_URL}/Gaceta/${planEstudio.gaceta_documento}`
-                : "/img/informacion-academica/plan-academico.pdf"
-            }
-          />
+          <PdfPreviewer url={"/img/informacion-academica/plan-academico.pdf"} />
         </motion.div>
         <motion.div
           className="flex flex-col gap-5 justify-center"
           variants={sectionVariants}
         >
-          <SectionTitle>
-            {planEstudio ? planEstudio.gaceta_titulo : "Plan de Estudios"}
-          </SectionTitle>
+          <SectionTitle>Plan de Estudios</SectionTitle>
           <SectionText>
             El plan de estudio de la carrera ofrece una sólida formación en las
             áreas fundamentales de la disciplina, así como opciones de
@@ -63,11 +50,7 @@ const StudyPlanSection = ({ id, bgBackground = false }: SectionProps) => {
           </SectionText>
           <motion.div className="flex" whileHover={{ scale: 1.05 }}>
             <DownloadButton
-              href={
-                planEstudio
-                  ? `${process.env.NEXT_PUBLIC_API_URL}/Gaceta/${planEstudio.gaceta_documento}`
-                  : "/img/informacion-academica/plan-academico.pdf"
-              }
+              href={"/img/informacion-academica/plan-academico.pdf"}
             />
           </motion.div>
         </motion.div>

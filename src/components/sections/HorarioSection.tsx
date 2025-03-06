@@ -5,7 +5,6 @@ import SectionTitle from "../SectionTitle";
 import SectionText from "../SectionText";
 import DownloadButton from "../DownloadButton";
 import PdfPreviewer from "../PdfPreviewer";
-import { useAcademicData } from "@/hooks/useAcademicData";
 import { SectionProps } from "../../types/section.type";
 
 const sectionVariants = {
@@ -20,10 +19,6 @@ const sectionVariants = {
 };
 
 const HorarioSection = ({ id, bgBackground = false }: SectionProps) => {
-  const {
-    academicData: { horario },
-  } = useAcademicData();
-
   return (
     <Section id={id} bgBackground={bgBackground}>
       <motion.div
@@ -37,9 +32,7 @@ const HorarioSection = ({ id, bgBackground = false }: SectionProps) => {
           className="flex flex-col gap-5 justify-center bg-background opacity-85"
           variants={sectionVariants}
         >
-          <SectionTitle>
-            {horario ? horario.gaceta_titulo : "Horario Academico"}
-          </SectionTitle>
+          <SectionTitle>Horario Academico</SectionTitle>
           <SectionText>
             El plan de estudio de la carrera ofrece una sólida formación en las
             áreas fundamentales de la disciplina, así como opciones de
@@ -50,26 +43,14 @@ const HorarioSection = ({ id, bgBackground = false }: SectionProps) => {
             demandas del mercado laboral.
           </SectionText>
           <motion.div className="flex" whileHover={{ scale: 1.05 }}>
-            <DownloadButton
-              href={
-                horario
-                  ? `${process.env.NEXT_PUBLIC_API_URL}/Gaceta/${horario.gaceta_documento}`
-                  : "/img/informacion-academica/horario.pdf"
-              }
-            />
+            <DownloadButton href={"/img/informacion-academica/horario.pdf"} />
           </motion.div>
         </motion.div>
         <motion.div
           className="w-full md:w-[20rem] mx-auto"
           whileHover={{ scale: 1.02 }}
         >
-          <PdfPreviewer
-            url={
-              horario
-                ? `${process.env.NEXT_PUBLIC_API_URL}/Gaceta/${horario.gaceta_documento}`
-                : "/img/informacion-academica/horario.pdf"
-            }
-          />
+          <PdfPreviewer url={"/img/informacion-academica/horario.pdf"} />
         </motion.div>
       </motion.div>
     </Section>
