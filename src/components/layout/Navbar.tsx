@@ -109,7 +109,7 @@ const Navbar = () => {
                   pathname === "/" && isActive
                 } px-3 py-1.5 rounded-md text-sm font-medium bg-background uppercase`}
               >
-                Principal
+                Inicio
               </Link>
 
               <MenubarMenu>
@@ -282,7 +282,7 @@ const Navbar = () => {
                       pathname === "/" ? "text-blue-600 dark:text-blue-400" : ""
                     } text-lg font-medium`}
                   >
-                    Principal
+                    Inicio
                   </DrawerLink>
 
                   <Separator />
