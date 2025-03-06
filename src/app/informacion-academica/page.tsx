@@ -19,7 +19,7 @@ const InformacionAcademica = () => {
 
       <AcademicCalendarSection id="calendario" bgBackground />
 
-      <RegulationsSection id="reglamentos" />
+      {/* <RegulationsSection id="reglamentos" /> */}
     </>
   );
 };
