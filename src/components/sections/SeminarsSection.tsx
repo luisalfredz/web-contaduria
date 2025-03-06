@@ -49,7 +49,6 @@ const SeminarsSection = ({
   data,
   loading,
 }: CourseSectionProps) => {
-  
   if (loading) {
     return (
       <Section id={id} bgBackground={bgBackground}>
@@ -76,7 +75,7 @@ const SeminarsSection = ({
           className="flex justify-between items-center mb-8"
           variants={headerVariants}
         >
-          <SectionTitle className="text-3xl font-bold">Seminarios</SectionTitle>
+          <SectionTitle>Seminarios</SectionTitle>
           {data && data.length > maxItems && (
             <CustomLink
               href={"/noticias-comunicados/seminarios/"}

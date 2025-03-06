@@ -63,10 +63,10 @@ const VirtualResourcesSection = ({
         variants={sectionVariants}
       >
         <motion.div
-          className="flex justify-between items-center mb-8"
+          className="mb-8"
           variants={headerVariants}
         >
-          <SectionTitle className="text-3xl font-bold">
+          <SectionTitle>
             Recursos virtuales
           </SectionTitle>
         </motion.div>

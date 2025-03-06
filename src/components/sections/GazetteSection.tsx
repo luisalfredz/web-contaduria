@@ -5,7 +5,6 @@ import Section from "../Section";
 import SectionTitle from "../SectionTitle";
 import { SectionProps } from "../../types/section.type";
 import { motion } from "motion/react";
-import PublicationCard from "../PublicationCard";
 import { useGazette } from "@/hooks/useGazette";
 import GazetteCard from "../GazzeteCard";
 import { Skeleton } from "../ui/skeleton";
@@ -69,15 +68,13 @@ const GacetaSection = ({ id, bgBackground = false }: SectionProps) => {
         variants={sectionVariants}
       >
         <motion.div
-          className="flex justify-between items-center mb-8"
+          className={`flex ${gazette && gazette?.length > maxItems ? "justify-between" : "justify-center"} items-center mb-8`}
           variants={headerVariants}
         >
-          <SectionTitle className="text-3xl font-bold">
-            Gaceta de la carrera
-          </SectionTitle>
+          <SectionTitle>Gacetas</SectionTitle>
           {gazette && gazette.length > maxItems && (
             <CustomLink
-              href={"/noticias-comunicados/comunicados/"}
+              href={"/acerca-de/gaceta"}
               className="group flex items-center text-primary hover:text-primary/80 transition-colors"
             >
               Ver todos
