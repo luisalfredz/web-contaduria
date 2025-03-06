@@ -10,17 +10,22 @@ import OffertsSection from "@/components/sections/OffertsSection";
 import PublicationsSection from "@/components/sections/PublicationsSection";
 
 const NoticiasComunicados = () => {
-  const { courses, seminars } = useCoursesSeminars();
+  const { courses, seminars, loading } = useCoursesSeminars();
 
   return (
     <>
       <Banner title="Noticias y comunicados" />
 
       {/* Sección para Cursos */}
-      <CoursesSection id="cursos" data={courses} />
+      <CoursesSection id="cursos" data={courses} loading={loading} />
 
       {/* Sección para Seminarios */}
-      <SeminarsSection id="seminarios" bgBackground data={seminars} />
+      <SeminarsSection
+        id="seminarios"
+        bgBackground
+        data={seminars}
+        loading={loading}
+      />
 
       {/* Sección para Eventos */}
       <EventsSection id="eventos" />

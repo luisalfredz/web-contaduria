@@ -1,15 +1,10 @@
 "use client";
 import { Separator } from "@/components/ui/separator";
 import { useInstitutionData } from "@/hooks/useInstitutionData";
-import {
-  MapPin,
-  Phone,
-  Smartphone,
-  Mail,
-} from "lucide-react";
+import { MapPin, Phone, Smartphone, Mail } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import {  FaTiktok, FaYoutube } from "react-icons/fa";
+import { FaTiktok, FaYoutube } from "react-icons/fa";
 import { RiInstagramFill } from "react-icons/ri";
 import { RiFacebookFill } from "react-icons/ri";
 
@@ -153,13 +148,11 @@ const Footer = () => {
           <p className="text-muted-foreground text-sm">
             Desarrollado por:{" "}
             <Link
-              href={
-                "https://www.linkedin.com/in/luis-alfredo-cc?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"
-              }
+              href={"https://www.linkedin.com/in/luis-alfredo-cc"}
               className="text-primary"
               target="_blank"
             >
-              L-Canaviri - Luna
+              L-Canaviri & Luna
             </Link>{" "}
           </p>
         </div>

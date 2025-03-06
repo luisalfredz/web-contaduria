@@ -7,27 +7,32 @@ import MisionVisionSection from "@/components/sections/MisionVisionSection";
 import GacetaSection from "@/components/sections/GazetteSection";
 
 const AcercaDe = () => {
-  const { institionData } = useInstitutionData();
+  const { institionData, loading } = useInstitutionData();
 
   return (
     <>
       <Banner title="Acerca de la Carrera" />
 
       {/* seccion para la historia */}
-      <HistorySection id="historia" data={institionData} />
+      <HistorySection id="historia" data={institionData} loading={loading} />
 
       {/* Seccion para la mision vision y objetivos */}
       <MisionVisionSection
         id="mision-vision"
         data={institionData}
         bgBackground
+        loading={loading}
       />
 
       {/* Seccion para las autoridades */}
-      <AuthoritySection id="autoridades" data={institionData} />
+      <AuthoritySection
+        id="autoridades"
+        data={institionData}
+        loading={loading}
+      />
 
       {/* seccion para las gaceta de la carrera */}
-      <GacetaSection id="gaceta" bgBackground/>
+      <GacetaSection id="gaceta" bgBackground />
     </>
   );
 };

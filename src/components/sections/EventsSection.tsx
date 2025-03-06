@@ -7,6 +7,7 @@ import { SectionProps } from "../../types/section.type";
 import { motion } from "motion/react";
 import PublicationCard from "../PublicationCard";
 import { useEvents } from "@/hooks/useEvents";
+import { Skeleton } from "../ui/skeleton";
 
 const sectionVariants = {
   hidden: { opacity: 0 },
@@ -40,9 +41,25 @@ const cardVariants = {
     },
   },
 };
+const maxItems = 8;
 
 const EventsSection = ({ id, bgBackground = false }: SectionProps) => {
-  const { events } = useEvents();
+  const { events, loading } = useEvents();
+
+  if (loading) {
+    return (
+      <Section id={id} bgBackground={bgBackground}>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-4">
+          {[...Array(maxItems)].map((_, index) => (
+            <Skeleton
+              key={`skeleton-${index}`}
+              className="h-[20rem] rounded-xl"
+            />
+          ))}
+        </div>
+      </Section>
+    );
+  }
 
   return (
     <Section id={id} bgBackground={bgBackground}>
@@ -57,7 +74,7 @@ const EventsSection = ({ id, bgBackground = false }: SectionProps) => {
           variants={headerVariants}
         >
           <SectionTitle className="text-3xl font-bold">Eventos</SectionTitle>
-          {events && events.length > 8 && (
+          {events && events.length > maxItems && (
             <CustomLink
               href={"/noticias-comunicados/eventos"}
               className="group flex items-center text-primary hover:text-primary/80 transition-colors"
@@ -69,7 +86,7 @@ const EventsSection = ({ id, bgBackground = false }: SectionProps) => {
         </motion.div>
         <motion.div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {events &&
-            events.slice(0, 8).map((data, _index) => (
+            events.slice(0, maxItems).map((data, _index) => (
               <motion.div
                 key={`eventos-${_index}`}
                 variants={cardVariants}

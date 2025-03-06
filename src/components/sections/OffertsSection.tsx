@@ -7,6 +7,7 @@ import { SectionProps } from "../../types/section.type";
 import { motion } from "motion/react";
 import PublicationCard from "../PublicationCard";
 import { useOffers } from "@/hooks/useOffers";
+import { Skeleton } from "../ui/skeleton";
 
 const sectionVariants = {
   hidden: { opacity: 0 },
@@ -41,8 +42,25 @@ const cardVariants = {
   },
 };
 
+const maxItems = 8;
+
 const OffertsSection = ({ id, bgBackground = false }: SectionProps) => {
-  const { offers } = useOffers();
+  const { offers, loading } = useOffers();
+
+  if (loading) {
+    return (
+      <Section id={id} bgBackground={bgBackground}>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-4">
+          {[...Array(maxItems)].map((_, index) => (
+            <Skeleton
+              key={`skeleton-${index}`}
+              className="h-[20rem] rounded-xl"
+            />
+          ))}
+        </div>
+      </Section>
+    );
+  }
 
   return (
     <Section id={id} bgBackground={bgBackground}>
@@ -59,7 +77,7 @@ const OffertsSection = ({ id, bgBackground = false }: SectionProps) => {
           <SectionTitle className="text-3xl font-bold">
             Ofertas académicas
           </SectionTitle>
-          {offers && offers.length > 8 && (
+          {offers && offers.length > maxItems && (
             <CustomLink
               href={"/noticias-comunicados/comunicados/"}
               className="group flex items-center text-primary hover:text-primary/80 transition-colors"
@@ -71,7 +89,7 @@ const OffertsSection = ({ id, bgBackground = false }: SectionProps) => {
         </motion.div>
         <motion.div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {offers &&
-            offers.slice(0, 8).map((data, _index) => (
+            offers.slice(0, maxItems).map((data, _index) => (
               <motion.div
                 key={`ofertas-${_index}`}
                 variants={cardVariants}

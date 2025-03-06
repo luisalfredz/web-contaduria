@@ -7,6 +7,7 @@ import { Carousel, CarouselContent, CarouselItem } from "../ui/carousel";
 import Autoplay from "embla-carousel-autoplay";
 import Image from "next/image";
 import Section from "../Section";
+import { Skeleton } from "../ui/skeleton";
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -56,7 +57,22 @@ const historia = [
     urlImage: "/img/historia/_5.jpg",
   },
 ];
-const HistorySection = ({ id, bgBackground = false, data }: InstitutionSectionProps) => {
+const HistorySection = ({ id, bgBackground = false, data, loading }: InstitutionSectionProps) => {
+
+  if (loading) {
+    return (
+      <Section id={id} bgBackground={bgBackground}>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4">
+          {[...Array(2)].map((_, index) => (
+            <Skeleton
+              key={`skeleton-${index}`}
+              className="h-[28rem] rounded-xl"
+            />
+          ))}
+        </div>
+      </Section>
+    );
+  }
 
   return (
     <Section id={id} bgBackground={bgBackground}>

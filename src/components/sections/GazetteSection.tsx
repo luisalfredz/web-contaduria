@@ -8,6 +8,7 @@ import { motion } from "motion/react";
 import PublicationCard from "../PublicationCard";
 import { useGazette } from "@/hooks/useGazette";
 import GazetteCard from "../GazzeteCard";
+import { Skeleton } from "../ui/skeleton";
 
 const sectionVariants = {
   hidden: { opacity: 0 },
@@ -41,10 +42,24 @@ const cardVariants = {
     },
   },
 };
-
+const maxItems = 8;
 const GacetaSection = ({ id, bgBackground = false }: SectionProps) => {
-  const { gazette } = useGazette();
+  const { gazette, loading } = useGazette();
 
+  if (loading) {
+    return (
+      <Section id={id} bgBackground={bgBackground}>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-4">
+          {[...Array(maxItems)].map((_, index) => (
+            <Skeleton
+              key={`skeleton-${index}`}
+              className="h-[20rem] rounded-xl"
+            />
+          ))}
+        </div>
+      </Section>
+    );
+  }
   return (
     <Section id={id} bgBackground={bgBackground}>
       <motion.div
@@ -60,7 +75,7 @@ const GacetaSection = ({ id, bgBackground = false }: SectionProps) => {
           <SectionTitle className="text-3xl font-bold">
             Gaceta de la carrera
           </SectionTitle>
-          {gazette && gazette.length > 8 && (
+          {gazette && gazette.length > maxItems && (
             <CustomLink
               href={"/noticias-comunicados/comunicados/"}
               className="group flex items-center text-primary hover:text-primary/80 transition-colors"
@@ -72,7 +87,7 @@ const GacetaSection = ({ id, bgBackground = false }: SectionProps) => {
         </motion.div>
         <motion.div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {gazette &&
-            gazette.slice(0, 8).map((data, _index) => (
+            gazette.slice(0, maxItems).map((data, _index) => (
               <motion.div
                 key={`comunicados-${_index}`}
                 variants={cardVariants}

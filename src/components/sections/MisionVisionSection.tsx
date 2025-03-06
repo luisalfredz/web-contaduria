@@ -4,6 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
 import { InstitutionSectionProps } from "../../types/section.type";
 import { motion } from "motion/react";
 import SectionText from "../SectionText";
+import { Skeleton } from "../ui/skeleton";
 const containerVariants = {
   hidden: { opacity: 0 },
   visible: {
@@ -24,7 +25,26 @@ const cardVariants = {
     },
   },
 };
-const MisionVisionSection = ({ id, bgBackground = false, data }: InstitutionSectionProps) => {
+const MisionVisionSection = ({
+  id,
+  bgBackground = false,
+  data,
+  loading,
+}: InstitutionSectionProps) => {
+  if (loading) {
+    return (
+      <Section id={id} bgBackground={bgBackground}>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-4">
+          {[...Array(3)].map((_, index) => (
+            <Skeleton
+              key={`skeleton-${index}`}
+              className="h-[25rem] rounded-xl"
+            />
+          ))}
+        </div>
+      </Section>
+    );
+  }
   return (
     <Section id={id} bgBackground={bgBackground}>
       <motion.div
