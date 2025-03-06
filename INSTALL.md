@@ -13,7 +13,7 @@
 
 ```bash
 # Clonación del proyecto
-git clone git@gitlab.com:utic2025/portal-ingenieria-sistemas.git
+git clone https://gitlab.com/utic2025/portal-ingenieria-sistemas.git
 
 # Ingresamos dentro de la carpeta del proyecto
 cd portal-ingenieria-sistemas

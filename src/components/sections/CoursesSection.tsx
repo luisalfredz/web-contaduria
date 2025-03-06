@@ -74,7 +74,7 @@ const CoursesSection = ({
           className="flex justify-between items-center mb-8"
           variants={headerVariants}
         >
-          <SectionTitle className="text-3xl font-bold">Cursos</SectionTitle>
+          <SectionTitle>Cursos</SectionTitle>
           {data && data.length > maxItems && (
             <CustomLink
               href={"/noticias-comunicados/cursos/"}

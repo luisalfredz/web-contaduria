@@ -10,6 +10,10 @@
 - [**PDF.js**](https://www.npmjs.com/package/pdfjs-dist/): Libreria para manejo y previsualización de PDFs.
 - [**Motiom**](https://motion.dev/): Libreria de javascript y React para animaciones.
 
+## ⚙️ INSTALACIÓN  
+Para la instalación, lee el archivo [/INSTALL.md](./INSTALL.md).
+
+
 ## 📁 Estructura del proyecto
 
 ```

@@ -74,9 +74,7 @@ const CallsSection = ({ id, bgBackground = false }: SectionProps) => {
           className="flex justify-between items-center mb-8"
           variants={headerVariants}
         >
-          <SectionTitle className="text-3xl font-bold">
-            Convocatorias
-          </SectionTitle>
+          <SectionTitle>Convocatorias</SectionTitle>
           {calls && calls.length > maxItems && (
             <CustomLink
               href={"/noticias-comunicados/convocatorias"}
