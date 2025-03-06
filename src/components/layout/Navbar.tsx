@@ -150,13 +150,13 @@ const Navbar = () => {
                       "Calendario Academico"
                     )}
                   </MenubarItem>
-                  <MenubarItem>
+                  {/* <MenubarItem>
                     {createSectionLink(
                       "/informacion-academica",
                       "reglamentos",
                       "Reglamentos y Modalidad de Graduación"
                     )}
-                  </MenubarItem>
+                  </MenubarItem> */}
                 </MenubarContent>
               </MenubarMenu>
 
@@ -340,7 +340,7 @@ const Navbar = () => {
                       >
                         Calendario Academico
                       </DrawerLink>
-                      <DrawerLink
+                      {/* <DrawerLink
                         href="/informacion-academica?section=reglamentos"
                         onNavigate={(e) =>
                           handleNavigation(
@@ -351,7 +351,7 @@ const Navbar = () => {
                         }
                       >
                         Reglamentos y Modalidad de Graduación
-                      </DrawerLink>
+                      </DrawerLink> */}
                     </div>
                   </div>
 
