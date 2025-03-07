@@ -157,7 +157,7 @@ const contentRenderers = {
       {/* Información y Fechas */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {/* Bloque de Información */}
-        <div className="shadow-sm border border-gray-100 p-5 rounded-lg">
+        <div className="shadow-sm border p-5 rounded-lg">
           <h3 className="text-lg font-bold uppercase mb-4 border-b pb-2">
             Información
           </h3>
@@ -172,7 +172,7 @@ const contentRenderers = {
         </div>
 
         {/* Bloque de Fechas y Horarios */}
-        <div className="shadow-sm border border-gray-100 p-5 rounded-lg">
+        <div className="shadow-sm border p-5 rounded-lg">
           <h3 className="text-lg font-bold uppercase mb-4 border-b pb-2">
             Fechas y horarios
           </h3>
