@@ -1,4 +1,4 @@
-'use client'
+"use client";
 import Section from "../Section";
 import { motion } from "motion/react";
 import SectionTitle from "../SectionTitle";

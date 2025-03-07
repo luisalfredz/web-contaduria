@@ -1,7 +1,6 @@
 "use client";
 import { motion, useInView } from "framer-motion";
 import { useRef, useState, useEffect } from "react";
-import { Award } from "lucide-react";
 import { useInstitutionData } from "@/hooks/useInstitutionData";
 import Image from "next/image";
 
@@ -24,7 +23,7 @@ const Banner = ({ title }: BannerProps) => {
       institionData.portada.length > 0
     ) {
       const randomIndex = Math.floor(
-        Math.random() * institionData.portada.length
+        Math.random() * institionData.portada.length,
       );
       setRandomBackground(institionData.portada[randomIndex].portada_imagen);
     }

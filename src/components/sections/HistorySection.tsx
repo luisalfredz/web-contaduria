@@ -57,8 +57,12 @@ const historia = [
     urlImage: "/img/historia/_5.jpg",
   },
 ];
-const HistorySection = ({ id, bgBackground = false, data, loading }: InstitutionSectionProps) => {
-
+const HistorySection = ({
+  id,
+  bgBackground = false,
+  data,
+  loading,
+}: InstitutionSectionProps) => {
   if (loading) {
     return (
       <Section id={id} bgBackground={bgBackground}>

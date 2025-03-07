@@ -2,10 +2,10 @@ import { Dispatch, SetStateAction } from "react";
 
 export const handleDownload = async (
   href: string,
-  setLoading?: Dispatch<SetStateAction<boolean>>
+  setLoading?: Dispatch<SetStateAction<boolean>>,
 ) => {
   try {
-    setLoading && setLoading(true);
+    if (setLoading) setLoading(true);
     const response = await fetch(href, { mode: "cors" });
 
     if (!response.ok) {
@@ -24,6 +24,6 @@ export const handleDownload = async (
   } catch (error) {
     console.error("Error descargando el archivo:", error);
   } finally {
-    setLoading && setLoading(false);
+    if (setLoading) setLoading(false);
   }
 };

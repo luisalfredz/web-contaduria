@@ -62,13 +62,8 @@ const VirtualResourcesSection = ({
         viewport={{ margin: "-100px" }}
         variants={sectionVariants}
       >
-        <motion.div
-          className="mb-8"
-          variants={headerVariants}
-        >
-          <SectionTitle>
-            Recursos virtuales
-          </SectionTitle>
+        <motion.div className="mb-8" variants={headerVariants}>
+          <SectionTitle>Recursos virtuales</SectionTitle>
         </motion.div>
         <motion.div
           className="flex flex-wrap gap-4 mt-8"
