@@ -3,7 +3,6 @@ import VirtualResourcesSection from "@/components/sections/VirtualResourcesSecti
 import StudyPlanSection from "@/components/sections/StudyPlanSection";
 import HorarioSection from "@/components/sections/HorarioSection";
 import AcademicCalendarSection from "@/components/sections/AcademicCalendarSection";
-import RegulationsSection from "@/components/sections/RegulationsSection";
 
 const InformacionAcademica = () => {
 

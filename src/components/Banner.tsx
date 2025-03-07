@@ -1,7 +1,6 @@
 "use client";
 import { motion, useInView } from "framer-motion";
 import { useRef, useState, useEffect } from "react";
-import { Award } from "lucide-react";
 import { useInstitutionData } from "@/hooks/useInstitutionData";
 import Image from "next/image";
 
