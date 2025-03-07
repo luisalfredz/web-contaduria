@@ -42,7 +42,6 @@ const AuthoritySection = ({
   data,
   loading,
 }: InstitutionSectionProps) => {
-
   if (loading) {
     return (
       <Section id={id} bgBackground={bgBackground}>

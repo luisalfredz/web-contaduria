@@ -5,7 +5,6 @@ import HorarioSection from "@/components/sections/HorarioSection";
 import AcademicCalendarSection from "@/components/sections/AcademicCalendarSection";
 
 const InformacionAcademica = () => {
-
   return (
     <>
       <Banner title="Información Academica" />

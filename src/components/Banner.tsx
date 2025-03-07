@@ -23,7 +23,7 @@ const Banner = ({ title }: BannerProps) => {
       institionData.portada.length > 0
     ) {
       const randomIndex = Math.floor(
-        Math.random() * institionData.portada.length
+        Math.random() * institionData.portada.length,
       );
       setRandomBackground(institionData.portada[randomIndex].portada_imagen);
     }

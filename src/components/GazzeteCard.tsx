@@ -1,10 +1,5 @@
 import { Gazette } from "@/types/gazette";
-import {
-  Card,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "./ui/card";
+import { Card, CardDescription, CardHeader, CardTitle } from "./ui/card";
 import { CalendarIcon, Download } from "lucide-react";
 import PdfPreviewer from "./PdfPreviewer";
 import { formatDate } from "@/util/formatDate";

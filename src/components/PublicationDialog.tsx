@@ -304,7 +304,7 @@ const PublicationDialog = ({
           </div>
           {renderContent()}
 
-          <DownloadButton href={data.imagePath}/>
+          <DownloadButton href={data.imagePath} />
         </div>
       </DialogContent>
     </Dialog>

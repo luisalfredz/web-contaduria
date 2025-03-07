@@ -74,9 +74,7 @@ const PublicationsSection = ({ id, bgBackground = false }: SectionProps) => {
           className="flex justify-between items-center mb-8"
           variants={headerVariants}
         >
-          <SectionTitle>
-            Publicaciones
-          </SectionTitle>
+          <SectionTitle>Publicaciones</SectionTitle>
           {publication && publication.length > maxItems && (
             <CustomLink
               href={"/noticias-comunicados/comunicados/"}

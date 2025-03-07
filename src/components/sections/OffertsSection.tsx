@@ -74,9 +74,7 @@ const OffertsSection = ({ id, bgBackground = false }: SectionProps) => {
           className="flex justify-between items-center mb-8"
           variants={headerVariants}
         >
-          <SectionTitle>
-            Ofertas académicas
-          </SectionTitle>
+          <SectionTitle>Ofertas académicas</SectionTitle>
           {offers && offers.length > maxItems && (
             <CustomLink
               href={"/noticias-comunicados/comunicados/"}

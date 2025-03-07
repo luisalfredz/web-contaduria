@@ -2,7 +2,7 @@ import { Dispatch, SetStateAction } from "react";
 
 export const handleDownload = async (
   href: string,
-  setLoading?: Dispatch<SetStateAction<boolean>>
+  setLoading?: Dispatch<SetStateAction<boolean>>,
 ) => {
   try {
     if (setLoading) setLoading(true);
