@@ -74,7 +74,7 @@ const PublicationsSection = ({ id, bgBackground = false }: SectionProps) => {
           className="flex justify-between items-center mb-8"
           variants={headerVariants}
         >
-          <SectionTitle className="text-3xl font-bold">
+          <SectionTitle>
             Publicaciones
           </SectionTitle>
           {publication && publication.length > maxItems && (

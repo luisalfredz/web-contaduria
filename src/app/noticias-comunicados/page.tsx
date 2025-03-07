@@ -31,7 +31,7 @@ const NoticiasComunicados = () => {
       <EventsSection id="eventos" />
 
       {/* Sección para convocatorias */}
-      <CallsSection id="convocatorias" />
+      <CallsSection id="convocatorias" bgBackground />
 
       {/* Sección para ofertas */}
       <OffertsSection id="ofertas" />
