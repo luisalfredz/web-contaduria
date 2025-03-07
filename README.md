@@ -8,7 +8,7 @@
 - [**Shadcn**](https://ui.shadcn.com/): Biblioteca de componentes React personalizable, el cúal permite crear interfaces modernas y accesibles.
 - [**Taiwind CSS**](https://tailwindcss.com/): (v.3 )framework de CSS utilitario que permite diseñar interfaces de usuario rápidamente usando clases predefinidas en lugar de escribir CSS manualmente.
 - [**PDF.js**](https://www.npmjs.com/package/pdfjs-dist/): Libreria para manejo y previsualización de PDFs.
-- [**Motiom**](https://motion.dev/): Libreria de javascript y React para animaciones.
+- [**Motion**](https://motion.dev/): Libreria de javascript y React para animaciones.
 
 ## ⚙️ INSTALACIÓN  
 Para la instalación, lee el archivo [/INSTALL.md](./INSTALL.md).
@@ -22,7 +22,6 @@ src/
 ├── components/             # Componentes reutilizables
 ├── hooks/                  # Hooks personalizados
 ├── lib/                    # Utilidades
-├── mocks/                  # Datos estaticos
 ├── types/                  # Tipos y interfaces globales
 ├── utils/                  # Utilidades y helpers
 ```
@@ -101,4 +100,4 @@ Las contribuciones son bienvenidas. Por favor, sigue estas pautas:
 
 ## 📞 Contacto
 
-Para más información, contacta a: [Luis Canaviri](https://www.linkedin.com/in/luis-alfredo-cc?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app)
+Para más información, contacta a: [Luis Canaviri](https://www.linkedin.com/in/luis-alfredo-cc)

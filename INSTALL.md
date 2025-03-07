@@ -32,7 +32,7 @@ Copiar el `.env.sample` y modificar los valores que sean necesarios (para más d
 de entorno**).
 
 ```bash
-# Variables de entorno globales (Linux)
+# copia el archivo (Linux)
 cp .env.sample .env 
 ```
 
@@ -44,6 +44,7 @@ npm run dev
 
 # Ejecución en modo PRODUCCIÓN
 npm run build
+npm run start
 ```
 
 ### Variables de entorno
