@@ -75,7 +75,7 @@ const menuItems = [
   },
   {
     title: "Noticias de comunicados",
-    url: "//noticias-comunicados",
+    url: "/noticias-comunicados",
     subMenu: [
       {
         title: "Cursos",
@@ -131,9 +131,10 @@ const Navbar = () => {
   ): void => {
     setIsOpen(false);
 
-    // Si estamos en la misma página, prevenimos la navegación
     if (pathname === href) {
       e.preventDefault();
+      // Actualiza la URL con un hash en lugar de un parámetro de búsqueda
+      window.history.pushState({}, "", `${href}#${sectionId}`);
       scrollToSection(sectionId, delay);
     }
   };
@@ -152,9 +153,7 @@ const Navbar = () => {
     text: string,
     scrollDelay: number = 0
   ): JSX.Element => {
-    const fullHref = `${href}${
-      pathname !== href ? `?section=${sectionId}` : ""
-    }`;
+    const fullHref = `${href}#${sectionId}`;
 
     return (
       <Link
@@ -166,6 +165,7 @@ const Navbar = () => {
       </Link>
     );
   };
+
   return (
     <div className="fixed z-[10000] top-0 left-0 right-0 bg-background border-b opacity-90">
       <div className="container mx-auto flex items-center justify-between h-[5rem] ">
@@ -206,7 +206,10 @@ const Navbar = () => {
                     </MenubarTrigger>
                     <MenubarContent>
                       {data.subMenu.map((subData, _subIndex) => (
-                        <MenubarItem key={`subMenu-${_subIndex}`} className="xl:text-lg">
+                        <MenubarItem
+                          key={`subMenu-${_subIndex}`}
+                          className="xl:text-lg"
+                        >
                           {createSectionLink(
                             data.url,
                             subData.sectionId,
@@ -258,7 +261,7 @@ const Navbar = () => {
                             {data.subMenu.map((subData, subIndex) => (
                               <DrawerLink
                                 key={`subMenu-${subIndex}`}
-                                href={`${data.url}/section/${subData.sectionId}`}
+                                href={`${data.url}#${subData.sectionId}`}
                                 onNavigate={(e) =>
                                   handleNavigation(
                                     data.url,
