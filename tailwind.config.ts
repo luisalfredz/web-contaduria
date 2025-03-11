@@ -60,6 +60,10 @@ export default {
 			padding: {
 				DEFAULT: '0.5rem'
 			}
+		},
+		fontFamily:{
+			sans : [`var(--font-poppins)`],
+			mono: [`var(--font-roboto-mono)`],
 		}
   	}
   },

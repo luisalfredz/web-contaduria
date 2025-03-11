@@ -17,6 +17,7 @@ import CardVideo from "@/components/CardVideo";
 import SectionTitle from "@/components/SectionTitle";
 import Image from "next/image";
 import { CustomLink } from "@/components/CustomLink";
+import OffertsSection from "@/components/sections/OffertsSection";
 
 const Home = () => {
   const { videos } = useVideos();
@@ -355,6 +356,8 @@ const Home = () => {
           </motion.div>
         </motion.div>
       </Section> */}
+
+      <OffertsSection id="ofertas" noIcon />
 
       {/* Sección CTA */}
       <Section>

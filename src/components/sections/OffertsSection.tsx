@@ -44,7 +44,11 @@ const cardVariants = {
 
 const maxItems = 8;
 
-const OffertsSection = ({ id, bgBackground = false }: SectionProps) => {
+const OffertsSection = ({
+  id,
+  bgBackground = false,
+  noIcon = false,
+}: SectionProps) => {
   const { offers, loading } = useOffers();
 
   if (loading) {
@@ -74,7 +78,7 @@ const OffertsSection = ({ id, bgBackground = false }: SectionProps) => {
           className="flex justify-between items-center mb-8"
           variants={headerVariants}
         >
-          <SectionTitle>Ofertas académicas</SectionTitle>
+          <SectionTitle noIcon={noIcon}>Ofertas académicas</SectionTitle>
           {offers && offers.length > maxItems && (
             <CustomLink
               href={"/noticias-comunicados/comunicados/"}

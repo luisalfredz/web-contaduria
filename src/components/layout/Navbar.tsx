@@ -174,7 +174,7 @@ const Navbar = () => {
           <Image
             src="/img/logos/ingenieria-de-sistemas.png"
             alt="Logo"
-            className="mr-2 w-20 rounded-xl"
+            className="mr-2 w-12 xl:w-20 rounded-xl"
             width={100}
             height={50}
           />
