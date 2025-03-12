@@ -4,7 +4,6 @@ import { useRef, useState, useEffect } from "react";
 import { useInstitutionData } from "@/hooks/useInstitutionData";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-
 interface BannerProps {
   title: string;
 }
@@ -59,20 +58,20 @@ const Banner = ({ title }: BannerProps) => {
     <div className="pt-[5rem] relative">
       <div
         ref={ref}
-        className="h-[100vh] xl:h-[70vh] bg-cover bg-center"
+        className="h-[100vh] xl:h-[80vh] bg-cover bg-center"
         style={{
           backgroundImage: `url(${process.env.NEXT_PUBLIC_API_URL}/InstitucionUpea/Portada/${randomBackground})`,
         }}
       >
-        <div className="h-full inset-0 bg-black/55 flex">
-          <div className="container mx-auto my-auto lg:px-4">
+        <div className="flex pt-[1rem] md:pt-0 flex-col lg:flex-row center lg:px-[9rem] px-[1rem] mx-auto  justify-between h-full inset-0 bg-black/55 bg-center">
+          <div className="my-auto lg:px-4">
             <motion.div
               initial={{ opacity: 0 }}
-              animate={isInView ? { opacity: 1 } : { opacity: 0 }}
+              animate={{ opacity: 1 }}
               transition={{
                 delay: 1,
               }}
-              className="flex items-center mb-12"
+              className="flex items-center justify-center lg:justify-start mb-12"
             >
               <Image
                 src="/ceubLogo.png"
@@ -89,8 +88,8 @@ const Banner = ({ title }: BannerProps) => {
             <motion.div
               variants={repeatAnimation}
               initial="hidden"
-              animate={isInView ? "visible" : "hidden"}
-              className=" flex font-mono animate-pulse delay-1000 text-center lg:text-start text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-4"
+              animate={"visible"}
+              className="flex justify-center font-mono animate-pulse delay-1000 text-center lg:text-start text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-4"
             >
               {titleWords.map((word, index) => (
                 <motion.span
@@ -108,16 +107,46 @@ const Banner = ({ title }: BannerProps) => {
             </motion.div>
             <motion.p
               initial={{ opacity: 0, y: 20 }}
-              animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
               transition={{
                 delay: 1,
               }}
-              className="font-mono text-center lg:text-start text-lg xl:text-xl md:text-xl text-white/90 mt-8"
+              className="font-mono justify-center text-center lg:text-start text-lg xl:text-xl md:text-xl text-white/90 mt-8"
             >
               La Universidad Pública de El Alto, forjando profesionales para el
               desarrollo de Bolivia.
             </motion.p>
           </div>
+
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{
+              delay: 1,
+            }}
+          >
+            <div className="h-[40rem] flex items-center justify-center">
+              <motion.div
+                className="w-[10rem] h-[10rem] md:w-[20rem] md:h-[20rem] lg:w-[30rem] lg:h-[30rem]"
+                animate={{
+                  y: [0, -10, 0],
+                }}
+                transition={{
+                  repeat: Infinity,
+                  duration: 1,
+                  ease: "easeInOut",
+                }}
+              >
+                <Image
+                  src={"/robot.png"}
+                  alt=""
+                  width={1000}
+                  height={1000}
+                  className="w-full h-full drop-shadow-[0_0_50px_rgba(116,212,255,0.5)]"
+                />
+              </motion.div>
+            </div>
+          </motion.div>
         </div>
       </div>
     </div>
