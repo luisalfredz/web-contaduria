@@ -1,9 +1,9 @@
 "use client";
-import { motion, useInView } from "framer-motion";
+import { motion } from "motion/react";
 import { useRef, useState, useEffect } from "react";
 import { useInstitutionData } from "@/hooks/useInstitutionData";
 import Image from "next/image";
-
+import { usePathname } from "next/navigation";
 interface BannerProps {
   title: string;
 }
@@ -12,8 +12,10 @@ const Banner = ({ title }: BannerProps) => {
   const { institionData } = useInstitutionData();
   const [randomBackground, setRandomBackground] = useState<string>("");
   const ref = useRef(null);
-  const isInView = useInView(ref, { amount: 0.5 });
-  const titleArray = title.split("");
+  const pathname = usePathname();
+
+  // Dividir el título en palabras en lugar de letras
+  const titleWords = title.split(" ");
 
   // Seleccionar una imagen de fondo aleatoria cuando el componente se monta
   useEffect(() => {
@@ -23,7 +25,7 @@ const Banner = ({ title }: BannerProps) => {
       institionData.portada.length > 0
     ) {
       const randomIndex = Math.floor(
-        Math.random() * institionData.portada.length,
+        Math.random() * institionData.portada.length
       );
       setRandomBackground(institionData.portada[randomIndex].portada_imagen);
     }
@@ -36,8 +38,6 @@ const Banner = ({ title }: BannerProps) => {
       transition: {
         staggerChildren: 0.05,
         delayChildren: 0.5,
-        repeat: Infinity,
-        repeatDelay: 4,
       },
     },
   };
@@ -54,7 +54,7 @@ const Banner = ({ title }: BannerProps) => {
   };
 
   return (
-    <div className="pt-16 relative">
+    <div className="py-[5rem] relative">
       <div
         ref={ref}
         className="h-[100vh] bg-cover bg-center"
@@ -62,47 +62,90 @@ const Banner = ({ title }: BannerProps) => {
           backgroundImage: `url(${process.env.NEXT_PUBLIC_API_URL}/InstitucionUpea/Portada/${randomBackground})`,
         }}
       >
-        {/* Etiqueta de acreditación */}
-        <div className="absolute mt-[5rem] md:mt-[15rem] lg:mt-[4rem] sm:top-34 right-0 lg:right-4  left-0 lg:left-auto z-20 mx-auto text-white py-3 px-4 rounded-lg shadow text-center space-x-2 cursor-default">
-          <Image
-            src="/ceubLogo.png"
-            width={500}
-            height={400}
-            className="mx-auto w-16 md:w-24 contrast-150"
-            alt="acreditación CEUB"
-          />
-          <span className="font-bold text-sm md:text-base text-yellow-500">
-            CARRERA ACREDITADA
-          </span>
-        </div>
-        <div className="h-full inset-0 bg-black/55 flex">
-          <div className="container mx-auto my-auto lg:px-4">
+        <div className="flex flex-col lg:flex-row justify-between items-center px-[1rem] lg:px-[2rem]  2xl:px-[9rem]  mx-auto h-full inset-0 bg-black/55 bg-center">
+          <div>
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{
+                delay: 1,
+              }}
+              className="flex items-center justify-center lg:justify-start mb-12"
+            >
+              <Image
+                src="/ceubLogo.png"
+                width={500}
+                height={400}
+                className="w-16 2xl:w-20 contrast-150"
+                alt="acreditación CEUB"
+              />
+              <span className="font-fraunces font-bold ml-4 text-sm md:text-base lg:text-xl 2xl:text-2xl text-yellow-500">
+                CARRERA ACREDITADA
+              </span>
+            </motion.div>
+
             <motion.div
               variants={repeatAnimation}
               initial="hidden"
-              animate={isInView ? "visible" : "hidden"}
-              className="text-center lg:text-start text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-4"
+              animate={"visible"}
+              className="flex font-fraunces animate-pulse delay-1000 text-center lg:text-start text-3xl sm:text-4xl md:text-6xl 2xl:text-7xl font-bold text-white mb-4"
             >
-              {titleArray.map((letter, index) => (
-                <motion.span key={index} variants={repeatChild}>
-                  {letter}
+              {titleWords.map((word, index) => (
+                <motion.span
+                  key={index}
+                  variants={repeatChild}
+                  className={
+                    index === titleWords.length - 1 && pathname == "/"
+                      ? "text-primary bg-gray-100/90 px-2 ml-2 rounded opacity-90"
+                      : "mr-2"
+                  }
+                >
+                  {word}
                 </motion.span>
-              ))}
+              ))}{" "}
             </motion.div>
             <motion.p
               initial={{ opacity: 0, y: 20 }}
-              animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
               transition={{
-                delay: 1.5,
-                repeat: Infinity,
-                repeatDelay: 4,
+                delay: 1,
               }}
-              className="text-center lg:text-start text-lg md:text-xl text-white/90"
+              className="justify-center text-center lg:text-start text-lg xl:text-xl md:text-xl text-white/90 mt-8"
             >
               La Universidad Pública de El Alto, forjando profesionales para el
               desarrollo de Bolivia.
             </motion.p>
           </div>
+
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{
+              delay: 1,
+            }}
+          >
+            <div className="h-[30rem] flex items-center justify-center">
+              <motion.div
+                className="w-[10rem] h-[10rem] md:w-[20rem] md:h-[20rem] lg:h-[25rem] lg:w-[25rem] 2xl:w-[30rem] 2xl:h-[30rem]"
+                animate={{
+                  y: [0, -10, 0],
+                }}
+                transition={{
+                  repeat: Infinity,
+                  duration: 1,
+                  ease: "easeInOut",
+                }}
+              >
+                <Image
+                  src={"/robot-animado.gif"}
+                  alt=""
+                  width={1000}
+                  height={1000}
+                  className="w-full h-full drop-shadow-[0_0_50px_rgba(116,212,255,0.5)]"
+                />
+              </motion.div>
+            </div>
+          </motion.div>
         </div>
       </div>
     </div>

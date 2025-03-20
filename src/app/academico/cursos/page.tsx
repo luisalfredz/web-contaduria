@@ -2,14 +2,14 @@
 
 import Section from "@/components/Section";
 import SectionTitle from "@/components/SectionTitle";
-import { useCoursesSeminars } from "@/hooks/useCoursesSeminars";
+import { useCourses } from "@/hooks/useCourses";
 import { useInView } from "motion/react";
 import { useRef } from "react";
 import { motion } from "framer-motion";
 import PublicationCard from "@/components/PublicationCard";
 
 const Cursos = () => {
-  const { courses } = useCoursesSeminars();
+  const { courses } = useCourses();
 
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, amount: 0.3 });
@@ -63,7 +63,7 @@ const Cursos = () => {
         animate={isInView ? "visible" : "hidden"}
         variants={titleAnimation}
       >
-        <SectionTitle>Convocatorias</SectionTitle>
+        <SectionTitle>Cursos</SectionTitle>
       </motion.div>
 
       <motion.div

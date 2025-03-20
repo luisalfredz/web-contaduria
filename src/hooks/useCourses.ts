@@ -2,7 +2,7 @@ import { Course } from "@/types/courses";
 import { institutionApi } from "@/util/api";
 import { useState, useEffect } from "react";
 
-export const useCoursesSeminars = () => {
+export const useCourses = () => {
   const [courses, setCourses] = useState<Course[]>();
   const [seminars, setSeminars] = useState<Course[]>();
   const [error, setError] = useState<string | null>(null);
@@ -13,7 +13,6 @@ export const useCoursesSeminars = () => {
       try {
         setLoading(true);
         const result = await institutionApi.getCourses();
-        console.log("cursos", result);
         setCourses(
           result.filter(
             (data) =>

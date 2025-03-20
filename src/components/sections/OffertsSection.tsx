@@ -44,7 +44,11 @@ const cardVariants = {
 
 const maxItems = 8;
 
-const OffertsSection = ({ id, bgBackground = false }: SectionProps) => {
+const OffertsSection = ({
+  id,
+  bgBackground = false,
+  noIcon = false,
+}: SectionProps) => {
   const { offers, loading } = useOffers();
 
   if (loading) {
@@ -74,16 +78,14 @@ const OffertsSection = ({ id, bgBackground = false }: SectionProps) => {
           className="flex justify-between items-center mb-8"
           variants={headerVariants}
         >
-          <SectionTitle>Ofertas académicas</SectionTitle>
-          {offers && offers.length > maxItems && (
-            <CustomLink
-              href={"/noticias-comunicados/comunicados/"}
-              className="group flex items-center text-primary hover:text-primary/80 transition-colors"
-            >
-              Ver todos
-              <ChevronRight className="h-4 w-4 ml-1 group-hover:translate-x-1 transition-transform" />
-            </CustomLink>
-          )}
+          <SectionTitle noIcon={noIcon}>Ofertas académicas</SectionTitle>
+          <CustomLink
+            href={"/academico/ofertas/"}
+            className="group flex items-center text-primary hover:text-primary/80 transition-colors"
+          >
+            Ver todos
+            <ChevronRight className="h-4 w-4 ml-1 group-hover:translate-x-1 transition-transform" />
+          </CustomLink>
         </motion.div>
         <motion.div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {offers &&
