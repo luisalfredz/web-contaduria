@@ -79,7 +79,6 @@ const menuItems = [
         title: "Seminarios",
         sectionId: "seminarios",
       },
-  
     ],
   },
   {
@@ -171,7 +170,7 @@ const Navbar = () => {
     <div className="fixed z-[10000] top-0 left-0 right-0 bg-background border-b opacity-90">
       <div className="container mx-auto flex items-center justify-between h-[5rem] ">
         {/* Logo section */}
-        <div className="flex items-center uppercase font-bold 2xl:text-xl">
+        <div className="flex items-center">
           <Image
             src="/img/logos/ingenieria-de-sistemas.png"
             alt="Logo"
@@ -179,7 +178,7 @@ const Navbar = () => {
             width={100}
             height={50}
           />
-          {process.env.NEXT_PUBLIC_APP_NAME}
+          <h1 className="uppercase font-bold 2xl:text-xl">{process.env.NEXT_PUBLIC_APP_NAME}</h1>
         </div>
         {/* Navigation section */}
         <div className="flex items-center gap-2">
@@ -192,7 +191,7 @@ const Navbar = () => {
                     href={data.url}
                     className={`${
                       pathname === data.url && isActive
-                    } px-3 py-1.5 rounded-md text-sm font-medium bg-background uppercase 2xl:text-xl`}
+                    } px-3 py-1.5 rounded-md text-sm bg-background uppercase 2xl:text-xl`}
                   >
                     {data.title}
                   </Link>

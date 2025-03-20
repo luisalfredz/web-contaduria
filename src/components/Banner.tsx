@@ -96,7 +96,7 @@ const Banner = ({ title }: BannerProps) => {
                   variants={repeatChild}
                   className={
                     index === titleWords.length - 1 && pathname == "/"
-                      ? "text-blue-900 bg-gray-100/85 px-2 ml-2 rounded opacity-90"
+                      ? "text-primary bg-gray-100/90 px-2 ml-2 rounded opacity-90"
                       : "mr-2"
                   }
                 >
