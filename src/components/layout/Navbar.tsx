@@ -170,11 +170,11 @@ const Navbar = () => {
     <div className="fixed z-[10000] top-0 left-0 right-0 bg-background border-b opacity-90">
       <div className="container mx-auto flex items-center justify-between h-[5rem] ">
         {/* Logo section */}
-        <div className="flex items-center uppercase font-bold xl:text-xl">
+        <div className="flex items-center uppercase font-bold 2xl:text-xl">
           <Image
             src="/img/logos/ingenieria-de-sistemas.png"
             alt="Logo"
-            className="mr-2 w-12 xl:w-20 rounded-xl"
+            className="mr-2 w-12 lg:w-20 2xl:w-16 rounded-xl"
             width={100}
             height={50}
           />
@@ -191,7 +191,7 @@ const Navbar = () => {
                     href={data.url}
                     className={`${
                       pathname === data.url && isActive
-                    } px-3 py-1.5 rounded-md text-sm font-medium bg-background uppercase xl:text-lg`}
+                    } px-3 py-1.5 rounded-md text-sm font-medium bg-background uppercase 2xl:text-xl`}
                   >
                     {data.title}
                   </Link>
@@ -200,7 +200,7 @@ const Navbar = () => {
                     <MenubarTrigger
                       className={`${
                         pathname === data.url && isActive
-                      } uppercase xl:text-lg`}
+                      } uppercase 2xl:text-lg`}
                     >
                       {data.title}
                     </MenubarTrigger>
@@ -208,7 +208,7 @@ const Navbar = () => {
                       {data.subMenu.map((subData, _subIndex) => (
                         <MenubarItem
                           key={`subMenu-${_subIndex}`}
-                          className="xl:text-lg"
+                          className="2xl:text-lg"
                         >
                           {createSectionLink(
                             data.url,

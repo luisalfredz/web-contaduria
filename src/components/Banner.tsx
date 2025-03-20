@@ -1,5 +1,5 @@
 "use client";
-import { motion, useInView } from "framer-motion";
+import { motion } from "motion/react";
 import { useRef, useState, useEffect } from "react";
 import { useInstitutionData } from "@/hooks/useInstitutionData";
 import Image from "next/image";
@@ -12,7 +12,6 @@ const Banner = ({ title }: BannerProps) => {
   const { institionData } = useInstitutionData();
   const [randomBackground, setRandomBackground] = useState<string>("");
   const ref = useRef(null);
-  const isInView = useInView(ref, { amount: 0.5 });
   const pathname = usePathname();
 
   // Dividir el título en palabras en lugar de letras
@@ -55,16 +54,16 @@ const Banner = ({ title }: BannerProps) => {
   };
 
   return (
-    <div className="pt-[5rem] relative">
+    <div className="py-[5rem] relative">
       <div
         ref={ref}
-        className="h-[100vh] xl:h-[80vh] bg-cover bg-center"
+        className="h-[100vh] bg-cover bg-center"
         style={{
           backgroundImage: `url(${process.env.NEXT_PUBLIC_API_URL}/InstitucionUpea/Portada/${randomBackground})`,
         }}
       >
-        <div className="flex pt-[1rem] md:pt-0 flex-col lg:flex-row center lg:px-[9rem] px-[1rem] mx-auto  justify-between h-full inset-0 bg-black/55 bg-center">
-          <div className="my-auto lg:px-4">
+        <div className="flex flex-col lg:flex-row justify-between items-center px-[1rem] lg:px-[2rem]  2xl:px-[9rem]  mx-auto h-full inset-0 bg-black/55 bg-center">
+          <div>
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -77,10 +76,10 @@ const Banner = ({ title }: BannerProps) => {
                 src="/ceubLogo.png"
                 width={500}
                 height={400}
-                className=" w-16 md:w-20 contrast-150"
+                className="w-16 2xl:w-20 contrast-150"
                 alt="acreditación CEUB"
               />
-              <span className="font-bold ml-4 text-sm md:text-base xl:text-2xl text-yellow-500">
+              <span className="font-fraunces font-bold ml-4 text-sm md:text-base lg:text-xl 2xl:text-2xl text-yellow-500">
                 CARRERA ACREDITADA
               </span>
             </motion.div>
@@ -89,7 +88,7 @@ const Banner = ({ title }: BannerProps) => {
               variants={repeatAnimation}
               initial="hidden"
               animate={"visible"}
-              className="flex justify-center font-mono animate-pulse delay-1000 text-center lg:text-start text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-4"
+              className="flex font-fraunces animate-pulse delay-1000 text-center lg:text-start text-3xl sm:text-4xl md:text-6xl 2xl:text-7xl font-bold text-white mb-4"
             >
               {titleWords.map((word, index) => (
                 <motion.span
@@ -111,7 +110,7 @@ const Banner = ({ title }: BannerProps) => {
               transition={{
                 delay: 1,
               }}
-              className="font-mono justify-center text-center lg:text-start text-lg xl:text-xl md:text-xl text-white/90 mt-8"
+              className="justify-center text-center lg:text-start text-lg xl:text-xl md:text-xl text-white/90 mt-8"
             >
               La Universidad Pública de El Alto, forjando profesionales para el
               desarrollo de Bolivia.
@@ -125,9 +124,9 @@ const Banner = ({ title }: BannerProps) => {
               delay: 1,
             }}
           >
-            <div className="h-[40rem] flex items-center justify-center">
+            <div className="h-[30rem] flex items-center justify-center">
               <motion.div
-                className="w-[10rem] h-[10rem] md:w-[20rem] md:h-[20rem] lg:w-[30rem] lg:h-[30rem]"
+                className="w-[10rem] h-[10rem] md:w-[20rem] md:h-[20rem] lg:h-[25rem] lg:w-[25rem] 2xl:w-[30rem] 2xl:h-[30rem]"
                 animate={{
                   y: [0, -10, 0],
                 }}
@@ -138,7 +137,7 @@ const Banner = ({ title }: BannerProps) => {
                 }}
               >
                 <Image
-                  src={"/robot.png"}
+                  src={"/robot-animado.gif"}
                   alt=""
                   width={1000}
                   height={1000}

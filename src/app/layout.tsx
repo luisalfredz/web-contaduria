@@ -7,24 +7,12 @@ import ParticlesBackground from "@/components/Particles";
 import ScrollToTop from "@/components/ScrollTop";
 import { Suspense } from "react";
 
-import {
-  Poppins,
-  Roboto,
-  Roboto_Mono,
-  Noto_Sans,
-  Lato,
-  Emblema_One,
-  Playwrite_AR,
-  Bokor,
-  Lora,
-  Karla,
-  Roboto_Slab
-} from "next/font/google";
+import { Fraunces } from "next/font/google";
 
-const roboto_mono = Roboto_Slab({
+const fraunces = Fraunces({
   subsets: ["latin"],
-  weight: ["400"],
-  variable: "--font-roboto-mono",
+  weight: ["200", "300", "400", "500", "700"],
+  variable: "--font-fraunces",
 });
 
 export const metadata: Metadata = {
@@ -39,9 +27,9 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
+      lang="es"
       suppressHydrationWarning
-      className={`${roboto_mono.variable}`}
+      className={`${fraunces.variable} antialiased`}
     >
       <body className={` antialiased`}>
         <ThemeProvider

@@ -144,10 +144,10 @@ const Home = () => {
               >
                 <Card className="p-6 rounded-lg shadow-lg">
                   {item.icon}
-                  <CardTitle className="text-lg font-semibold mb-2">
+                  <CardTitle className="text-lg 2xl:text-xl font-semibold mb-2">
                     {item.title}
                   </CardTitle>
-                  <CardDescription className="leading-loose">
+                  <CardDescription className="leading-loose 2xl:text-lg">
                     {item.description}
                   </CardDescription>
                 </Card>
@@ -371,10 +371,10 @@ const Home = () => {
             variants={itemVariants}
             className="grid grid-cols-1 md:grid-cols-3 gap-4"
           >
-            <div className="my-auto text-center">
-              <h3 className="text-3xl font-bold mb-4">
-                ¿Listo para comenzar tu futuro?
-              </h3>
+            <div className="my-auto">
+              <SectionTitle noIcon className="text-3xl mx-auto font-bold mb-4">
+                ¿Listo para futuro?
+              </SectionTitle>
               <p className="text-lg text-gray-600 dark:text-gray-300 mb-6">
                 Únete a nuestra comunidad de futuros ingenieros de sistemas
               </p>
