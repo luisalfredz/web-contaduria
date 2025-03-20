@@ -7,6 +7,14 @@ import ParticlesBackground from "@/components/Particles";
 import ScrollToTop from "@/components/ScrollTop";
 import { Suspense } from "react";
 
+import { Fraunces } from "next/font/google";
+
+const fraunces = Fraunces({
+  subsets: ["latin"],
+  weight: ["200", "300", "400", "500", "700"],
+  variable: "--font-fraunces",
+});
+
 export const metadata: Metadata = {
   title: process.env.APP_NAME,
   description: "Portal de la carrera de " + process.env.APP_NAME,
@@ -18,7 +26,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html
+      lang="es"
+      suppressHydrationWarning
+      className={`${fraunces.variable} antialiased`}
+    >
       <body className={` antialiased`}>
         <ThemeProvider
           attribute="class"

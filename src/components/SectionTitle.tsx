@@ -15,9 +15,9 @@ const SectionTitle = ({
   return (
     <div className="flex flex-col items-center text-center md:flex-row md:items-start md:text-left gap-2">
       {!noIcon && <Play className="hidden md:inline my-auto" />}
-      <h2 className={cn("font-bold text-2xl md:text-3xl", className)}>
+      <h3 className={cn("font-fraunces font-bold text-2xl md:text-3xl", className)}>
         {children}
-      </h2>
+      </h3>
     </div>
   );
 };
