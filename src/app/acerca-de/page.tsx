@@ -4,7 +4,6 @@ import { useInstitutionData } from "@/hooks/useInstitutionData";
 import HistorySection from "@/components/sections/HistorySection";
 import AuthoritySection from "@/components/sections/AuthoritySection";
 import MisionVisionSection from "@/components/sections/MisionVisionSection";
-import GacetaSection from "@/components/sections/GazetteSection";
 import VirtualResourcesSection from "@/components/sections/VirtualResourcesSection";
 
 const AcercaDe = () => {
