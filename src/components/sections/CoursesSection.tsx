@@ -75,15 +75,13 @@ const CoursesSection = ({
           variants={headerVariants}
         >
           <SectionTitle>Cursos</SectionTitle>
-          {data && data.length > maxItems && (
-            <CustomLink
-              href={"/noticias-comunicados/cursos/"}
-              className="group flex items-center text-primary hover:text-primary/80 transition-colors"
-            >
-              Ver todos
-              <ChevronRight className="h-4 w-4 ml-1 group-hover:translate-x-1 transition-transform" />
-            </CustomLink>
-          )}
+          <CustomLink
+            href={"/academico/cursos/"}
+            className="group flex items-center text-primary hover:text-primary/80 transition-colors"
+          >
+            Ver todos
+            <ChevronRight className="h-4 w-4 ml-1 group-hover:translate-x-1 transition-transform" />
+          </CustomLink>
         </motion.div>
         <motion.div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {data &&

@@ -5,6 +5,7 @@ import HistorySection from "@/components/sections/HistorySection";
 import AuthoritySection from "@/components/sections/AuthoritySection";
 import MisionVisionSection from "@/components/sections/MisionVisionSection";
 import GacetaSection from "@/components/sections/GazetteSection";
+import VirtualResourcesSection from "@/components/sections/VirtualResourcesSection";
 
 const AcercaDe = () => {
   const { institionData, loading } = useInstitutionData();
@@ -32,7 +33,7 @@ const AcercaDe = () => {
       />
 
       {/* seccion para las gaceta de la carrera */}
-      <GacetaSection id="gaceta" bgBackground />
+      <VirtualResourcesSection id="recursos-virtuales" bgBackground/>
     </>
   );
 };

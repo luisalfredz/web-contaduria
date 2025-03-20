@@ -30,28 +30,6 @@ const menuItems = [
     url: "/",
   },
   {
-    title: "Información academica",
-    url: "/informacion-academica",
-    subMenu: [
-      {
-        title: "Recursos virtuales",
-        sectionId: "recursos-virtuales",
-      },
-      {
-        title: "Plan de estudios",
-        sectionId: "plan-estudios",
-      },
-      {
-        title: "Horario academico",
-        sectionId: "horarios",
-      },
-      {
-        title: "Calendario academico",
-        sectionId: "calendario",
-      },
-    ],
-  },
-  {
     title: "Acerca de",
     url: "/acerca-de",
     subMenu: [
@@ -68,15 +46,31 @@ const menuItems = [
         sectionId: "autoridades",
       },
       {
-        title: "Gaceta",
-        sectionId: "gaceta",
+        title: "Recursos virtuales",
+        sectionId: "recursos-virtuales",
       },
     ],
   },
   {
-    title: "Noticias de comunicados",
-    url: "/noticias-comunicados",
+    title: "Académico",
+    url: "/academico",
     subMenu: [
+      {
+        title: "Ofertas academicas",
+        sectionId: "ofertas",
+      },
+      {
+        title: "Plan de estudios",
+        sectionId: "plan-estudios",
+      },
+      {
+        title: "Horario academico",
+        sectionId: "horarios",
+      },
+      {
+        title: "Calendario academico",
+        sectionId: "calendario",
+      },
       {
         title: "Cursos",
         sectionId: "cursos",
@@ -85,6 +79,21 @@ const menuItems = [
         title: "Seminarios",
         sectionId: "seminarios",
       },
+  
+    ],
+  },
+  {
+    title: "Noticias y eventos",
+    url: "/noticias-eventos",
+    subMenu: [
+      {
+        title: "Publicaciones",
+        sectionId: "publicaciones",
+      },
+      {
+        title: "Gaceta",
+        sectionId: "gaceta",
+      },
       {
         title: "Eventos",
         sectionId: "eventos",
@@ -92,14 +101,6 @@ const menuItems = [
       {
         title: "Convocatorias",
         sectionId: "convocatorias",
-      },
-      {
-        title: "Ofertas academicas",
-        sectionId: "ofertas",
-      },
-      {
-        title: "Publicaciones",
-        sectionId: "publicaciones",
       },
     ],
   },
