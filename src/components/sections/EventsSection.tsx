@@ -74,15 +74,13 @@ const EventsSection = ({ id, bgBackground = false }: SectionProps) => {
           variants={headerVariants}
         >
           <SectionTitle>Eventos</SectionTitle>
-          {events && events.length > maxItems && (
-            <CustomLink
-              href={"/noticias-comunicados/eventos"}
-              className="group flex items-center text-primary hover:text-primary/80 transition-colors"
-            >
-              Ver todos
-              <ChevronRight className="h-4 w-4 ml-1 group-hover:translate-x-1 transition-transform" />
-            </CustomLink>
-          )}
+          <CustomLink
+            href={"/noticias-eventos/eventos"}
+            className="group flex items-center text-primary hover:text-primary/80 transition-colors"
+          >
+            Ver todos
+            <ChevronRight className="h-4 w-4 ml-1 group-hover:translate-x-1 transition-transform" />
+          </CustomLink>
         </motion.div>
         <motion.div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {events &&

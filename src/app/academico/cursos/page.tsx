@@ -63,7 +63,7 @@ const Cursos = () => {
         animate={isInView ? "visible" : "hidden"}
         variants={titleAnimation}
       >
-        <SectionTitle>Convocatorias</SectionTitle>
+        <SectionTitle>Cursos</SectionTitle>
       </motion.div>
 
       <motion.div
