@@ -5,11 +5,11 @@ import HorarioSection from "@/components/sections/HorarioSection";
 import AcademicCalendarSection from "@/components/sections/AcademicCalendarSection";
 import OffertsSection from "@/components/sections/OffertsSection";
 import CoursesSection from "@/components/sections/CoursesSection";
-import { useCoursesSeminars } from "@/hooks/useCoursesSeminars";
 import SeminarsSection from "@/components/sections/SeminarsSection";
+import { useCourses } from "@/hooks/useCourses";
 
 const InformacionAcademica = () => {
-  const { courses, seminars, loading } = useCoursesSeminars();
+  const { courses, seminars, loading } = useCourses();
 
   return (
     <>
