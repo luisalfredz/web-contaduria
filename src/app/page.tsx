@@ -385,7 +385,7 @@ const Home = () => {
               className="col-span-2"
             >
               <Image
-                src={"/img/historia/5.jpg"}
+                src={"/img/historia/_5.webp"}
                 alt="comunidad"
                 width={600}
                 height={300}
