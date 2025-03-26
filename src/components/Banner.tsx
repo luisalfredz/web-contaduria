@@ -117,7 +117,7 @@ const Banner = ({ title }: BannerProps) => {
             </motion.p>
           </div>
 
-          <motion.div
+          {/* <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{
@@ -145,7 +145,7 @@ const Banner = ({ title }: BannerProps) => {
                 />
               </motion.div>
             </div>
-          </motion.div>
+          </motion.div> */}
         </div>
       </div>
     </div>
