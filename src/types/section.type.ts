@@ -21,3 +21,15 @@ export interface CourseSectionProps extends SectionProps {
   data: Course[] | null | undefined;
   loading: boolean;
 }
+
+export interface PublicationSectionProps extends SectionProps {
+  type?: 'carrera' | 'postgrado' | 'instituto-investigación'
+}
+
+export interface GazetteSectionProps extends SectionProps {
+  type?: 'carrera' | 'postgrado' | 'instituto-investigación'
+}
+
+export interface EventSectionProps extends SectionProps {
+  type?: 'carrera' | 'postgrado' | 'instituto-investigación'
+}

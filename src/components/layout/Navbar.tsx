@@ -103,6 +103,14 @@ const menuItems = [
       },
     ],
   },
+  {
+    title: "Postgrado",
+    url: "/postgrado",
+  },
+  {
+    title: "Instituto de Investigacion",
+    url: "/instituto-investigacion",
+  },
 ];
 
 const Navbar = () => {

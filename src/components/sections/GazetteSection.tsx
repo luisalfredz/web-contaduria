@@ -1,7 +1,7 @@
 "use client";
 import Section from "../Section";
 import SectionTitle from "../SectionTitle";
-import { SectionProps } from "../../types/section.type";
+import { GazetteSectionProps, SectionProps } from "../../types/section.type";
 import { motion } from "motion/react";
 import { useGazette } from "@/hooks/useGazette";
 import GazetteCard from "../GazzeteCard";
@@ -41,8 +41,17 @@ const cardVariants = {
   },
 };
 const maxItems = 8;
-const GacetaSection = ({ id, bgBackground = false }: SectionProps) => {
-  const { gazette, loading } = useGazette();
+const GacetaSection = ({ id, bgBackground = false, type = 'carrera' }: GazetteSectionProps) => {
+  const { gazette, postgrado, investigacion, loading } = useGazette();
+
+  let gazetteData
+  if (type === 'postgrado') {
+    gazetteData = postgrado;
+  } else if (type === 'instituto-investigación') {
+    gazetteData = investigacion;
+  } else if (type === 'carrera') {
+    gazetteData = gazette;
+  }
 
   if (loading) {
     return (
@@ -74,8 +83,8 @@ const GacetaSection = ({ id, bgBackground = false }: SectionProps) => {
           <SeeAll href="/noticias-eventos/gaceta" />
         </motion.div>
         <motion.div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {gazette &&
-            gazette.slice(0, maxItems).map((data, _index) => (
+          {gazetteData &&
+            gazetteData.slice(0, maxItems).map((data, _index) => (
               <motion.div
                 key={`comunicados-${_index}`}
                 variants={cardVariants}

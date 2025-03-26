@@ -1,12 +1,13 @@
 "use client";
 import Section from "../Section";
 import SectionTitle from "../SectionTitle";
-import { SectionProps } from "../../types/section.type";
+import { PublicationSectionProps, SectionProps } from "../../types/section.type";
 import { motion } from "motion/react";
 import PublicationCard from "../PublicationCard";
 import { usePublication } from "@/hooks/usePublications";
 import { Skeleton } from "../ui/skeleton";
 import SeeAll from "../SeeAll";
+import { Publication } from "@/types/publication";
 
 const sectionVariants = {
   hidden: { opacity: 0 },
@@ -43,8 +44,17 @@ const cardVariants = {
 
 const maxItems = 8;
 
-const PublicationsSection = ({ id, bgBackground = false }: SectionProps) => {
-  const { publication, loading } = usePublication();
+const PublicationsSection = ({ id, bgBackground = false, type = 'carrera' }: PublicationSectionProps) => {
+  const { publication, postgrado, investigacion, loading } = usePublication();
+
+  let publicationData
+  if (type === 'postgrado') {
+    publicationData = postgrado;
+  } else if (type === 'instituto-investigación') {
+    publicationData = investigacion;
+  } else if (type === 'carrera') {
+    publicationData = publication;
+  }
 
   if (loading) {
     return (
@@ -77,8 +87,8 @@ const PublicationsSection = ({ id, bgBackground = false }: SectionProps) => {
           <SeeAll href="/noticias-eventos/publicaciones/" />
         </motion.div>
         <motion.div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {publication &&
-            publication.slice(0, maxItems).map((data, _index) => (
+          {publicationData &&
+            publicationData.slice(0, maxItems).map((data, _index) => (
               <motion.div
                 key={`comunicados-${_index}`}
                 variants={cardVariants}

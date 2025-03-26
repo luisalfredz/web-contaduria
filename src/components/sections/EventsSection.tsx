@@ -1,7 +1,7 @@
 "use client";
 import Section from "../Section";
 import SectionTitle from "../SectionTitle";
-import { SectionProps } from "../../types/section.type";
+import { EventSectionProps, SectionProps } from "../../types/section.type";
 import { motion } from "motion/react";
 import PublicationCard from "../PublicationCard";
 import { useEvents } from "@/hooks/useEvents";
@@ -42,8 +42,16 @@ const cardVariants = {
 };
 const maxItems = 8;
 
-const EventsSection = ({ id, bgBackground = false }: SectionProps) => {
-  const { events, loading } = useEvents();
+const EventsSection = ({ id, bgBackground = false, type = 'carrera' }: EventSectionProps) => {
+  const { events, postgrado, investigación, loading } = useEvents();
+  let eventsData
+  if (type === 'postgrado') {
+    eventsData = postgrado;
+  } else if (type === 'instituto-investigación') {
+    eventsData = investigación;
+  } else if (type === 'carrera') {
+    eventsData = events;
+  }
 
   if (loading) {
     return (
@@ -76,8 +84,8 @@ const EventsSection = ({ id, bgBackground = false }: SectionProps) => {
           <SeeAll href="/noticias-eventos/eventos" />
         </motion.div>
         <motion.div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {events &&
-            events.slice(0, maxItems).map((data, _index) => (
+          {eventsData &&
+            eventsData.slice(0, maxItems).map((data, _index) => (
               <motion.div
                 key={`eventos-${_index}`}
                 variants={cardVariants}
