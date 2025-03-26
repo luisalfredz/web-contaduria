@@ -73,7 +73,7 @@ const Banner = ({ title }: BannerProps) => {
               className="flex items-center justify-center lg:justify-start mb-12"
             >
               <Image
-                src="/ceubLogo.png"
+                src="/ceubLogo.webp"
                 width={500}
                 height={400}
                 className="w-16 2xl:w-20 contrast-150"
@@ -117,7 +117,7 @@ const Banner = ({ title }: BannerProps) => {
             </motion.p>
           </div>
 
-          <motion.div
+          {/* <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{
@@ -137,7 +137,7 @@ const Banner = ({ title }: BannerProps) => {
                 }}
               >
                 <Image
-                  src={"/robot-animado.gif"}
+                  src={"/robot-animado.webp"}
                   alt=""
                   width={1000}
                   height={1000}
@@ -145,7 +145,7 @@ const Banner = ({ title }: BannerProps) => {
                 />
               </motion.div>
             </div>
-          </motion.div>
+          </motion.div> */}
         </div>
       </div>
     </div>

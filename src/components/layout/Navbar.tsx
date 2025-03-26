@@ -103,6 +103,14 @@ const menuItems = [
       },
     ],
   },
+  {
+    title: "Postgrado",
+    url: "/postgrado",
+  },
+  {
+    title: "Instituto de Investigacion",
+    url: "/instituto-investigacion",
+  },
 ];
 
 const Navbar = () => {
@@ -172,7 +180,7 @@ const Navbar = () => {
         {/* Logo section */}
         <div className="flex items-center">
           <Image
-            src="/img/logos/ingenieria-de-sistemas.png"
+            src="/img/logos/ingenieria-de-sistemas.webp"
             alt="Logo"
             className="mr-2 w-12 lg:w-20 2xl:w-16 rounded-xl"
             width={100}

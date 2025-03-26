@@ -56,17 +56,17 @@ const Footer = () => {
 
   const logoImages = [
     {
-      src: "/img/logos/upea.png",
+      src: "/img/logos/upea.webp",
       alt: "Universidad Pública de El Alto",
       urlSitio: "https://www.upea.bo/",
     },
     {
-      src: "/img/logos/ingenieria-de-sistemas.png",
+      src: "/img/logos/ingenieria-de-sistemas.webp",
       alt: "Ingeniería de Sistemas",
       urlSitio: "/",
     },
     {
-      src: "/img/logos/utic.png",
+      src: "/img/logos/utic.webp",
       alt: "UTIC",
       urlSitio: "https://utic.upea.bo",
     },

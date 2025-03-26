@@ -42,19 +42,19 @@ const cardVariants = {
 
 const historia = [
   {
-    urlImage: "/img/historia/_1.jpg",
+    urlImage: "/img/historia/_1.webp",
   },
   {
-    urlImage: "/img/historia/_2.jpg",
+    urlImage: "/img/historia/_2.webp",
   },
   {
-    urlImage: "/img/historia/_3.jpg",
+    urlImage: "/img/historia/_3.webp",
   },
   {
-    urlImage: "/img/historia/_4.jpg",
+    urlImage: "/img/historia/_4.webp",
   },
   {
-    urlImage: "/img/historia/_5.jpg",
+    urlImage: "/img/historia/_5.webp",
   },
 ];
 const HistorySection = ({

@@ -4,4 +4,5 @@ export interface Gazette {
   gaceta_fecha: string;
   gaceta_estado: number;
   gaceta_documento: string;
+  gaceta_tipo: string;
 }

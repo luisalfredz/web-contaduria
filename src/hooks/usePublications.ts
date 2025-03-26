@@ -4,6 +4,8 @@ import { useState, useEffect } from "react";
 
 export const usePublication = () => {
   const [publication, setPublication] = useState<Publication[]>();
+  const [postgrado, setPostgrado] = useState<Publication[]>();
+  const [investigacion, setInvestigacion] = useState<Publication[]>();
   const [error, setError] = useState<string>();
   const [loading, setLoading] = useState<boolean>(false);
 
@@ -13,6 +15,17 @@ export const usePublication = () => {
         setLoading(true);
         const result = await institutionApi.getPublication();
         setPublication(result);
+        setPostgrado(
+          result.filter(
+            (data) => data.publicaciones_tipo === "POSTGRADO",
+          ),
+        );
+        setInvestigacion(
+          result.filter(
+            (data) => data.publicaciones_tipo === "INSTITUTO DE INVESTIGACION",
+          ),
+        );
+
       } catch (error) {
         setError("Error al cargar las publicaciones");
         console.error("Error fetching:", error);
@@ -24,5 +37,5 @@ export const usePublication = () => {
     fetchInstitution();
   }, []);
 
-  return { publication, error, loading };
+  return { publication, postgrado, investigacion, error, loading };
 };

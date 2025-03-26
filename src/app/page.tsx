@@ -10,14 +10,13 @@ import {
   Laptop,
   Trophy,
   BrainCircuit,
-  ChevronRight,
 } from "lucide-react";
 import { motion } from "motion/react";
 import CardVideo from "@/components/CardVideo";
 import SectionTitle from "@/components/SectionTitle";
-import Image from "next/image";
-import { CustomLink } from "@/components/CustomLink";
 import OffertsSection from "@/components/sections/OffertsSection";
+import SeeAll from "@/components/SeeAll";
+import Image from "next/image";
 
 const Home = () => {
   const { videos } = useVideos();
@@ -276,13 +275,7 @@ const Home = () => {
               <SectionTitle noIcon>Videos Destacados</SectionTitle>
             </motion.div>
             {videos && videos?.length > 3 && (
-              <CustomLink
-                href={"/noticias-comunicados/videos/"}
-                className="group flex items-center text-primary hover:text-primary/80 transition-colors"
-              >
-                Ver todos
-                <ChevronRight className="h-4 w-4 ml-1 group-hover:translate-x-1 transition-transform" />
-              </CustomLink>
+              <SeeAll href="/noticias-comunicados/videos/" />
             )}
           </div>
           <motion.div className="grid md:grid-cols-3 gap-6">
@@ -385,7 +378,7 @@ const Home = () => {
               className="col-span-2"
             >
               <Image
-                src={"/img/historia/5.jpg"}
+                src={"/img/historia/_5.webp"}
                 alt="comunidad"
                 width={600}
                 height={300}

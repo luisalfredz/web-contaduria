@@ -1,6 +1,4 @@
 "use client";
-import { ChevronRight } from "lucide-react";
-import { CustomLink } from "../CustomLink";
 import Section from "../Section";
 import SectionTitle from "../SectionTitle";
 import { SectionProps } from "../../types/section.type";
@@ -8,6 +6,7 @@ import { motion } from "motion/react";
 import PublicationCard from "../PublicationCard";
 import { useOffers } from "@/hooks/useOffers";
 import { Skeleton } from "../ui/skeleton";
+import SeeAll from "../SeeAll";
 
 const sectionVariants = {
   hidden: { opacity: 0 },
@@ -79,13 +78,7 @@ const OffertsSection = ({
           variants={headerVariants}
         >
           <SectionTitle noIcon={noIcon}>Ofertas académicas</SectionTitle>
-          <CustomLink
-            href={"/academico/ofertas/"}
-            className="group flex items-center text-primary hover:text-primary/80 transition-colors"
-          >
-            Ver todos
-            <ChevronRight className="h-4 w-4 ml-1 group-hover:translate-x-1 transition-transform" />
-          </CustomLink>
+          <SeeAll href="/academico/ofertas/" />
         </motion.div>
         <motion.div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {offers &&
