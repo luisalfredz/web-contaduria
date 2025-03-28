@@ -1,13 +1,12 @@
 "use client";
 import Section from "../Section";
 import SectionTitle from "../SectionTitle";
-import { PublicationSectionProps, SectionProps } from "../../types/section.type";
+import { PublicationSectionProps } from "../../types/section.type";
 import { motion } from "motion/react";
 import PublicationCard from "../PublicationCard";
 import { usePublication } from "@/hooks/usePublications";
 import { Skeleton } from "../ui/skeleton";
 import SeeAll from "../SeeAll";
-import { Publication } from "@/types/publication";
 
 const sectionVariants = {
   hidden: { opacity: 0 },

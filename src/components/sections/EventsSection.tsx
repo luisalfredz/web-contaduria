@@ -1,7 +1,7 @@
 "use client";
 import Section from "../Section";
 import SectionTitle from "../SectionTitle";
-import { EventSectionProps, SectionProps } from "../../types/section.type";
+import { EventSectionProps } from "../../types/section.type";
 import { motion } from "motion/react";
 import PublicationCard from "../PublicationCard";
 import { useEvents } from "@/hooks/useEvents";

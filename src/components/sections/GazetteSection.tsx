@@ -1,7 +1,7 @@
 "use client";
 import Section from "../Section";
 import SectionTitle from "../SectionTitle";
-import { GazetteSectionProps, SectionProps } from "../../types/section.type";
+import { GazetteSectionProps } from "../../types/section.type";
 import { motion } from "motion/react";
 import { useGazette } from "@/hooks/useGazette";
 import GazetteCard from "../GazzeteCard";
