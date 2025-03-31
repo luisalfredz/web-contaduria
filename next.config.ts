@@ -11,6 +11,56 @@ const nextConfig: NextConfig = {
     ],
     dangerouslyAllowSVG: true,
   },
+  async headers() {
+    return [
+      {
+        source: "/_next/static/:path*",
+        headers: [
+          { 
+            key: "Cache-Control", 
+            value: "no-store, must-revalidate" 
+          },
+          { 
+            key: "Last-Modified", 
+            value: "" 
+          }, // Oculta la marca de tiempo
+          {
+            key: 'Content-Security-Policy',
+            value: "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'"
+          },
+          {
+            key: 'X-Frame-Options',
+            value: 'DENY'
+          },
+          {
+            key: 'Strict-Transport-Security',
+            value: 'max-age=63072000; includeSubDomains; preload'
+          },
+          {
+            key: "X-Content-Type-Options",
+            value: "nosniff",
+          },
+          {
+            key: "Pragma",
+            value: "no-cache",
+          },
+          {
+            key: "Expires",
+            value: "0",
+          },
+          {
+            key: "X-Powered-By",
+            value: "hidden", // Oculta información sobre el framework
+          },
+          {
+            key: "Content-Security-Policy",
+            value: "default-src 'self'; frame-ancestors 'none';", // Bloquea iframes
+          },
+        ],
+        poweredByHeader: false,
+      },
+    ];
+  },
   /* config options here */
   webpack: (config) => {
     config.resolve.alias.canvas = false;
