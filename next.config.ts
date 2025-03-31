@@ -11,30 +11,33 @@ const nextConfig: NextConfig = {
     ],
     dangerouslyAllowSVG: true,
   },
+  // This should be at the top level, not inside a route config
+  poweredByHeader: false,
   async headers() {
     return [
       {
         source: "/_next/static/:path*",
         headers: [
-          { 
-            key: "Cache-Control", 
-            value: "no-store, must-revalidate" 
-          },
-          { 
-            key: "Last-Modified", 
-            value: "" 
-          }, // Oculta la marca de tiempo
           {
-            key: 'Content-Security-Policy',
-            value: "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'"
+            key: "Cache-Control",
+            value: "no-store, must-revalidate",
           },
           {
-            key: 'X-Frame-Options',
-            value: 'DENY'
+            key: "Last-Modified",
+            value: "", // Oculta la marca de tiempo
           },
           {
-            key: 'Strict-Transport-Security',
-            value: 'max-age=63072000; includeSubDomains; preload'
+            key: "Content-Security-Policy",
+            value:
+              "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'",
+          },
+          {
+            key: "X-Frame-Options",
+            value: "DENY",
+          },
+          {
+            key: "Strict-Transport-Security",
+            value: "max-age=63072000; includeSubDomains; preload",
           },
           {
             key: "X-Content-Type-Options",
@@ -57,7 +60,6 @@ const nextConfig: NextConfig = {
             value: "default-src 'self'; frame-ancestors 'none';", // Bloquea iframes
           },
         ],
-        poweredByHeader: false,
       },
     ];
   },
