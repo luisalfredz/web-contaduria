@@ -175,7 +175,7 @@ const Navbar = () => {
   };
 
   return (
-    <div className="fixed z-[10000] top-0 left-0 right-0 bg-background border-b opacity-90">
+    <div className="fixed z-[40] top-0 left-0 right-0 bg-background border-b opacity-90">
       <div className="container mx-auto flex items-center justify-between h-[5rem] ">
         {/* Logo section */}
         <div className="flex items-center">
