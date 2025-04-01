@@ -28,7 +28,7 @@ const AcademicCalendarSection = ({
         className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-0"
         initial="hidden"
         whileInView="visible"
-        viewport={{ margin: "-100px" }}
+        viewport={{ margin: "-100px", once: true }}
         variants={sectionVariants}
       >
         <motion.div
