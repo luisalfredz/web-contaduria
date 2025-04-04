@@ -104,8 +104,8 @@ const menuItems = [
     ],
   },
   {
-    title: "Postgrado",
-    url: "/postgrado",
+    title: "Posgrado",
+    url: "/posgrado",
   },
   {
     title: "Instituto de Investigacion",
@@ -182,7 +182,7 @@ const Navbar = () => {
           <Image
             src="/img/logos/ingenieria-de-sistemas.webp"
             alt="Logo"
-            className="mr-2 w-12 lg:w-20 2xl:w-16 rounded-xl"
+            className="mr-2 w-12 lg:w-[4rem] 2xl:w-16 rounded-xl"
             width={100}
             height={50}
           />
