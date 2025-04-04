@@ -54,7 +54,7 @@ const Banner = ({ title }: BannerProps) => {
   };
 
   return (
-    <div className="py-[5rem] relative">
+    <div className="pt-[5rem] relative">
       <div
         ref={ref}
         className="h-[100vh] bg-cover bg-center"
