@@ -9,7 +9,7 @@ interface BannerProps {
 }
 
 const Banner = ({ title }: BannerProps) => {
-  const { institionData } = useInstitutionData();
+  const { institutionData } = useInstitutionData();
   const [randomBackground, setRandomBackground] = useState<string>("");
   const ref = useRef(null);
   const pathname = usePathname();
@@ -20,16 +20,16 @@ const Banner = ({ title }: BannerProps) => {
   // Seleccionar una imagen de fondo aleatoria cuando el componente se monta
   useEffect(() => {
     if (
-      institionData &&
-      institionData.portada &&
-      institionData.portada.length > 0
+      institutionData &&
+      institutionData.portada &&
+      institutionData.portada.length > 0
     ) {
       const randomIndex = Math.floor(
-        Math.random() * institionData.portada.length
+        Math.random() * institutionData.portada.length
       );
-      setRandomBackground(institionData.portada[randomIndex].portada_imagen);
+      setRandomBackground(institutionData.portada[randomIndex].portada_imagen);
     }
-  }, [institionData]);
+  }, [institutionData]);
 
   const repeatAnimation = {
     hidden: { opacity: 0 },
@@ -62,7 +62,7 @@ const Banner = ({ title }: BannerProps) => {
           backgroundImage: `url(${process.env.NEXT_PUBLIC_API_URL}/InstitucionUpea/Portada/${randomBackground})`,
         }}
       >
-        <div className="flex flex-col lg:flex-row justify-between items-center px-[1rem] lg:px-[2rem]  2xl:px-[9rem]  mx-auto h-full inset-0 bg-black/55 bg-center">
+        <div className="flex flex-col lg:flex-row pt-10 md:pt-20 lg:pt-[0px]  justify-between items-center px-[1rem] lg:px-[2rem]  2xl:px-[9rem]  mx-auto h-full inset-0 bg-black/55 bg-center">
           <div>
             <motion.div
               initial={{ opacity: 0 }}
@@ -126,7 +126,7 @@ const Banner = ({ title }: BannerProps) => {
           >
             <div className="h-[30rem] flex items-center justify-center">
               <motion.div
-                className="w-[10rem] h-[10rem] md:w-[20rem] md:h-[20rem] lg:h-[25rem] lg:w-[25rem] 2xl:w-[30rem] 2xl:h-[30rem]"
+                className="w-auto h-[10rem] md:h-[20rem] lg:h-[25rem] 2xl:w-[30rem] 2xl:h-[30rem]"
                 animate={{
                   y: [0, -10, 0],
                 }}
@@ -137,7 +137,7 @@ const Banner = ({ title }: BannerProps) => {
                 }}
               >
                 <Image
-                  src={"/robot-animado.webp"}
+                  src={"/banner-2.png"}
                   alt=""
                   width={1000}
                   height={1000}
