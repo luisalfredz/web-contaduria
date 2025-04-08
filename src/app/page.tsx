@@ -17,6 +17,10 @@ import SectionTitle from "@/components/SectionTitle";
 import OffertsSection from "@/components/sections/OffertsSection";
 import SeeAll from "@/components/SeeAll";
 import Image from "next/image";
+import StudyPlanSection from "@/components/sections/StudyPlanSection";
+import HorarioSection from "@/components/sections/HorarioSection";
+import AcademicCalendarSection from "@/components/sections/AcademicCalendarSection";
+import VirtualResourcesSection from "@/components/sections/VirtualResourcesSection";
 
 const Home = () => {
   const { videos } = useVideos();
@@ -69,8 +73,11 @@ const Home = () => {
     <>
       <Banner title="Ingeniería de Sistemas" />
 
+      {/* seccion para las gaceta de la carrera */}
+      <VirtualResourcesSection id="recursos-virtuales" noIcon />
+
       {/* Sección de Bienvenida */}
-      <Section>
+      <Section bgBackground>
         <motion.div
           initial="hidden"
           whileInView="visible"
@@ -126,7 +133,7 @@ const Home = () => {
       </Section>
 
       {/* Sección ¿Por qué estudiar con nosotros? */}
-      <Section bgBackground>
+      <Section>
         <motion.div
           initial="hidden"
           whileInView="visible"
@@ -191,7 +198,7 @@ const Home = () => {
       </Section>
 
       {/* Sección de Estadísticas */}
-      <Section>
+      <Section bgBackground>
         <motion.div
           initial="hidden"
           whileInView="visible"
@@ -226,7 +233,7 @@ const Home = () => {
       </Section>
 
       {/* Nueva Sección de Videos */}
-      <Section bgBackground>
+      <Section>
         <motion.div
           initial="hidden"
           whileInView="visible"
@@ -234,11 +241,10 @@ const Home = () => {
           variants={containerVariants}
         >
           <div
-            className={`flex items-center mb-8 ${
-              videos && videos?.length > 3
-                ? "justify-between"
-                : "justify-center md:justify-start"
-            }`}
+            className={`flex items-center mb-8 ${videos && videos?.length > 3
+              ? "justify-between"
+              : "justify-center md:justify-start"
+              }`}
           >
             <motion.div variants={itemVariants}>
               <SectionTitle noIcon>Videos Destacados</SectionTitle>
@@ -261,10 +267,16 @@ const Home = () => {
         </motion.div>
       </Section>
 
-      <OffertsSection id="ofertas" noIcon />
+      <OffertsSection id="ofertas" noIcon  bgBackground/>
+
+      <StudyPlanSection id="plan-estudios" noIcon />
+
+      <HorarioSection id="horarios" noIcon bgBackground/>
+
+      <AcademicCalendarSection id="calendario" noIcon />
 
       {/* Sección CTA */}
-      <Section>
+      <Section bgBackground>
         <motion.div
           initial="hidden"
           whileInView="visible"

@@ -35,8 +35,7 @@ const AcercaDe = () => {
         // loading={loading}
       />
 
-      {/* seccion para las gaceta de la carrera */}
-      <VirtualResourcesSection id="recursos-virtuales" bgBackground/>
+
     </>
   );
 };

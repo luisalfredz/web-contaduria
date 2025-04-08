@@ -29,7 +29,7 @@ const HorarioSection = ({ id, bgBackground = false }: SectionProps) => {
         variants={sectionVariants}
       >
         <motion.div
-          className="flex flex-col gap-5 justify-center bg-background opacity-85"
+          className="flex flex-col gap-5 justify-center opacity-85"
           variants={sectionVariants}
         >
           <SectionTitle>Horario Academico</SectionTitle>

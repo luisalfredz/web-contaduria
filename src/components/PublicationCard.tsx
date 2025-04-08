@@ -99,7 +99,7 @@ const PublicationCard = ({
   return (
     <>
       <Card className="overflow-hidden transition-all duration-300 shadow-lg hover:shadow-xl group opacity-90 h-full">
-        <div className="relative h-64 overflow-hidden">
+        <div className="relative h-[25rem] overflow-hidden">
           <img
             src={cardData.imagePath}
             alt={cardData.title}

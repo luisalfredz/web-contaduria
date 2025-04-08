@@ -1,4 +1,5 @@
 "use client";
+import Banner from "@/components/Banner";
 import GazetteCard from "@/components/GazzeteCard";
 import Section from "@/components/Section";
 import SectionTitle from "@/components/SectionTitle";
@@ -56,6 +57,8 @@ const Gaceta = () => {
   const isInView = useInView(ref, { once: true, amount: 0.3 });
 
   return (
+    <>
+    <Banner title="Gaceta"/>
     <Section>
       <motion.div
         ref={ref}
@@ -84,6 +87,7 @@ const Gaceta = () => {
           ))}
       </motion.div>
     </Section>
+    </>
   );
 };
 
