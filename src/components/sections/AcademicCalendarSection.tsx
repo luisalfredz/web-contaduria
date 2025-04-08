@@ -56,11 +56,11 @@ const AcademicCalendarSection = ({
             anticipación para que los estudiantes puedan planificar sus
             actividades académicas con tiempo suficiente.
           </SectionText>
-          <motion.div className="flex" whileHover={{ scale: 1.05 }}>
+          <div className="flex">
             <DownloadButton
               href={"/img/informacion-academica/calendario.jpg"}
             />
-          </motion.div>
+          </div>
         </motion.div>
       </motion.div>
     </Section>

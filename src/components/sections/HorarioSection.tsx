@@ -42,9 +42,9 @@ const HorarioSection = ({ id, bgBackground = false }: SectionProps) => {
             periódicamente para reflejar los avances en la materia y las
             demandas del mercado laboral.
           </SectionText>
-          <motion.div className="flex" whileHover={{ scale: 1.05 }}>
+          <div className="flex">
             <DownloadButton href={"/img/informacion-academica/horario.pdf"} />
-          </motion.div>
+          </div>
         </motion.div>
         <motion.div
           className="w-full md:w-[20rem] mx-auto"
