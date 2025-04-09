@@ -4,6 +4,30 @@ import { useRef, useState, useEffect } from "react";
 import { useInstitutionData } from "@/hooks/useInstitutionData";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
+
+
+const repeatAnimation = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.05,
+      delayChildren: 0.5,
+    },
+  },
+};
+
+const repeatChild = {
+  hidden: { opacity: 0, y: 20 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.5,
+    },
+  },
+};
+
 interface BannerProps {
   title: string;
 }
@@ -31,35 +55,13 @@ const Banner = ({ title }: BannerProps) => {
     }
   }, [institutionData]);
 
-  const repeatAnimation = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.05,
-        delayChildren: 0.5,
-      },
-    },
-  };
-
-  const repeatChild = {
-    hidden: { opacity: 0, y: 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: 0.5,
-      },
-    },
-  };
-
   return (
     <div className="pt-[5rem] relative">
       <div
         ref={ref}
-        className="h-[100vh] bg-cover bg-center"
+        className="h-[calc(100vh-5rem)] bg-cover bg-center"
         style={{
-          backgroundImage: `url(${process.env.NEXT_PUBLIC_API_URL}/InstitucionUpea/Portada/${randomBackground})`,
+          // backgroundImage: `url(${process.env.NEXT_PUBLIC_API_URL}/InstitucionUpea/Portada/${randomBackground})`,
         }}
       >
         <div className="flex flex-col lg:flex-row pt-10 md:pt-20 lg:pt-[0px]  justify-between items-center px-[1rem] lg:px-[2rem]  2xl:px-[9rem]  mx-auto h-full inset-0 bg-black/55 bg-center">

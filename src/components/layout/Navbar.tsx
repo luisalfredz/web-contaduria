@@ -18,7 +18,7 @@ import {
   DrawerTitle,
   DrawerTrigger,
 } from "../ui/drawer";
-import { CircleX, Menu } from "lucide-react";
+import { ChevronDown, CircleX, Menu } from "lucide-react";
 import { Separator } from "../ui/separator";
 import Image from "next/image";
 import React, { useState } from "react";
@@ -82,10 +82,10 @@ const Navbar = () => {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
   const isActive =
-    "border-b-4 border-b-[var(--primary)] dark:border-b-[var(--primary)] dark:text-white";
+    "border-b-4 border-b-[var(--primary)] dark:border-b-[var(--primary)]";
 
   return (
-    <div className="fixed z-[40] top-0 left-0 right-0 bg-background border-b opacity-90">
+    <div className="fixed z-[40] top-0 left-0 right-0 bg-background border-b opacity-95">
       <div className="container mx-auto flex items-center justify-between h-[5rem] ">
         {/* Logo section */}
         <div className="flex items-center">
@@ -96,7 +96,9 @@ const Navbar = () => {
             width={100}
             height={50}
           />
-          <h1 className="uppercase font-bold 2xl:text-xl">{process.env.NEXT_PUBLIC_APP_NAME}</h1>
+          <h1 className="uppercase font-bold 2xl:text-xl">
+            {process.env.NEXT_PUBLIC_APP_NAME}
+          </h1>
         </div>
         {/* Navigation section */}
         <div className="flex items-center gap-2">
@@ -108,28 +110,27 @@ const Navbar = () => {
                     key={`menu-${_index}`}
                     href={data.url}
                     className={cn(
-                      "mx-3 py-1.5 text-foreground dark:text-gray-300 rounded-none text-sm bg-background uppercase 2xl:text-[18px] border-b-4 border-b-transparent",
+                      "mx-3 py-1.5 text-foreground dark:text-gray-300 rounded-none text-sm bg-background uppercase 2xl:text-[18px] border-b-4 border-b-transparent hover:text-primary hover:dark:text-primary hover:border-b-primary",
                       pathname === data.url && isActive && "border-b-primary"
                     )}
                   >
                     {data.title}
                   </Link>
-
                 ) : (
                   <MenubarMenu key={`menu-${_index}`}>
                     <MenubarTrigger
                       className={cn(
-                        "uppercase 2xl:text-[18px] rounded-none  border-b-4 border-b-transparent text-foreground dark:text-gray-300",
+                        "uppercase 2xl:text-[18px] px-0 mx-3 rounded-none  border-b-4 border-b-transparent text-foreground dark:text-gray-300 hover:text-primary hover:dark:text-primary hover:border-b-primary cursor-pointer",
                         pathname.includes(data.url) && isActive
                       )}
                     >
-                      {data.title}
+                      {data.title} <ChevronDown size={20} />
                     </MenubarTrigger>
                     <MenubarContent>
                       {data.subMenu.map((subData, _subIndex) => (
                         <MenubarItem
                           key={`subMenu-${_subIndex}`}
-                          className={`2xl:text-lg text-gray-100 ${pathname.includes(subData.url) && 'bg-primary text-gray-200'}`}
+                          className={`2xl:text-lg ${pathname.includes(subData.url) && "bg-primary"}`}
                         >
                           <Link
                             href={subData.url}
@@ -165,10 +166,11 @@ const Navbar = () => {
                         <DrawerLink
                           href={data.url}
                           onNavigate={() => setIsOpen(false)}
-                          className={`${pathname === data.url
-                            ? "text-blue-600 dark:text-blue-400"
-                            : ""
-                            } text-lg font-medium`}
+                          className={`${
+                            pathname === data.url
+                              ? "text-blue-600 dark:text-blue-400"
+                              : ""
+                          } text-lg font-medium`}
                         >
                           {data.title}
                         </DrawerLink>
