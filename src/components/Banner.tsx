@@ -61,7 +61,7 @@ const Banner = ({ title }: BannerProps) => {
         ref={ref}
         className="h-[calc(100vh-5rem)] bg-cover bg-center"
         style={{
-          // backgroundImage: `url(${process.env.NEXT_PUBLIC_API_URL}/InstitucionUpea/Portada/${randomBackground})`,
+          backgroundImage: `url(${process.env.NEXT_PUBLIC_API_URL}/InstitucionUpea/Portada/${randomBackground})`,
         }}
       >
         <div className="flex flex-col lg:flex-row pt-10 md:pt-20 lg:pt-[0px]  justify-between items-center px-[1rem] lg:px-[2rem]  2xl:px-[9rem]  mx-auto h-full inset-0 bg-black/55 bg-center">
