@@ -1,5 +1,4 @@
 "use client";
-import Banner from "@/components/Banner";
 import GazetteCard from "@/components/GazzeteCard";
 import Section from "@/components/Section";
 import SectionTitle from "@/components/SectionTitle";
@@ -58,7 +57,6 @@ const Gaceta = () => {
 
   return (
     <>
-    <Banner title="Gaceta"/>
     <Section>
       <motion.div
         ref={ref}

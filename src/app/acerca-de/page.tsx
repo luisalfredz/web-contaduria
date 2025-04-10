@@ -3,7 +3,6 @@ import Banner from "@/components/Banner";
 import HistorySection from "@/components/sections/HistorySection";
 import AuthoritySection from "@/components/sections/AuthoritySection";
 import MisionVisionSection from "@/components/sections/MisionVisionSection";
-import VirtualResourcesSection from "@/components/sections/VirtualResourcesSection";
 import { institutionData } from "@/mocks/institucion";
 
 const AcercaDe = () => {
