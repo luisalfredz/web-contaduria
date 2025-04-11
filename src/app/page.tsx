@@ -71,7 +71,7 @@ const Home = () => {
 
   return (
     <>
-      <Banner title="Ingeniería de Sistemas" />
+      <Banner title={process.env.NEXT_PUBLIC_APP_NAME ?? ''} />
 
       {/* seccion para las gaceta de la carrera */}
       <VirtualResourcesSection id="recursos-virtuales" noIcon />
@@ -267,11 +267,11 @@ const Home = () => {
         </motion.div>
       </Section>
 
-      <OffertsSection id="ofertas" noIcon  bgBackground/>
+      <OffertsSection id="ofertas" noIcon bgBackground />
 
       <StudyPlanSection id="plan-estudios" noIcon />
 
-      <HorarioSection id="horarios" noIcon bgBackground/>
+      <HorarioSection id="horarios" noIcon bgBackground />
 
       <AcademicCalendarSection id="calendario" noIcon />
 
