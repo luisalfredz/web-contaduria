@@ -90,7 +90,7 @@ const Navbar = () => {
         {/* Logo section */}
         <div className="flex items-center">
           <Image
-            src="/img/logos/ingenieria-de-sistemas.webp"
+            src="/img/logos/logo.webp"
             alt="Logo"
             className="mr-2 w-12 lg:w-[4rem] 2xl:w-16 rounded-xl"
             width={100}

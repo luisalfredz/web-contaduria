@@ -61,7 +61,7 @@ const Footer = () => {
       urlSitio: "https://www.upea.bo/",
     },
     {
-      src: "/img/logos/ingenieria-de-sistemas.webp",
+      src: "/img/logos/logo.webp",
       alt: "Ingeniería de Sistemas",
       urlSitio: "/",
     },
