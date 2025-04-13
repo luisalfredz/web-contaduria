@@ -33,14 +33,38 @@ const menuItems = [
   {
     title: "Acerca de",
     url: "/acerca-de",
+    subMenu: [
+      {
+        title: "Mision y vision",
+        url: "/mision-vision",
+      },
+      {
+        title: "Objetivos",
+        url: "/objetivos",
+      },
+      {
+        title: "Autoridades",
+        url: "/autoridades",
+      },
+    ],
   },
   {
-    title: "Posgrado",
-    url: "/posgrado",
-  },
-  {
-    title: "Instituto de Investigacion",
-    url: "/instituto-investigacion",
+    title: "Información Académica",
+    url: "/acerca-de",
+    subMenu: [
+      {
+        title: "Malla Curricular",
+        url: "/mallar-curricular",
+      },
+      {
+        title: "Horario",
+        url: "/horario",
+      },
+      {
+        title: "Gaceta",
+        url: "/gaceta",
+      },
+    ],
   },
   {
     title: "Noticias y eventos",
@@ -53,10 +77,6 @@ const menuItems = [
       {
         title: "Publicaciones",
         url: "/noticias-eventos/publicaciones",
-      },
-      {
-        title: "Gaceta",
-        url: "/noticias-eventos/gaceta",
       },
       {
         title: "Eventos",

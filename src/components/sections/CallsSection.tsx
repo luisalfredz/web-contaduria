@@ -41,7 +41,7 @@ const cardVariants = {
   },
 };
 
-const maxItems = 8;
+const maxItems = 4;
 
 const CallsSection = ({ id, bgBackground = false }: SectionProps) => {
   const { calls, loading } = useCalls();
