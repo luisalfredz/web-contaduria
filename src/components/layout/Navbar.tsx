@@ -101,8 +101,8 @@ const menuItems = [
 const Navbar = () => {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
-  const isActive =
-    "border-b-4 border-b-[var(--primary)] dark:border-b-[var(--primary)]";
+  const activeClasses =
+    "border-b-4 border-b-[var(--primary)] text-primary dark:text-primary dark:border-b-[var(--primary)]";
 
   return (
     <div className="fixed z-[40] top-0 left-0 right-0 bg-background border-b opacity-95">
@@ -130,8 +130,8 @@ const Navbar = () => {
                     key={`menu-${_index}`}
                     href={data.url}
                     className={cn(
-                      "mx-3 py-1.5 text-foreground dark:text-gray-300 rounded-none text-sm bg-background uppercase 2xl:text-[18px] border-b-4 border-b-transparent hover:text-primary hover:dark:text-primary hover:border-b-primary",
-                      pathname === data.url && isActive && "border-b-primary"
+                      "mx-3 py-1.5 rounded-none text-sm bg-background uppercase 2xl:text-[18px] border-b-4 border-b-transparent hover:text-primary hover:dark:text-primary hover:border-b-primary",
+                      pathname === data.url && activeClasses
                     )}
                   >
                     {data.title}
@@ -140,8 +140,8 @@ const Navbar = () => {
                   <MenubarMenu key={`menu-${_index}`}>
                     <MenubarTrigger
                       className={cn(
-                        "uppercase 2xl:text-[18px] px-0 mx-3 rounded-none  border-b-4 border-b-transparent text-foreground dark:text-gray-300 hover:text-primary hover:dark:text-primary hover:border-b-primary cursor-pointer",
-                        pathname.includes(data.url) && isActive
+                        "uppercase 2xl:text-[18px] px-1 mx-3 rounded-none  border-b-4 border-b-transparent text-foreground dark:text-gray-300 hover:text-primary hover:dark:text-primary hover:border-b-primary cursor-pointer",
+                        pathname.includes(data.url) && activeClasses
                       )}
                     >
                       {data.title} <ChevronDown size={20} />
