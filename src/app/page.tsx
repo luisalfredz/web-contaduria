@@ -18,15 +18,15 @@ const Home = () => {
 
   return (
     <>
-      <Banner title={process.env.NEXT_PUBLIC_APP_NAME ?? ""} />
+      <Banner id="inicio" title={process.env.NEXT_PUBLIC_APP_NAME ?? ""} />
 
-      <MisionVisionSection id="mision" />
+      <MisionVisionSection id="mision-vision" />
 
       <AuthoritySection id="autoridades" bgBackground />
 
-      <StudyPlanSection id="plan-estudios" noIcon />
+      <StudyPlanSection id="malla-curricular" noIcon />
 
-      <HorarioSection id="horarios" noIcon bgBackground />
+      <HorarioSection id="horario" noIcon bgBackground />
 
       <GacetaSection id="gaceta" />
 
@@ -34,7 +34,7 @@ const Home = () => {
 
       <PublicationsSection id="publicaciones" />
 
-      <EventsSection id="events" bgBackground />
+      <EventsSection id="eventos" bgBackground />
 
       <CallsSection id="convocatorias" />
 

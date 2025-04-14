@@ -16,18 +16,19 @@ import {
 
 interface BannerProps {
   title: string;
+  id: string;
 }
 
 const urlImg = "/img/portadas";
 
-const Banner = ({ title }: BannerProps) => {
+const Banner = ({ title, id }: BannerProps) => {
   const { links } = useExternalLinks();
   const ref = useRef(null);
   const pathname = usePathname();
   const titleWords = title.split(" ");
 
   return (
-    <header className="relative pt-[5rem]">
+    <header className="relative pt-[5rem]" id={id}>
       <Carousel
         className="h-full w-full"
         plugins={[Autoplay({ delay: 10000 }), Fade()]}
