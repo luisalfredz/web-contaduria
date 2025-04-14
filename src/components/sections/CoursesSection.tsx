@@ -1,52 +1,20 @@
 "use client";
 import Section from "../Section";
 import SectionTitle from "../SectionTitle";
-import { CourseSectionProps } from "../../types/section.type";
-import { motion } from "motion/react";
+import { SectionProps } from "../../types/section.type";
 import PublicationCard from "../PublicationCard";
 import { Skeleton } from "../ui/skeleton";
 import SeeAll from "../SeeAll";
-
-const sectionVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.1,
-    },
-  },
-};
-// Variantes para los elementos de encabezado
-const headerVariants = {
-  hidden: { opacity: 0, y: -20 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.5,
-    },
-  },
-};
-
-// Variantes para las tarjetas
-const cardVariants = {
-  hidden: { opacity: 0, scale: 0.9 },
-  visible: {
-    opacity: 1,
-    scale: 1,
-    transition: {
-      duration: 0.4,
-    },
-  },
-};
+import { useCourses } from "@/hooks/useCourses";
+import ResponsiveCardGrid from "../ResponsiveCardGrid";
 const maxItems = 4;
 
-const CoursesSection = ({
-  id,
-  bgBackground = false,
-  data,
-  loading,
-}: CourseSectionProps) => {
+const CoursesSection = ({ id, bgBackground = false }: SectionProps) => {
+  const { courses, loading } = useCourses();
+
+  const itemsToShow = courses ? courses.slice(0, maxItems) : [];
+  const itemCount = itemsToShow.length;
+
   if (loading) {
     return (
       <Section id={id} bgBackground={bgBackground}>
@@ -61,34 +29,21 @@ const CoursesSection = ({
       </Section>
     );
   }
+
   return (
     <Section id={id} bgBackground={bgBackground}>
-      <motion.div
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ margin: "-100px", once: true }}
-        variants={sectionVariants}
-      >
-        <motion.div
-          className="flex justify-between items-center mb-8"
-          variants={headerVariants}
-        >
-          <SectionTitle>Cursos</SectionTitle>
-          <SeeAll href="/academico/cursos/" />
-        </motion.div>
-        <motion.div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {data &&
-            data.slice(0, maxItems).map((dataItem, _index) => (
-              <motion.div
-                key={`cursos-${_index}`}
-                variants={cardVariants}
-                whileHover={{ scale: 1.03 }}
-              >
-                <PublicationCard course={dataItem} />
-              </motion.div>
-            ))}
-        </motion.div>
-      </motion.div>
+      <SectionTitle>Cursos</SectionTitle>
+      <ResponsiveCardGrid itemCount={itemCount}>
+        {itemsToShow.map((dataItem) => (
+          <PublicationCard
+            key={`course-${dataItem.iddetalle_cursos_academicos}`}
+            course={dataItem}
+          />
+        ))}
+      </ResponsiveCardGrid>
+      {courses && courses.length > maxItems && (
+        <SeeAll href="/academico/cursos/" />
+      )}
     </Section>
   );
 };

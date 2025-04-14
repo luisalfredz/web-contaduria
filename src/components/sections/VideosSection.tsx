@@ -1,79 +1,29 @@
-'use client'
+"use client";
 import { useVideos } from "@/hooks/useVideos";
-import { motion } from "motion/react";
 import SectionTitle from "../SectionTitle";
 import SeeAll from "../SeeAll";
 import CardVideo from "../CardVideo";
 import Section from "../Section";
+import ResponsiveCardGrid from "../ResponsiveCardGrid";
+import { SectionProps } from "@/types/section.type";
 
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.2,
-    },
-  },
-};
+const maxItems = 3;
 
-const itemVariants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.5,
-    },
-  },
-};
-
-const cardVariants = {
-  hidden: { opacity: 0, scale: 0.8 },
-  visible: {
-    opacity: 1,
-    scale: 1,
-    transition: {
-      duration: 0.5,
-    },
-  },
-};
-
-const VideosSection = () => {
+const VideosSection = ({ id, bgBackground = false }: SectionProps) => {
   const { videos } = useVideos();
+  const itemsToShow = videos ? videos.slice(0, maxItems) : [];
+  const itemCount = itemsToShow.length;
   return (
-    <Section>
-      <motion.div
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ margin: "-100px", once: true }}
-        variants={containerVariants}
-      >
-        <div
-          className={`flex items-center mb-8 ${
-            videos && videos?.length > 3
-              ? "justify-between"
-              : "justify-center md:justify-start"
-          }`}
-        >
-          <motion.div variants={itemVariants}>
-            <SectionTitle noIcon>Videos Destacados</SectionTitle>
-          </motion.div>
-          {videos && videos?.length > 3 && (
-            <SeeAll href="/noticias-comunicados/videos/" />
-          )}
-        </div>
-        <motion.div className="grid md:grid-cols-3 gap-6">
-          {videos?.slice(0, 3).map((video, _index) => (
-            <motion.div
-              key={`video-${_index}`}
-              variants={cardVariants}
-              whileHover={{ y: -10 }}
-            >
-              <CardVideo video={video} />
-            </motion.div>
-          ))}
-        </motion.div>
-      </motion.div>
+    <Section id={id} bgBackground={bgBackground}>
+      <SectionTitle>Videos Destacados</SectionTitle>
+      <ResponsiveCardGrid itemCount={itemCount}>
+        {itemsToShow.map((video) => (
+          <CardVideo key={`video-${video.video_id}`} video={video} />
+        ))}
+      </ResponsiveCardGrid>
+      {videos && videos?.length > maxItems && (
+        <SeeAll href="/noticias-comunicados/videos/" />
+      )}
     </Section>
   );
 };

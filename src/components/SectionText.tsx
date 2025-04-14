@@ -37,7 +37,7 @@ const SectionText = ({ children, className }: SectionTextProps) => {
   return (
     <div
       className={cn(
-        "text-gray-600 dark:text-gray-400 text-justify text-base/8",
+        "text-justify text-base/8",
         className
       )}
     >
