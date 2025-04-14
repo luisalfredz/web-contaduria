@@ -6,9 +6,7 @@ import {
   MenubarMenu,
   MenubarTrigger,
 } from "@/components/ui/menubar";
-import Link from "next/link";
 import ModeToggle from "../ThemeModeToggle";
-import { usePathname } from "next/navigation";
 import {
   Drawer,
   DrawerClose,
@@ -21,88 +19,194 @@ import {
 import { ChevronDown, CircleX, Menu } from "lucide-react";
 import { Separator } from "../ui/separator";
 import Image from "next/image";
-import React, { useState } from "react";
-import DrawerLink from "../DrawerLink";
+import React, { useState, useEffect } from "react";
 import { cn } from "@/lib/utils";
 
-const menuItems = [
+// Definimos los tipos para nuestros items del menú
+interface SubMenuItem {
+  title: string;
+  url: string;
+}
+
+interface MenuItem {
+  title: string;
+  url: string;
+  subMenu?: SubMenuItem[];
+}
+
+// Definimos los tipos para los props de nuestros componentes
+interface DrawerLinkProps {
+  href: string;
+  children: React.ReactNode;
+  onNavigate?: () => void;
+  className?: string;
+}
+
+// Modificamos los menuItems para usar anclajes en lugar de rutas
+const menuItems: MenuItem[] = [
   {
     title: "Inicio",
-    url: "/",
+    url: "#inicio",
   },
   {
     title: "Acerca de",
-    url: "/acerca-de",
+    url: "#acerca-de",
     subMenu: [
       {
         title: "Mision y vision",
-        url: "/mision-vision",
+        url: "#mision-vision",
       },
       {
         title: "Objetivos",
-        url: "/objetivos",
+        url: "#objetivos",
       },
       {
         title: "Autoridades",
-        url: "/autoridades",
+        url: "#autoridades",
       },
     ],
   },
   {
     title: "Información Académica",
-    url: "/acerca-de",
+    url: "#info-academica",
     subMenu: [
       {
         title: "Malla Curricular",
-        url: "/mallar-curricular",
+        url: "#malla-curricular",
       },
       {
         title: "Horario",
-        url: "/horario",
+        url: "#horario",
       },
       {
         title: "Gaceta",
-        url: "/gaceta",
+        url: "#gaceta",
       },
     ],
   },
   {
-    title: "Noticias y eventos",
-    url: "/noticias-eventos",
+    title: "Anuncios",
+    url: "#anuncios",
     subMenu: [
       {
         title: "Ofertas academicas",
-        url: "/noticias-eventos/ofertas",
+        url: "#ofertas",
       },
       {
         title: "Publicaciones",
-        url: "/noticias-eventos/publicaciones",
+        url: "#publicaciones",
       },
       {
         title: "Eventos",
-        url: "/noticias-eventos/eventos",
+        url: "#eventos",
       },
       {
         title: "Convocatorias",
-        url: "/noticias-eventos/convocatorias",
+        url: "#convocatorias",
       },
       {
         title: "Cursos",
-        url: "/noticias-eventos/cursos",
+        url: "#cursos",
       },
       {
         title: "Seminarios",
-        url: "/noticias-eventos/seminarios",
+        url: "#seminarios",
+      },
+      {
+        title: "Videos",
+        url: "#videos",
       },
     ],
   },
 ];
 
-const Navbar = () => {
-  const pathname = usePathname();
-  const [isOpen, setIsOpen] = useState(false);
+const Navbar: React.FC = () => {
+  // const pathname = usePathname();
+  const [isOpen, setIsOpen] = useState<boolean>(false);
+  const [activeSection, setActiveSection] = useState<string>("");
+
+  // Función para manejar el desplazamiento suave
+  const handleSmoothScroll = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    targetId: string
+  ): void => {
+    e.preventDefault();
+    const targetElement = document.getElementById(targetId.replace("#", ""));
+
+    if (targetElement) {
+      // Calcula la posición correcta teniendo en cuenta la barra de navegación
+      const navbarHeight = 80; // Altura aproximada de tu navbar (5rem)
+      const targetPosition =
+        targetElement.getBoundingClientRect().top +
+        window.pageYOffset -
+        navbarHeight;
+
+      window.scrollTo({
+        top: targetPosition,
+        behavior: "smooth",
+      });
+
+      // Actualiza la URL con el ancla (opcional)
+      window.history.pushState(null, '', targetId);
+
+      // Cierra el drawer en móvil si está abierto
+      setIsOpen(false);
+    }
+  };
+
+  // Detectar la sección activa durante el scroll
+  useEffect(() => {
+    const handleScroll = (): void => {
+      const sections = menuItems.flatMap((item) =>
+        item.subMenu ? [item, ...item.subMenu] : [item]
+      );
+
+      // Encuentra la sección que está actualmente en la vista
+      const currentSection = sections.find((section) => {
+        const element = document.getElementById(section.url.replace("#", ""));
+        if (element) {
+          const rect = element.getBoundingClientRect();
+          return rect.top <= 100 && rect.bottom >= 100;
+        }
+        return false;
+      });
+
+      if (currentSection) {
+        setActiveSection(currentSection.url);
+      }
+    };
+
+    window.addEventListener("scroll", handleScroll);
+    handleScroll(); // Check initial position
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, []);
+
   const activeClasses =
     "border-b-4 border-b-[var(--primary)] text-primary dark:text-primary dark:border-b-[var(--primary)]";
+
+  // Componente para enlaces del drawer
+  const DrawerLink: React.FC<DrawerLinkProps> = ({
+    href,
+    children,
+    onNavigate,
+    className,
+  }) => {
+    return (
+      <a
+        href={href}
+        className={className || "text-foreground hover:text-primary"}
+        onClick={(e) => {
+          handleSmoothScroll(e, href);
+          if (onNavigate) onNavigate();
+        }}
+      >
+        {children}
+      </a>
+    );
+  };
 
   return (
     <div className="fixed z-[40] top-0 left-0 right-0 bg-background border-b opacity-95">
@@ -126,41 +230,52 @@ const Navbar = () => {
             <div className="flex items-center">
               {menuItems.map((data, _index) =>
                 !data.subMenu ? (
-                  <Link
+                  <a
                     key={`menu-${_index}`}
                     href={data.url}
+                    onClick={(e) => handleSmoothScroll(e, data.url)}
                     className={cn(
                       "mx-3 py-1.5 rounded-none text-sm bg-background uppercase 2xl:text-[18px] border-b-4 border-b-transparent hover:text-primary hover:dark:text-primary hover:border-b-primary",
-                      pathname === data.url && activeClasses
+                      activeSection === data.url && activeClasses
                     )}
                   >
                     {data.title}
-                  </Link>
+                  </a>
                 ) : (
                   <MenubarMenu key={`menu-${_index}`}>
                     <MenubarTrigger
                       className={cn(
-                        "uppercase 2xl:text-[18px] px-1 mx-3 rounded-none  border-b-4 border-b-transparent text-foreground dark:text-gray-300 hover:text-primary hover:dark:text-primary hover:border-b-primary cursor-pointer",
-                        pathname.includes(data.url) && activeClasses
+                        "uppercase 2xl:text-[18px] px-1 mx-3 rounded-none border-b-4 border-b-transparent text-foreground dark:text-gray-300 hover:text-primary hover:dark:text-primary hover:border-b-primary cursor-pointer",
+                        (activeSection === data.url ||
+                          (data.subMenu &&
+                            data.subMenu.some(
+                              (sub) => activeSection === sub.url
+                            ))) &&
+                          activeClasses,
+                        "[&[data-state=open]]:bg-background [&[data-state=open]]:dark:bg-background",
+                        "[&[data-state=open]]:hover:bg-background[&[data-state=open]]:hover:dark:bg-brackground"
                       )}
                     >
                       {data.title} <ChevronDown size={20} />
                     </MenubarTrigger>
                     <MenubarContent>
-                      {data.subMenu.map((subData, _subIndex) => (
-                        <MenubarItem
-                          key={`subMenu-${_subIndex}`}
-                          className={`2xl:text-lg ${pathname.includes(subData.url) && "bg-primary"}`}
-                        >
-                          <Link
-                            href={subData.url}
-                            className="block w-full h-full"
-                            onClick={() => setIsOpen(false)}
+                      {data.subMenu &&
+                        data.subMenu.map((subData, _subIndex) => (
+                          <MenubarItem
+                            key={`subMenu-${_subIndex}`}
+                            className={`2xl:text-lg ${activeSection === subData.url && "bg-primary"}`}
                           >
-                            {subData.title}
-                          </Link>
-                        </MenubarItem>
-                      ))}
+                            <a
+                              href={subData.url}
+                              className="block w-full h-full"
+                              onClick={(e) =>
+                                handleSmoothScroll(e, subData.url)
+                              }
+                            >
+                              {subData.title}
+                            </a>
+                          </MenubarItem>
+                        ))}
                     </MenubarContent>
                   </MenubarMenu>
                 )
@@ -187,7 +302,7 @@ const Navbar = () => {
                           href={data.url}
                           onNavigate={() => setIsOpen(false)}
                           className={`${
-                            pathname === data.url
+                            activeSection === data.url
                               ? "text-blue-600 dark:text-blue-400"
                               : ""
                           } text-lg font-medium`}
@@ -201,15 +316,16 @@ const Navbar = () => {
                         <div className="space-y-2">
                           <h3 className="text-lg font-bold">{data.title}</h3>
                           <div className="flex flex-col space-y-2 pl-4">
-                            {data.subMenu.map((subData, subIndex) => (
-                              <DrawerLink
-                                key={`subMenu-${subIndex}`}
-                                href={subData.url}
-                                onNavigate={() => setIsOpen(false)}
-                              >
-                                {subData.title}
-                              </DrawerLink>
-                            ))}
+                            {data.subMenu &&
+                              data.subMenu.map((subData, subIndex) => (
+                                <DrawerLink
+                                  key={`subMenu-${subIndex}`}
+                                  href={subData.url}
+                                  onNavigate={() => setIsOpen(false)}
+                                >
+                                  {subData.title}
+                                </DrawerLink>
+                              ))}
                           </div>
                         </div>
                         <Separator />
