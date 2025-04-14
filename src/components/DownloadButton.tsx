@@ -1,3 +1,4 @@
+"use client";
 import { useState } from "react";
 import { Download } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -23,7 +24,7 @@ const DownloadButton = ({
       className={cn(
         className,
         buttonVariants({ variant: "default" }),
-        "font-bold",
+        "font-bold"
       )}
       disabled={loading}
     >
