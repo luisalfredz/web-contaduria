@@ -330,7 +330,7 @@ const Navbar: React.FC = () => {
                         data.subMenu.map((subData, _subIndex) => (
                           <MenubarItem
                             key={`subMenu-${_subIndex}`}
-                            className={`2xl:text-lg ${activeSection === subData.url && "bg-primary"}`}
+                            className={cn(`2xl:text-lg `,activeSection === subData.url && activeClasses, 'border-b-0')}
                           >
                             <a
                               href={subData.url}
