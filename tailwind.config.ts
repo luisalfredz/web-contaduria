@@ -60,6 +60,9 @@ export default {
         padding: {
           DEFAULT: "0.5rem",
         },
+        screens: {
+          '2xl': '1680px'
+        }
       },
       fontFamily: {
         fraunces: ["var(--font-fraunces)"],
