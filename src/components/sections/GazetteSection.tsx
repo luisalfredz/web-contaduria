@@ -1,4 +1,4 @@
-'use client'
+"use client";
 import Section from "../Section";
 import SectionTitle from "../SectionTitle";
 import { GazetteSectionProps } from "../../types/section.type";
@@ -54,7 +54,7 @@ const GacetaSection = ({
       </ResponsiveCardGrid>
 
       {gazetteData && gazetteData.length > 4 && (
-        <SeeAll href="/noticias-eventos/gaceta" />
+        <SeeAll href="/informacion-academica/gaceta" />
       )}
     </Section>
   );

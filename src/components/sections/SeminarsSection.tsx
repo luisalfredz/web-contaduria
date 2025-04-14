@@ -38,7 +38,7 @@ const SeminarsSection = ({ id, bgBackground = false }: SectionProps) => {
         ))}
       </ResponsiveCardGrid>
       {seminars && seminars.length > maxItems && (
-        <SeeAll href="/academico/seminarios/" />
+        <SeeAll href="/anuncios/seminarios/" />
       )}
     </Section>
   );

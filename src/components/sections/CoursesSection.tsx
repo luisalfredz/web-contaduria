@@ -42,7 +42,7 @@ const CoursesSection = ({ id, bgBackground = false }: SectionProps) => {
         ))}
       </ResponsiveCardGrid>
       {courses && courses.length > maxItems && (
-        <SeeAll href="/academico/cursos/" />
+        <SeeAll href="/anuncios/cursos/" />
       )}
     </Section>
   );

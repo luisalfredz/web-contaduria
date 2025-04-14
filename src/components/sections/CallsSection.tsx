@@ -39,7 +39,7 @@ const CallsSection = ({ id, bgBackground = false }: SectionProps) => {
         ))}
       </ResponsiveCardGrid>
       {calls && calls.length > maxItems && (
-        <SeeAll href="/noticias-eventos/convocatorias" />
+        <SeeAll href="/anuncios/convocatorias" />
       )}
     </Section>
   );

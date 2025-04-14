@@ -33,14 +33,14 @@ const OffertsSection = ({ id, bgBackground = false }: SectionProps) => {
 
   return (
     <Section id={id} bgBackground={bgBackground}>
-      <SectionTitle>Nuestras ofertas</SectionTitle>
+      <SectionTitle>Ofertas académicas</SectionTitle>
       <ResponsiveCardGrid itemCount={itemCount}>
         {itemsToShow.map((data) => (
           <PublicationCard key={`offerts-${data.ofertas_id}`} offer={data} />
         ))}
       </ResponsiveCardGrid>
       {offers && offers.length > maxItems && (
-        <SeeAll href="/academico/ofertas/" />
+        <SeeAll href="/anuncios/ofertas/" />
       )}
     </Section>
   );

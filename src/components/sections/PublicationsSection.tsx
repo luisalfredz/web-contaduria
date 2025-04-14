@@ -56,7 +56,7 @@ const PublicationsSection = ({
         ))}
       </ResponsiveCardGrid>
       {publicationData && publicationData?.length > maxItems && (
-        <SeeAll href="/noticias-eventos/publicaciones/" />
+        <SeeAll href="/anuncios/publicaciones/" />
       )}
     </Section>
   );

@@ -1,4 +1,4 @@
-'use client'
+"use client";
 import Section from "../Section";
 import SectionTitle from "../SectionTitle";
 import { EventSectionProps } from "../../types/section.type";
@@ -52,7 +52,7 @@ const EventsSection = ({
         ))}
       </ResponsiveCardGrid>
       {events && events.length > maxItems && (
-        <SeeAll href="/noticias-eventos/eventos" />
+        <SeeAll href="/anuncios/eventos" />
       )}
     </Section>
   );
