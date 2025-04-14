@@ -21,6 +21,7 @@ import { Separator } from "../ui/separator";
 import Image from "next/image";
 import React, { useState, useEffect } from "react";
 import { cn } from "@/lib/utils";
+import { usePathname, useRouter } from "next/navigation";
 
 // Definimos los tipos para nuestros items del menú
 interface SubMenuItem {
@@ -41,6 +42,9 @@ interface DrawerLinkProps {
   onNavigate?: () => void;
   className?: string;
 }
+
+// Clave para almacenar la sección objetivo en localStorage
+const TARGET_SECTION_KEY = "navbar_target_section";
 
 // Modificamos los menuItems para usar anclajes en lugar de rutas
 const menuItems: MenuItem[] = [
@@ -121,9 +125,13 @@ const menuItems: MenuItem[] = [
 ];
 
 const Navbar: React.FC = () => {
-  // const pathname = usePathname();
+  const pathname = usePathname();
+  const router = useRouter();
   const [isOpen, setIsOpen] = useState<boolean>(false);
   const [activeSection, setActiveSection] = useState<string>("");
+  
+  // Comprobar si estamos en la página principal (home)
+  const isHomePage = pathname === "/" || pathname === "";
 
   // Función para manejar el desplazamiento suave
   const handleSmoothScroll = (
@@ -131,6 +139,25 @@ const Navbar: React.FC = () => {
     targetId: string
   ): void => {
     e.preventDefault();
+    
+    // Si no estamos en la página principal, primero navegamos al home y guardamos el target
+    if (!isHomePage) {
+      // Eliminamos el # para obtener el ID limpio
+      const sectionId = targetId.replace("#", "");
+      
+      // Guardamos la sección objetivo en localStorage
+      try {
+        localStorage.setItem(TARGET_SECTION_KEY, sectionId);
+      } catch (error) {
+        console.error("Error saving to localStorage:", error);
+      }
+      
+      // Redirigir a la página principal sin parámetros
+      router.push("/");
+      return;
+    }
+
+    // Si estamos en la página principal, hacemos scroll a la sección
     const targetElement = document.getElementById(targetId.replace("#", ""));
 
     if (targetElement) {
@@ -157,6 +184,9 @@ const Navbar: React.FC = () => {
   // Detectar la sección activa durante el scroll
   useEffect(() => {
     const handleScroll = (): void => {
+      // Solo detectamos la sección activa si estamos en la página principal
+      if (!isHomePage) return;
+
       const sections = menuItems.flatMap((item) =>
         item.subMenu ? [item, ...item.subMenu] : [item]
       );
@@ -182,7 +212,44 @@ const Navbar: React.FC = () => {
     return () => {
       window.removeEventListener("scroll", handleScroll);
     };
-  }, []);
+  }, [isHomePage]);
+
+  // Efecto para manejar el scroll a una sección después de redirigir desde otra página
+  useEffect(() => {
+    // Verifica si estamos en home y busca la sección objetivo en localStorage
+    if (isHomePage) {
+      try {
+        const targetSection = localStorage.getItem(TARGET_SECTION_KEY);
+        
+        if (targetSection) {
+          // Elimina la sección objetivo de localStorage inmediatamente para evitar redireccionamientos no deseados
+          localStorage.removeItem(TARGET_SECTION_KEY);
+          
+          // Esperar un poco para que se cargue la página completamente
+          setTimeout(() => {
+            const targetElement = document.getElementById(targetSection);
+            if (targetElement) {
+              const navbarHeight = 80;
+              const targetPosition =
+                targetElement.getBoundingClientRect().top +
+                window.pageYOffset -
+                navbarHeight;
+
+              window.scrollTo({
+                top: targetPosition,
+                behavior: "smooth",
+              });
+
+              // Actualiza la URL con el ancla
+              window.history.pushState(null, '', `#${targetSection}`);
+            }
+          }, 300); // Reducimos a 300ms para una respuesta más rápida
+        }
+      } catch (error) {
+        console.error("Error accessing localStorage:", error);
+      }
+    }
+  }, [isHomePage, pathname]);
 
   const activeClasses =
     "border-b-4 border-b-[var(--primary)] text-primary dark:text-primary dark:border-b-[var(--primary)]";
