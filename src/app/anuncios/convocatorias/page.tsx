@@ -14,7 +14,7 @@ const Convocatorias = () => {
 
   return (
     <>
-      <Section ref={sectionRef}>
+      <Section ref={sectionRef} id="convocatorias">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}

@@ -52,7 +52,7 @@ const VideosPage = () => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, amount: 0.3 });
   return (
-    <Section>
+    <Section id="videos">
       <motion.div
         ref={ref}
         initial="hidden"

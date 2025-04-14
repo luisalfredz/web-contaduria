@@ -1,7 +1,7 @@
 import { ReactNode, ForwardedRef } from "react";
 
 interface SectionProps {
-  id?: string;
+  id: string;
   children: ReactNode;
   bgBackground?: boolean;
   ref?: ForwardedRef<HTMLElement>;

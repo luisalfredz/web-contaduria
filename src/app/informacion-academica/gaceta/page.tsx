@@ -57,7 +57,7 @@ const Gaceta = () => {
 
   return (
     <>
-    <Section>
+    <Section id="gaceta">
       <motion.div
         ref={ref}
         initial="hidden"

@@ -55,7 +55,7 @@ const Publicaciones = () => {
   };
 
   return (
-    <Section>
+    <Section id="publicaciones">
       <motion.div
         ref={ref}
         initial="hidden"
