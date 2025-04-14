@@ -4,9 +4,9 @@ import SectionTitle from "../SectionTitle";
 import { SectionProps } from "../../types/section.type";
 import PublicationCard from "../PublicationCard";
 import { useOffers } from "@/hooks/useOffers";
-import { Skeleton } from "../ui/skeleton";
 import SeeAll from "../SeeAll";
 import ResponsiveCardGrid from "../ResponsiveCardGrid";
+import LoadingSection from "../LoadingSections";
 
 const maxItems = 4;
 
@@ -17,18 +17,7 @@ const OffertsSection = ({ id, bgBackground = false }: SectionProps) => {
   const itemCount = itemsToShow.length;
 
   if (loading) {
-    return (
-      <Section id={id} bgBackground={bgBackground}>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-4">
-          {[...Array(maxItems)].map((_, index) => (
-            <Skeleton
-              key={`skeleton-${index}`}
-              className="h-[20rem] rounded-xl"
-            />
-          ))}
-        </div>
-      </Section>
-    );
+    return <LoadingSection id={id} bgBackground={bgBackground} />;
   }
 
   return (

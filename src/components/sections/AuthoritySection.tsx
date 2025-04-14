@@ -4,9 +4,8 @@ import SectionTitle from "../SectionTitle";
 import { Card, CardDescription, CardHeader, CardTitle } from "../ui/card";
 import { SectionProps } from "../../types/section.type";
 import { motion } from "motion/react";
-import { Skeleton } from "../ui/skeleton";
-import Image from "next/image";
 import { useInstitutionData } from "@/hooks/useInstitutionData";
+import LoadingSection from "../LoadingSections";
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -42,16 +41,11 @@ const AuthoritySection = ({ id, bgBackground = false }: SectionProps) => {
   const { institutionData, loading } = useInstitutionData();
   if (loading) {
     return (
-      <Section id={id} bgBackground={bgBackground}>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-4">
-          {[...Array(3)].map((_, index) => (
-            <Skeleton
-              key={`skeleton-${index}`}
-              className="h-[25rem] rounded-xl"
-            />
-          ))}
-        </div>
-      </Section>
+      <LoadingSection
+        id={id}
+        bgBackground={bgBackground}
+        className="lg:grid-cols-3"
+      />
     );
   }
   return (

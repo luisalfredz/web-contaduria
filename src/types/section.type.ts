@@ -4,6 +4,7 @@ export interface SectionProps {
   id: string;
   bgBackground?: boolean;
   noIcon?: boolean;
+  className?: string
 }
 
 export interface InstitutionSectionProps extends SectionProps {

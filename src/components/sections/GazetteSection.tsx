@@ -4,9 +4,9 @@ import SectionTitle from "../SectionTitle";
 import { GazetteSectionProps } from "../../types/section.type";
 import { useGazette } from "@/hooks/useGazette";
 import GazetteCard from "../GazzeteCard";
-import { Skeleton } from "../ui/skeleton";
 import SeeAll from "../SeeAll";
 import ResponsiveCardGrid from "../ResponsiveCardGrid";
+import LoadingSection from "../LoadingSections";
 
 const maxItems = 4;
 
@@ -27,18 +27,7 @@ const GacetaSection = ({
   }
 
   if (loading) {
-    return (
-      <Section id={id} bgBackground={bgBackground}>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-4">
-          {[...Array(maxItems)].map((_, index) => (
-            <Skeleton
-              key={`skeleton-${index}`}
-              className="h-[20rem] rounded-xl"
-            />
-          ))}
-        </div>
-      </Section>
-    );
+    return <LoadingSection id={id} bgBackground={bgBackground} />;
   }
 
   const itemsToShow = gazetteData ? gazetteData.slice(0, maxItems) : [];
