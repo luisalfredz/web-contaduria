@@ -36,10 +36,10 @@ const ScrollToTop = () => {
       {isVisible && (
         <Toggle
           onClick={scrollToTop}
-          className="fixed bottom-4 bg-primary text-muted dark:text-foreground right-4 rounded-full shadow-lg transition-all duration-300 z-50"
+          className="fixed bottom-4 right-4 z-50 rounded-lg shadow-lg bg-secondary text-primary dark:text-foreground hover:bg-primary hover:text-secondary dark:hover:text-secondary transition-all duration-300"
           aria-label="Scroll to top"
         >
-          <ArrowUp size={24} />
+          <ArrowUp size={24} strokeWidth={3}/>
         </Toggle>
       )}
     </>
