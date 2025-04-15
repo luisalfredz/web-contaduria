@@ -64,7 +64,7 @@ const JoinCommunitySection = ({ id, bgBackground }: SectionProps) => {
             className="col-span-2"
           >
             <Image
-              src={"/img/historia/_5.webp"}
+              src={"/institucion.jpg"}
               alt={"comunidad"}
               width={600}
               height={300}
