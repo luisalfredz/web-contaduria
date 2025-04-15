@@ -12,6 +12,7 @@ import CoursesSection from "@/components/sections/CoursesSection";
 import SeminarsSection from "@/components/sections/SeminarsSection";
 import VideosSection from "@/components/sections/VideosSection";
 import JoinCommunitySection from "@/components/sections/JoinCommunitySection";
+import ObjetiveSection from "@/components/sections/ObejtivoSection";
 
 const Home = () => {
   // Animation variants
@@ -22,29 +23,31 @@ const Home = () => {
 
       <MisionVisionSection id="mision-vision" />
 
-      <AuthoritySection id="autoridades" bgBackground />
+      <ObjetiveSection id="objetivos" bgBackground />
 
-      <StudyPlanSection id="malla-curricular" noIcon />
+      <AuthoritySection id="autoridades" />
 
-      <HorarioSection id="horario" noIcon bgBackground />
+      <StudyPlanSection id="malla-curricular" bgBackground />
 
-      <GacetaSection id="gaceta" />
+      <HorarioSection id="horario" />
 
-      <OffertsSection id="ofertas" noIcon bgBackground />
+      <GacetaSection id="gaceta" bgBackground />
 
-      <PublicationsSection id="publicaciones" />
+      <OffertsSection id="ofertas" />
 
-      <EventsSection id="eventos" bgBackground />
+      <PublicationsSection id="publicaciones" bgBackground />
 
-      <CallsSection id="convocatorias" />
+      <EventsSection id="eventos" />
 
-      <CoursesSection id="cursos" bgBackground />
+      <CallsSection id="convocatorias" bgBackground />
 
-      <SeminarsSection id="seminarios" />
+      <CoursesSection id="cursos" />
 
-      <VideosSection id="videos" bgBackground />
+      <SeminarsSection id="seminarios" bgBackground />
 
-      <JoinCommunitySection id="comunity" />
+      <VideosSection id="videos" />
+
+      <JoinCommunitySection id="comunity" bgBackground />
     </>
   );
 };
