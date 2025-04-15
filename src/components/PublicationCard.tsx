@@ -146,7 +146,7 @@ const PublicationCard = ({
           <CardHeader className="mt-0">
             {cardData.etiqueta && (
               <div className="flex">
-                <Badge>{cardData.etiqueta}</Badge>
+                <Badge className="dark:text-secondary">{cardData.etiqueta}</Badge>
               </div>
             )}
             <CardTitle
