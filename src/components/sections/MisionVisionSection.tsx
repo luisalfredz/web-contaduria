@@ -41,16 +41,16 @@ const MisionVisionSection = ({ id, bgBackground = false }: SectionProps) => {
   return (
     <Section id={id} bgBackground={bgBackground}>
       <motion.div
-        className="grid grid-cols-1 lg:grid-cols-2 gap-5"
+        className="grid grid-cols-1 lg:grid-cols-2 gap-5 gap-y-28"
         initial="hidden"
         whileInView="visible"
         viewport={{ margin: "-100px", once: true }}
         variants={containerVariants}
       >
-        <motion.div variants={cardVariants} whileHover={{ scale: 1.08 }}>
-          <Card className="h-full shadow-xl bg-primary text-secondary lg:from-blue-950 lg:to-blue-900 opacity-90">
+        <motion.div variants={cardVariants} whileHover={{ scale: 1.04 }}>
+          <Card className="h-full shadow-xl  lg:from-blue-950 lg:to-blue-900 opacity-90">
             <CardHeader>
-              <CardTitle className="flex">
+              <CardTitle className="flex text-primary">
                 <FlagIcon className="w-6 h-6 mr-2" /> Misión
               </CardTitle>
             </CardHeader>
@@ -62,8 +62,15 @@ const MisionVisionSection = ({ id, bgBackground = false }: SectionProps) => {
           </Card>
         </motion.div>
 
-        <motion.div variants={cardVariants} whileHover={{ scale: 1.08 }}>
-          <Card className="h-full shadow-xl border-none opacity-90 bg-secondary">
+        <div>
+
+        </div>
+
+        <div>
+
+        </div>
+        <motion.div variants={cardVariants} whileHover={{ scale: 1.04 }}>
+          <Card className="h-full shadow-xl border-none opacity-90">
             <CardHeader>
               <CardTitle className="flex text-primary">
                 <EyeIcon className="w-6 h-6 mr-2" /> Visión
@@ -71,25 +78,6 @@ const MisionVisionSection = ({ id, bgBackground = false }: SectionProps) => {
             </CardHeader>
             <CardContent>
               <SectionText>{institutionData?.institucion_vision}</SectionText>
-            </CardContent>
-          </Card>
-        </motion.div>
-
-        <motion.div
-          variants={cardVariants}
-          whileHover={{ scale: 1.08 }}
-          className="lg:col-span-2"
-        >
-          <Card className="shadow-xl border-none opacity-90">
-            <CardHeader>
-              <CardTitle className="flex">
-                <TargetIcon className="w-6 h-6 mr-2" /> Objetivos
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <SectionText>
-                {institutionData?.institucion_objetivos}
-              </SectionText>
             </CardContent>
           </Card>
         </motion.div>
