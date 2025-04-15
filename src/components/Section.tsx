@@ -20,7 +20,7 @@ const Section = ({
       id={id}
       ref={ref}
       className={`py-[7rem] ${
-        bgBackground && " dark:bg-background dark:bg-white/5"
+        bgBackground && " "
       }`}
     >
       {!noContainer ? (

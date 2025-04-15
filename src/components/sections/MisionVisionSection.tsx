@@ -1,12 +1,13 @@
 "use client";
-import { EyeIcon, FlagIcon, TargetIcon } from "lucide-react";
+import { EyeIcon, FlagIcon } from "lucide-react";
 import Section from "../Section";
-import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
+import { CardContent, CardHeader, CardTitle } from "../ui/card";
 import { SectionProps } from "../../types/section.type";
 import { motion } from "motion/react";
 import SectionText from "../SectionText";
 import { useInstitutionData } from "@/hooks/useInstitutionData";
 import LoadingSection from "../LoadingSections";
+import CardCustom from "../CardCustom";
 const containerVariants = {
   hidden: { opacity: 0 },
   visible: {
@@ -48,7 +49,7 @@ const MisionVisionSection = ({ id, bgBackground = false }: SectionProps) => {
         variants={containerVariants}
       >
         <motion.div variants={cardVariants} whileHover={{ scale: 1.04 }}>
-          <Card className="h-full shadow-xl  lg:from-blue-950 lg:to-blue-900 opacity-90">
+          <CardCustom>
             <CardHeader>
               <CardTitle className="flex text-primary">
                 <FlagIcon className="w-6 h-6 mr-2" /> Misión
@@ -59,7 +60,7 @@ const MisionVisionSection = ({ id, bgBackground = false }: SectionProps) => {
                 {institutionData?.institucion_mision}
               </SectionText>
             </CardContent>
-          </Card>
+          </CardCustom>
         </motion.div>
 
         <div>
@@ -70,7 +71,7 @@ const MisionVisionSection = ({ id, bgBackground = false }: SectionProps) => {
 
         </div>
         <motion.div variants={cardVariants} whileHover={{ scale: 1.04 }}>
-          <Card className="h-full shadow-xl border-none opacity-90">
+          <CardCustom>
             <CardHeader>
               <CardTitle className="flex text-primary">
                 <EyeIcon className="w-6 h-6 mr-2" /> Visión
@@ -79,7 +80,7 @@ const MisionVisionSection = ({ id, bgBackground = false }: SectionProps) => {
             <CardContent>
               <SectionText>{institutionData?.institucion_vision}</SectionText>
             </CardContent>
-          </Card>
+          </CardCustom>
         </motion.div>
       </motion.div>
     </Section>

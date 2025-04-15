@@ -1,11 +1,12 @@
 "use client";
 import Section from "../Section";
 import SectionTitle from "../SectionTitle";
-import { Card, CardDescription, CardHeader, CardTitle } from "../ui/card";
+import { CardDescription, CardHeader, CardTitle } from "../ui/card";
 import { SectionProps } from "../../types/section.type";
 import { motion } from "motion/react";
 import { useInstitutionData } from "@/hooks/useInstitutionData";
 import LoadingSection from "../LoadingSections";
+import CardCustom from "../CardCustom";
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -61,7 +62,7 @@ const AuthoritySection = ({ id, bgBackground = false }: SectionProps) => {
         </motion.div>
         <motion.div className="grid grid-cols-1 md:grid-cols-3 gap-5 mt-5">
           {institutionData?.autoridad.map((data, _index) => (
-            <Card
+            <CardCustom
               key={`autoridad-${_index}`}
               className="overflow-hidden transition-all duration-300 hover:shadow-lg group opacity-90"
             >
@@ -89,7 +90,7 @@ const AuthoritySection = ({ id, bgBackground = false }: SectionProps) => {
                   {data.cargo_autoridad}
                 </CardDescription>
               </CardHeader>
-            </Card>
+            </CardCustom>
           ))}
         </motion.div>
       </motion.div>

@@ -1,7 +1,8 @@
 import { Video } from "@/types/videos";
-import { Card, CardDescription, CardHeader, CardTitle } from "./ui/card";
+import { CardDescription, CardHeader, CardTitle } from "./ui/card";
 import parse from "html-react-parser";
 import { motion } from "motion/react";
+import CardCustom from "./CardCustom";
 
 const cardVariants = {
   hidden: { opacity: 0, scale: 0.8 },
@@ -20,8 +21,12 @@ interface CardVideoProps {
 
 const CardVideo = ({ video }: CardVideoProps) => {
   return (
-    <motion.div variants={cardVariants} whileHover={{ y: -10 }} className="h-full">
-      <Card className="h-full shadow-lg hover:shadow-xl border-0 opacity-90">
+    <motion.div
+      variants={cardVariants}
+      whileHover={{ y: -10 }}
+      className="h-full"
+    >
+      <CardCustom className="h-full shadow-lg hover:shadow-xl border-0 opacity-90">
         <iframe src={video.video_enlace} className="w-full h-64 " />
         <CardHeader className="opacity-90">
           <CardTitle className="text-lg hover:text-primary cursor-pointer uppercase">
@@ -31,7 +36,7 @@ const CardVideo = ({ video }: CardVideoProps) => {
             {parse(video.video_breve_descripcion)}
           </CardDescription>
         </CardHeader>
-      </Card>
+      </CardCustom>
     </motion.div>
   );
 };

@@ -1,6 +1,6 @@
 "use client";
 import { useRef, useState } from "react";
-import { Card, CardDescription, CardHeader, CardTitle } from "./ui/card";
+import { CardDescription, CardHeader, CardTitle } from "./ui/card";
 import { CalendarIcon } from "lucide-react";
 import { Course } from "@/types/courses";
 import { Event } from "@/types/event";
@@ -11,6 +11,7 @@ import { formatDate } from "@/util/formatDate";
 import PublicationDialog from "./PublicationDialog";
 import { Badge } from "./ui/badge";
 import { motion, useInView } from "framer-motion";
+import CardCustom from "./CardCustom";
 
 const itemAnimation = {
   hidden: {
@@ -132,7 +133,7 @@ const PublicationCard = ({
           transition: { duration: 0.2 },
         }}
       >
-        <Card className="overflow-hidden transition-all duration-300 shadow-lg hover:shadow-xl group opacity-90 h-full">
+        <CardCustom className="overflow-hidden transition-all duration-300 shadow-lg hover:shadow-xl group opacity-90 h-full">
           <div className="relative h-[25rem] overflow-hidden">
             <img
               src={cardData.imagePath}
@@ -146,7 +147,9 @@ const PublicationCard = ({
           <CardHeader className="mt-0">
             {cardData.etiqueta && (
               <div className="flex">
-                <Badge className="dark:text-secondary">{cardData.etiqueta}</Badge>
+                <Badge className="dark:text-secondary">
+                  {cardData.etiqueta}
+                </Badge>
               </div>
             )}
             <CardTitle
@@ -160,7 +163,7 @@ const PublicationCard = ({
               {cardData.date}
             </CardDescription>
           </CardHeader>
-        </Card>
+        </CardCustom>
       </motion.div>
 
       <PublicationDialog

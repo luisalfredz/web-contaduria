@@ -1,11 +1,12 @@
 "use client";
 import { Gazette } from "@/types/gazette";
-import { Card, CardDescription, CardHeader, CardTitle } from "./ui/card";
+import { CardDescription, CardHeader, CardTitle } from "./ui/card";
 import { CalendarIcon, Download } from "lucide-react";
 import PdfPreviewer from "./PdfPreviewer";
 import { formatDate } from "@/util/formatDate";
 import { handleDownload } from "@/util/documentDownload";
 import { motion } from "motion/react";
+import CardCustom from "./CardCustom";
 
 const cardVariants = {
   hidden: { opacity: 0, scale: 0.9 },
@@ -27,7 +28,7 @@ const GazetteCard = ({ data }: GazetteCardProps) => {
 
   return (
     <motion.div variants={cardVariants} whileHover={{ scale: 1.03 }}>
-      <Card className="overflow-hidden transition-all duration-300 shadow-lg hover:shadow-xl group opacity-90 h-full flex flex-col">
+      <CardCustom className="overflow-hidden transition-all duration-300 shadow-lg hover:shadow-xl group opacity-90 h-full flex flex-col">
         <div className="relative h-64 overflow-hidden">
           <PdfPreviewer url={`${basePdfURL}/Gaceta/${data.gaceta_documento}`} />
           <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
@@ -50,7 +51,7 @@ const GazetteCard = ({ data }: GazetteCardProps) => {
             {data.gaceta_titulo}
           </CardTitle>
         </CardHeader>
-      </Card>
+      </CardCustom>
     </motion.div>
   );
 };
