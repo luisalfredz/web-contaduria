@@ -60,9 +60,14 @@ export default {
         padding: {
           DEFAULT: "0.5rem",
         },
+        center: true,
         screens: {
-          '2xl': '1680px'
-        }
+          sm: "640px",
+          md: "768px",
+          lg: "1024px",
+          xl: "1280px",
+          "2xl": "1680px",
+        },
       },
       fontFamily: {
         fraunces: ["var(--font-fraunces)"],
