@@ -6,6 +6,7 @@ import SectionText from "../SectionText";
 import DownloadButton from "../DownloadButton";
 import PdfPreviewer from "../PdfPreviewer";
 import { SectionProps } from "../../types/section.type";
+import { Eye } from "lucide-react";
 
 const sectionVariants = {
   hidden: { opacity: 0, x: -50 },
@@ -47,10 +48,15 @@ const HorarioSection = ({ id, bgBackground = false }: SectionProps) => {
           </div>
         </motion.div>
         <motion.div
-          className="w-full md:w-[20rem] mx-auto"
+          className="w-full md:w-[70%] mx-auto overflow-hidden transition-all duration-300 shadow-lg hover:shadow-xl group opacity-90 h-full flex flex-col"
           whileHover={{ scale: 1.02 }}
         >
-          <PdfPreviewer url={"/img/informacion-academica/horario.pdf"} />
+          <a href="/img/informacion-academica/horario.pdf" className="relative w-full overflow-hidden" target="_blank">
+            <PdfPreviewer url={"/img/informacion-academica/horario.pdf"} />
+            <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity duration-300">
+              <Eye size={40} className="text-white" />
+            </div>
+          </a>
         </motion.div>
       </motion.div>
     </Section>
