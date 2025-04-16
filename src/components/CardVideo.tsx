@@ -29,7 +29,7 @@ const CardVideo = ({ video }: CardVideoProps) => {
       <CardCustom className="h-full shadow-lg hover:shadow-xl border-0 opacity-90">
         <iframe src={video.video_enlace} className="w-full h-64 " />
         <CardHeader className="opacity-90">
-          <CardTitle className="text-lg hover:text-primary cursor-pointer uppercase">
+          <CardTitle className="text-lg uppercase">
             {video.video_titulo}
           </CardTitle>
           <CardDescription className="2xl:text-lg">
