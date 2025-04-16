@@ -1,7 +1,7 @@
 "use client";
 import { useRef, useState } from "react";
 import { CardDescription, CardHeader, CardTitle } from "./ui/card";
-import { CalendarIcon } from "lucide-react";
+import { CalendarIcon, Eye } from "lucide-react";
 import { Course } from "@/types/courses";
 import { Event } from "@/types/event";
 import { Call } from "@/types/calls";
@@ -134,16 +134,24 @@ const PublicationCard = ({
         }}
       >
         <CardCustom className="overflow-hidden transition-all duration-300 shadow-lg hover:shadow-xl group opacity-90 h-full">
-          <div className="relative h-[25rem] overflow-hidden">
-            <img
-              src={cardData.imagePath}
-              alt={cardData.title}
-              width={500}
-              height={800}
-              className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
-          </div>
+          <a
+            href={cardData.imagePath}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <div className="relative h-[25rem] overflow-hidden">
+              <img
+                src={cardData.imagePath}
+                alt={cardData.title}
+                width={500}
+                height={800}
+                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity duration-300">
+                <Eye size={40} className="text-white"/>
+              </div>
+            </div>
+          </a>
           <CardHeader className="mt-0">
             {cardData.etiqueta && (
               <div className="flex">
@@ -159,7 +167,7 @@ const PublicationCard = ({
               {cardData.title}
             </CardTitle>
             <CardDescription className="flex gap-1 items-center">
-              <CalendarIcon className="h-4 w-4" />
+              <CalendarIcon className="h-4 w-4 text-primary" />
               {cardData.date}
             </CardDescription>
           </CardHeader>
