@@ -94,7 +94,7 @@ const Footer = () => {
           <div className="flex flex-col space-y-6 relative z-10">
             {contactInfo.map((item, index) => (
               <div key={index} className="flex items-start gap-4">
-                <item.icon className="flex-shrink-0 h-6 w-6 text-gray-500 dark:text-gray-400" />
+                <item.icon className="flex-shrink-0 h-6 w-6 text-primary" />
                 <p className="text-sm sm:text-base">{item.text}</p>
               </div>
             ))}
@@ -112,7 +112,7 @@ const Footer = () => {
                   target="_blank"
                   className="bg-gray-300 dark:bg-gray-800 hover:bg-gray-400 dark:hover:bg-gray-700 p-2 rounded-full transition-colors duration-200"
                 >
-                  <social.icon className="h-6 w-6" />
+                  <social.icon className="h-6 w-6 text-primary" />
                 </Link>
               ))}
             </div>
