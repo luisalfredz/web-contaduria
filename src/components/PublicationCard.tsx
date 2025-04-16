@@ -12,6 +12,7 @@ import PublicationDialog from "./PublicationDialog";
 import { Badge } from "./ui/badge";
 import { motion, useInView } from "framer-motion";
 import CardCustom from "./CardCustom";
+import CardTitleCustom from "./CardTitleCustom";
 
 const itemAnimation = {
   hidden: {
@@ -160,12 +161,12 @@ const PublicationCard = ({
                 </Badge>
               </div>
             )}
-            <CardTitle
-              className="uppercase text-lg line-clamp-2 cursor-pointer hover:text-primary"
+            <CardTitleCustom
+              className="cursor-pointer hover:text-primary"
               onClick={() => setIsDialogOpen(true)}
             >
               {cardData.title}
-            </CardTitle>
+            </CardTitleCustom>
             <CardDescription className="flex gap-1 items-center">
               <CalendarIcon className="h-4 w-4 text-primary" />
               {cardData.date}

@@ -3,6 +3,7 @@ import { CardDescription, CardHeader, CardTitle } from "./ui/card";
 import parse from "html-react-parser";
 import { motion } from "motion/react";
 import CardCustom from "./CardCustom";
+import CardTitleCustom from "./CardTitleCustom";
 
 const cardVariants = {
   hidden: { opacity: 0, scale: 0.8 },
@@ -29,10 +30,10 @@ const CardVideo = ({ video }: CardVideoProps) => {
       <CardCustom className="h-full shadow-lg hover:shadow-xl border-0 opacity-90">
         <iframe src={video.video_enlace} className="w-full h-64 " />
         <CardHeader className="opacity-90">
-          <CardTitle className="text-lg uppercase">
+          <CardTitleCustom>
             {video.video_titulo}
-          </CardTitle>
-          <CardDescription className="2xl:text-lg">
+          </CardTitleCustom>
+          <CardDescription className="">
             {parse(video.video_breve_descripcion)}
           </CardDescription>
         </CardHeader>

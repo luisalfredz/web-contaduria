@@ -7,6 +7,7 @@ import { formatDate } from "@/util/formatDate";
 import { motion } from "motion/react";
 import CardCustom from "./CardCustom";
 import { Badge } from "./ui/badge";
+import CardTitleCustom from "./CardTitleCustom";
 
 const cardVariants = {
   hidden: { opacity: 0, scale: 0.9 },
@@ -47,9 +48,9 @@ const GazetteCard = ({ data }: GazetteCardProps) => {
           <div className="flex">
             <Badge className="dark:text-secondary">{data.gaceta_tipo}</Badge>
           </div>
-          <CardTitle className="uppercase text-lg line-clamp-2">
+          <CardTitleCustom>
             {data.gaceta_titulo}
-          </CardTitle>
+          </CardTitleCustom>
           <div className="flex  justify-between">
             <CardDescription className="flex gap-1 items-center">
               <CalendarIcon className="h-4 w-4 text-primary" />
