@@ -7,6 +7,8 @@ import { motion } from "motion/react";
 import { useInstitutionData } from "@/hooks/useInstitutionData";
 import LoadingSection from "../LoadingSections";
 import CardCustom from "../CardCustom";
+import CardTitleCustom from "../CardTitleCustom";
+import CardDescriptionCustom from "../CardDescriptionCustom";
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -83,12 +85,12 @@ const AuthoritySection = ({ id, bgBackground = false }: SectionProps) => {
                 /> */}
               </div>
               <CardHeader className="text-center">
-                <CardTitle className="text-xl font-bold">
+                <CardTitleCustom className="text-xl font-bold">
                   {data.nombre_autoridad}
-                </CardTitle>
-                <CardDescription className="font-medium">
+                </CardTitleCustom>
+                <CardDescriptionCustom className="font-medium">
                   {data.cargo_autoridad}
-                </CardDescription>
+                </CardDescriptionCustom>
               </CardHeader>
             </CardCustom>
           ))}

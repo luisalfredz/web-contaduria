@@ -4,6 +4,7 @@ import parse from "html-react-parser";
 import { motion } from "motion/react";
 import CardCustom from "./CardCustom";
 import CardTitleCustom from "./CardTitleCustom";
+import CardDescriptionCustom from "./CardDescriptionCustom";
 
 const cardVariants = {
   hidden: { opacity: 0, scale: 0.8 },
@@ -33,9 +34,9 @@ const CardVideo = ({ video }: CardVideoProps) => {
           <CardTitleCustom>
             {video.video_titulo}
           </CardTitleCustom>
-          <CardDescription className="">
+          <CardDescriptionCustom>
             {parse(video.video_breve_descripcion)}
-          </CardDescription>
+          </CardDescriptionCustom>
         </CardHeader>
       </CardCustom>
     </motion.div>

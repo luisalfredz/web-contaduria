@@ -13,6 +13,7 @@ import { Badge } from "./ui/badge";
 import { motion, useInView } from "framer-motion";
 import CardCustom from "./CardCustom";
 import CardTitleCustom from "./CardTitleCustom";
+import CardDescriptionCustom from "./CardDescriptionCustom";
 
 const itemAnimation = {
   hidden: {
@@ -149,7 +150,7 @@ const PublicationCard = ({
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity duration-300">
-                <Eye size={40} className="text-white"/>
+                <Eye size={40} className="text-white" />
               </div>
             </div>
           </a>
@@ -167,10 +168,10 @@ const PublicationCard = ({
             >
               {cardData.title}
             </CardTitleCustom>
-            <CardDescription className="flex gap-1 items-center">
-              <CalendarIcon className="h-4 w-4 text-primary" />
+            <CardDescriptionCustom>
+              <CalendarIcon className="text-primary inline my-auto mr-2" width={17} height={17}/>
               {cardData.date}
-            </CardDescription>
+            </CardDescriptionCustom>
           </CardHeader>
         </CardCustom>
       </motion.div>
