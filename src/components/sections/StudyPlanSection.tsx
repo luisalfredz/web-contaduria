@@ -44,17 +44,11 @@ const StudyPlanSection = ({ id, bgBackground = false }: SectionProps) => {
           className="flex flex-col gap-5 justify-center"
           variants={sectionVariants}
         >
-          <SectionTitle>Plan de Estudios</SectionTitle>
+          <SectionTitle className="mb-8">Plan de Estudios</SectionTitle>
           <SectionText>
-            El plan de estudio de la carrera ofrece una sólida formación en las
-            áreas fundamentales de la disciplina, así como opciones de
-            especialización. Los estudiantes cursarán materias obligatorias y
-            electivas que les permitirán adquirir conocimientos y habilidades
-            necesarios para su desarrollo profesional. El plan se actualiza
-            periódicamente para reflejar los avances en la materia y las
-            demandas del mercado laboral.
+            La estructura curricular de la carrera está diseñada para proporcionar una base sólida en los conocimientos esenciales del área, al mismo tiempo que ofrece rutas de especialización según los intereses del estudiante. A través de una combinación de asignaturas obligatorias y electivas, se promueve el desarrollo de habilidades técnicas, analíticas y profesionales. El contenido del plan se renueva periódicamente para garantizar su pertinencia frente a los cambios tecnológicos y las exigencias del mercado laboral.
           </SectionText>
-          <div className="flex">
+          <div className="flex justify-center">
             <DownloadButton
               href={"/img/informacion-academica/plan-academico.pdf"}
             />

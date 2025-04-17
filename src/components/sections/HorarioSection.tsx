@@ -33,17 +33,11 @@ const HorarioSection = ({ id, bgBackground = false }: SectionProps) => {
           className="flex flex-col gap-5 justify-center opacity-85"
           variants={sectionVariants}
         >
-          <SectionTitle>Horario Academico</SectionTitle>
+          <SectionTitle className="mb-8">Horario Academico</SectionTitle>
           <SectionText>
-            El plan de estudio de la carrera ofrece una sólida formación en las
-            áreas fundamentales de la disciplina, así como opciones de
-            especialización. Los estudiantes cursarán materias obligatorias y
-            electivas que les permitirán adquirir conocimientos y habilidades
-            necesarios para su desarrollo profesional. El plan se actualiza
-            periódicamente para reflejar los avances en la materia y las
-            demandas del mercado laboral.
+            El plan de estudios está orientado a formar profesionales con una base sólida en los pilares fundamentales de la carrera, complementada con opciones de especialización que responden a los intereses y proyecciones de cada estudiante. La malla curricular incluye asignaturas obligatorias y electivas que fortalecen tanto el conocimiento teórico como las competencias prácticas. Además, se revisa y ajusta de manera continua para adaptarse a los avances del sector y a las exigencias del entorno laboral.
           </SectionText>
-          <div className="flex">
+          <div className="flex justify-center">
             <DownloadButton href={"/img/informacion-academica/horario.pdf"} />
           </div>
         </motion.div>
