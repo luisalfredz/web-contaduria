@@ -19,6 +19,8 @@ const sectionVariants = {
   },
 };
 
+const pathDocument = "/img/informacion-academica/plan-academico.pdf"
+
 const StudyPlanSection = ({ id, bgBackground = false }: SectionProps) => {
   return (
     <Section id={id} bgBackground={bgBackground}>
@@ -33,8 +35,8 @@ const StudyPlanSection = ({ id, bgBackground = false }: SectionProps) => {
           className="w-full md:w-[70%] mx-auto order-3 md:order-none overflow-hidden transition-all duration-300 shadow-lg hover:shadow-xl group opacity-90 h-full flex flex-col"
           whileHover={{ scale: 1.02 }}
         >
-          <a href="/img/informacion-academica/plan-academico.pdf" target="_blank" className="relative w-full overflow-hidden">
-            <PdfPreviewer url={"/img/informacion-academica/plan-academico.pdf"} />
+          <a href={pathDocument} target="_blank" className="relative w-full overflow-hidden">
+            <PdfPreviewer url={pathDocument} />
             <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity duration-300">
               <Eye size={40} className="text-white" />
             </div>
@@ -50,7 +52,7 @@ const StudyPlanSection = ({ id, bgBackground = false }: SectionProps) => {
           </SectionText>
           <div className="flex justify-center">
             <DownloadButton
-              href={"/img/informacion-academica/plan-academico.pdf"}
+              href={pathDocument}
             />
           </div>
         </motion.div>
