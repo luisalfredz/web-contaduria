@@ -18,21 +18,21 @@ const Footer = () => {
       label: "Facebook",
       href: institutionData ? institutionData.institucion_facebook : "/",
     },
-    {
-      icon: RiInstagramFill,
-      label: "Instagram",
-      href: "https://www.instagram.com/ingenieriadesistemasupea/",
-    },
+    // {
+    //   icon: RiInstagramFill,
+    //   label: "Instagram",
+    //   href: "https://www.instagram.com/ingenieriadesistemasupea/",
+    // },
     {
       icon: FaYoutube,
       label: "YouTube",
-      href: "https://www.youtube.com/channel/UC0-UP3pIjdC_OoL-GIUcScQ",
+      href: institutionData ? institutionData.institucion_youtube : "/",
     },
-    {
-      icon: FaTiktok,
-      label: "TikTok",
-      href: "https://www.tiktok.com/@ing.sistemas.upea",
-    },
+    // {
+    //   icon: FaTiktok,
+    //   label: "TikTok",
+    //   href: "https://www.tiktok.com/@ing.sistemas.upea",
+    // },
   ];
 
   const contactInfo = [
