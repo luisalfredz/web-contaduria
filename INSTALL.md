@@ -52,8 +52,9 @@ npm run start
 
 | Variable                     | Valor por defecto                      | Descripción                                           |
 | ---------------------------- | -------------------------------------- | ----------------------------------------------------- |
-| `NEXT_PUBLIC_APP_NAME`       | `Ingenieria de sistemas`              | Nombre de la aplicación.                             |
-| `NEXT_PUBLIC_API_URL`        | `https://serviciopagina.upea.bo`      | URL base del backend para las solicitudes a la API.  |
+| `NEXT_PUBLIC_APP_NAME`       | `Ingenieria de sistemas`               | Nombre de la aplicación.                             |
+| `NEXT_PUBLIC_API_URL`        | `https://serviciopagina.upea.bo`       | URL base del backend para las solicitudes a la API.  |
 | `NEXT_PUBLIC_INSTITUCION_ID` | `7`                                    | ID de la institución asociada a la aplicación.       |
 | `NEXT_PUBLIC_CARRERA_ID`     | `1`                                    | ID de la carrera asociada dentro de la institución.  |
+| `NEXT_PUBLIC_ACREDITACION`   | `false`                                | Boleano que indica si la carrera esta acreditada.  |
 
