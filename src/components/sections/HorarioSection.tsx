@@ -19,6 +19,8 @@ const sectionVariants = {
   },
 };
 
+const pathDocument = "/img/informacion-academica/plan-academico.pdf"
+
 const HorarioSection = ({ id, bgBackground = false }: SectionProps) => {
   return (
     <Section id={id} bgBackground={bgBackground}>
@@ -38,15 +40,15 @@ const HorarioSection = ({ id, bgBackground = false }: SectionProps) => {
             El plan de estudios está orientado a formar profesionales con una base sólida en los pilares fundamentales de la carrera, complementada con opciones de especialización que responden a los intereses y proyecciones de cada estudiante. La malla curricular incluye asignaturas obligatorias y electivas que fortalecen tanto el conocimiento teórico como las competencias prácticas. Además, se revisa y ajusta de manera continua para adaptarse a los avances del sector y a las exigencias del entorno laboral.
           </SectionText>
           <div className="flex justify-center">
-            <DownloadButton href={"/img/informacion-academica/horario.pdf"} />
+            <DownloadButton href={pathDocument} />
           </div>
         </motion.div>
         <motion.div
           className="w-full md:w-[70%] mx-auto overflow-hidden transition-all duration-300 shadow-lg hover:shadow-xl group opacity-90 h-full flex flex-col"
           whileHover={{ scale: 1.02 }}
         >
-          <a href="/img/informacion-academica/horario.pdf" className="relative w-full overflow-hidden" target="_blank">
-            <PdfPreviewer url={"/img/informacion-academica/horario.pdf"} />
+          <a href={pathDocument} className="relative w-full overflow-hidden" target="_blank">
+            <PdfPreviewer url={pathDocument} />
             <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity duration-300">
               <Eye size={40} className="text-white" />
             </div>

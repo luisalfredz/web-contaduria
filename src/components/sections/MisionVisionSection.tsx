@@ -48,7 +48,7 @@ const MisionVisionSection = ({ id, bgBackground = false }: SectionProps) => {
         viewport={{ margin: "-100px", once: true }}
         variants={containerVariants}
       >
-        <motion.div variants={cardVariants} whileHover={{ scale: 1.04 }}>
+        <motion.div variants={cardVariants} whileHover={{ scale: 1.04 }} className="my-auto">
           <CardCustom>
             <CardHeader>
               <CardTitle className="flex text-primary">
@@ -64,13 +64,13 @@ const MisionVisionSection = ({ id, bgBackground = false }: SectionProps) => {
         </motion.div>
 
         <div>
-
+          <img src="/institucion.jpg" alt="" className="w-[80%] mx-auto rounded-lg" />
         </div>
 
         <div>
-
+          <img src="img_2.jpg" alt="" className="w-[80%] mx-auto rounded-lg" />
         </div>
-        <motion.div variants={cardVariants} whileHover={{ scale: 1.04 }}>
+        <motion.div variants={cardVariants} whileHover={{ scale: 1.04 }} className="my-auto">
           <CardCustom>
             <CardHeader>
               <CardTitle className="flex text-primary">
