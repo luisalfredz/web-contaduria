@@ -23,7 +23,7 @@ const Convocatorias = () => {
           <SectionTitle>Convocatorias</SectionTitle>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:cols-2 lg:grid-cols-4 mt-8 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 mt-8 gap-6">
           {calls &&
             calls.map((data, _index) => (
               <PublicationCard
