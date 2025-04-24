@@ -19,7 +19,7 @@ interface BannerProps {
   id: string;
 }
 
-const urlImg = "/img/portadas";
+const urlImg = "/imgs/portadas";
 
 const Banner = ({ title, id }: BannerProps) => {
   const { links } = useExternalLinks();
@@ -58,7 +58,7 @@ const Banner = ({ title, id }: BannerProps) => {
                       {isAcredited &&
                         <div className="mb-8 flex items-center justify-center lg:justify-start">
                           <Image
-                            src="/ceubLogo.webp"
+                            src="/imgs/ceubLogo.webp"
                             width={500}
                             height={400}
                             className="w-16 contrast-150 2xl:w-20"

@@ -71,7 +71,7 @@ const MisionVisionSection = ({ id, bgBackground = false }: SectionProps) => {
           whileHover={{ y: -10 }}
           className="hidden md:block my-auto"
         >
-          <Image src="/img_2.jpg" alt="" width={800} height={500} className="w-100 lg:w-[80%] mx-auto rounded-lg" />
+          <Image src="/imgs/img_2.jpg" alt="" width={800} height={500} className="w-100 lg:w-[80%] mx-auto rounded-lg" />
         </motion.div>
 
         <motion.div
@@ -79,7 +79,7 @@ const MisionVisionSection = ({ id, bgBackground = false }: SectionProps) => {
           whileHover={{ y: -10 }}
           className="hidden md:block my-auto"
         >
-          <Image src="/institucion.jpg" width={800} height={500} alt="" className="w-100 lg:w-[80%] mx-auto rounded-lg" />
+          <Image src="/imgs/institucion.jpg" width={800} height={500} alt="" className="w-100 lg:w-[80%] mx-auto rounded-lg" />
         </motion.div>
 
         <motion.div variants={cardVariants} whileHover={{ scale: 1.02 }} className="my-auto">

@@ -21,7 +21,7 @@ const sectionVariants = {
   },
 };
 
-const pathDocument = "/img/informacion-academica/plan-academico.pdf"
+const pathDocument = "/docs/plan-academico.pdf"
 
 const HorarioSection = ({ id, bgBackground = false }: SectionProps) => {
   return (
