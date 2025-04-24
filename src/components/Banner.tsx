@@ -52,7 +52,7 @@ const Banner = ({ title, id }: BannerProps) => {
                 }}
               >
                 <div className="inset-0 mx-auto flex h-full flex-col items-center justify-between bg-black/55 px-[1rem] pt-10 md:pt-20 lg:flex-row lg:px-[2rem] lg:pt-0 2xl:px-[9rem]">
-                  <div className="container">
+                  <div className="container my-auto">
                     <div className="lg:max-w-[60%]">
 
                       {isAcredited &&

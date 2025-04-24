@@ -7,6 +7,8 @@ import SectionText from "../SectionText";
 import DownloadButton from "../DownloadButton";
 import { SectionProps } from "../../types/section.type";
 import { Eye } from "lucide-react";
+import CardCustom from "../CardCustom";
+import { CardContent, CardFooter, CardHeader } from "../ui/card";
 
 const sectionVariants = {
   hidden: { opacity: 0, x: -50 },
@@ -35,7 +37,7 @@ const StudyPlanSection = ({ id, bgBackground = false }: SectionProps) => {
           className="w-full md:w-[70%] mx-auto order-3 md:order-none overflow-hidden transition-all duration-300 shadow-lg hover:shadow-xl group opacity-90 h-full flex flex-col"
           whileHover={{ scale: 1.02 }}
         >
-          <a href={pathDocument} target="_blank" className="relative w-full overflow-hidden">
+          <a href={pathDocument} target="_blank" className="relative w-full my-auto overflow-hidden">
             <PdfPreviewer url={pathDocument} />
             <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity duration-300">
               <Eye size={40} className="text-white" />
@@ -44,17 +46,23 @@ const StudyPlanSection = ({ id, bgBackground = false }: SectionProps) => {
         </motion.div>
         <motion.div
           className="flex flex-col gap-5 justify-center"
-          variants={sectionVariants}
+          whileHover={{ scale: 1.02 }}
         >
-          <SectionTitle className="mb-8">Plan de Estudios</SectionTitle>
-          <SectionText>
-            La estructura curricular de la carrera está diseñada para proporcionar una base sólida en los conocimientos esenciales del área, al mismo tiempo que ofrece rutas de especialización según los intereses del estudiante. A través de una combinación de asignaturas obligatorias y electivas, se promueve el desarrollo de habilidades técnicas, analíticas y profesionales. El contenido del plan se renueva periódicamente para garantizar su pertinencia frente a los cambios tecnológicos y las exigencias del mercado laboral.
-          </SectionText>
-          <div className="flex justify-center">
-            <DownloadButton
-              href={pathDocument}
-            />
-          </div>
+          <CardCustom>
+            <CardHeader>
+              <SectionTitle className="mb-0">Plan de Estudios</SectionTitle>
+            </CardHeader>
+            <CardContent>
+              <SectionText>
+                La estructura curricular de la carrera está diseñada para proporcionar una base sólida en los conocimientos esenciales del área, al mismo tiempo que ofrece rutas de especialización según los intereses del estudiante. A través de una combinación de asignaturas obligatorias y electivas, se promueve el desarrollo de habilidades técnicas, analíticas y profesionales. El contenido del plan se renueva periódicamente para garantizar su pertinencia frente a los cambios tecnológicos y las exigencias del mercado laboral.
+              </SectionText>
+            </CardContent>
+            <CardFooter className="flex justify-center">
+              <DownloadButton
+                href={pathDocument}
+              />
+            </CardFooter>
+          </CardCustom>
         </motion.div>
       </motion.div>
     </Section>

@@ -16,10 +16,10 @@ const ResponsiveCardGrid = ({
       <div
         className={`
           grid gap-6
-          ${itemCount <= 1 ? "grid-cols-1 max-w-sm" : ""}
-          ${itemCount === 2 ? "grid-cols-1 sm:grid-cols-2 max-w-2xl" : ""}
-          ${itemCount === 3 ? "grid-cols-1 sm:grid-cols-2 md:grid-cols-3 max-w-7xl" : ""}
-          ${itemCount >= 4 && limit === 4 ? "grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 max-w-7xl" : ""}
+          ${itemCount <= 1 ? "grid-cols-1 w-full md:max-w-sm" : ""}
+          ${itemCount === 2 ? "grid-cols-1 sm:grid-cols-2 w-full lg:max-w-2xl" : ""}
+          ${itemCount === 3 ? "grid-cols-1 sm:grid-cols-2 md:grid-cols-3 w-full md:max-w-7xl" : ""}
+          ${itemCount >= 4 && limit === 4 ? "grid-cols-1 sm:grid-cols-2  lg:grid-cols-4 w-full md:max-w-7xl" : ""}
           ${className}
         `}
       >

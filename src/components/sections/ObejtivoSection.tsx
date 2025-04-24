@@ -8,14 +8,16 @@ import LoadingSection from "../LoadingSections";
 import { SectionProps } from "@/types/section.type";
 import Section from "../Section";
 import CardCustom from "../CardCustom";
+import SectionTitle from "../SectionTitle";
 
-const cardVariants = {
+
+const containerVariants = {
   hidden: { opacity: 0, scale: 0.8 },
   visible: {
     opacity: 1,
     scale: 1,
     transition: {
-      duration: 0.5,
+      staggerChildren: 0.2,
     },
   },
 };
@@ -28,15 +30,17 @@ const ObjetiveSection = ({ id, bgBackground = false }: SectionProps) => {
   return (
     <Section id={id} bgBackground={bgBackground}>
       <motion.div
-        variants={cardVariants}
-        whileHover={{ scale: 1.04 }}
-        className="lg:col-span-2"
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ margin: "-100px", once: true }}
+        variants={containerVariants}
+        whileHover={{ scale: 1.02 }}
       >
-        <CardCustom className="shadow-xl border-none opacity-90">
+        <CardCustom className="shadow-xl border-none opacity-90 ">
           <CardHeader>
-            <CardTitle className="flex text-primary">
+            <SectionTitle className="flex text-primary mx-auto mb-0 items-center">
               <TargetIcon className="w-6 h-6 mr-2" /> Objetivos
-            </CardTitle>
+            </SectionTitle>
           </CardHeader>
           <CardContent>
             <SectionText>{institutionData?.institucion_objetivos}</SectionText>

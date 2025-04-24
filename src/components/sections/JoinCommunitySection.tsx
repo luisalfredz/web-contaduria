@@ -51,11 +51,11 @@ const JoinCommunitySection = ({ id, bgBackground }: SectionProps) => {
           className="grid grid-cols-1 md:grid-cols-3 gap-4"
         >
           <div className="my-auto">
-            <SectionTitle className="text-3xl mx-auto font-bold mb-4">
+            <SectionTitle className="mb-6">
               ¿Listo para futuro?
             </SectionTitle>
-            <p className="text-lg text-gray-600 dark:text-gray-300 mb-6">
-              Únete a nuestra comunidad de futuros ingenieros de sistemas
+            <p className="text-lg text-gray-600 dark:text-gray-300 mb-6 text-center">
+              Únete a nuestra comunidad de futuros contadores 
             </p>
           </div>
           <motion.div
@@ -64,11 +64,11 @@ const JoinCommunitySection = ({ id, bgBackground }: SectionProps) => {
             className="col-span-2"
           >
             <Image
-              src={"/institucion.jpg"}
+              src={"/3.jpg"}
               alt={"comunidad"}
               width={600}
               height={300}
-              className="w-3/4 mx-auto shadown-xl rounded-lg"
+              className="w-100 md:w-3/4 mx-auto shadown-xl rounded-lg"
             />
           </motion.div>
         </motion.div>

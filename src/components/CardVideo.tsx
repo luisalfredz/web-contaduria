@@ -25,11 +25,11 @@ const CardVideo = ({ video }: CardVideoProps) => {
   return (
     <motion.div
       variants={cardVariants}
-      whileHover={{ y: -10 }}
+      whileHover={{ y: -2 }}
       className="h-full"
     >
       <CardCustom className="h-full shadow-lg hover:shadow-xl border-0 opacity-90">
-        <iframe src={video.video_enlace} className="w-full h-64 " />
+        <iframe src={video.video_enlace} className="w-full h-64 rounded-lg" />
         <CardHeader className="opacity-90">
           <CardTitleCustom>
             {video.video_titulo}

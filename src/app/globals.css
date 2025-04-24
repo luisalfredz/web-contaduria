@@ -18,7 +18,7 @@ body {
     --primary-foreground: hsl(0, 0%, 98%);
     --secondary: hsl(53, 98%, 57%);
     --secondary-foreground: hsl(0, 0%, 9%);
-    --muted: hsl(210, 96%, 70%, 50%);
+    --muted: hsl(210, 96%, 78%, 50%);
     --muted-foreground: hsl(0, 1%, 21%);
     --accent: hsl(210, 96%, 92%);
     --accent-foreground: hsl(210, 96%, 30%);
@@ -68,5 +68,8 @@ body {
   }
   body {
     @apply bg-gradient-to-l from-background to-gray-200 dark:bg-gradient-to-l dark:from-background dark:to-gray-700;
+  }
+  p{
+    @apply text-lg;
   }
 }
