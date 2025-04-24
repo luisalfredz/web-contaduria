@@ -25,7 +25,7 @@ const CardVideo = ({ video }: CardVideoProps) => {
   return (
     <motion.div
       variants={cardVariants}
-      whileHover={{ y: -2 }}
+      whileHover={{ y: -10 }}
       className="h-full"
     >
       <CardCustom className="h-full shadow-lg hover:shadow-xl border-0 opacity-90">
