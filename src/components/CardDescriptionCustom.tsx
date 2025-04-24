@@ -11,7 +11,7 @@ interface CardDescriptionCustomProps {
 const CardDescriptionCustom = ({ children, className, onClick }: CardDescriptionCustomProps) => {
     return (
         <CardDescription
-            className={cn("uppercase xl:text-lg items-center", className)}
+            className={cn("uppercase xl:text-md items-center", className)}
             onClick={onClick}
         >
             {children}
