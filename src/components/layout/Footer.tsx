@@ -142,8 +142,7 @@ const Footer = () => {
 
         <div className="text-center relative z-10">
           <p className="text-muted-foreground text-sm">
-            © Universidad Pública de El Alto {currentYear} - Todos los derechos
-            reservados.
+            © Universidad Pública de El Alto {currentYear} | U-TIC
           </p>
           <p className="text-muted-foreground text-sm">
             Desarrollado por:{" "}
@@ -152,7 +151,7 @@ const Footer = () => {
               className="text-primary"
               target="_blank"
             >
-              L-Canaviri & Luna
+              L-Canaviri
             </Link>{" "}
           </p>
         </div>
