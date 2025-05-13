@@ -101,9 +101,11 @@ const Banner = ({ title, id }: BannerProps) => {
                                 target="_blank"
                                 rel="noopener noreferrer"
                               >
-                                <img
+                                <Image
                                   src={`${process.env.NEXT_PUBLIC_API_URL}/InstitucionUpea/LinksExternos/${data.ei_imagen}`}
                                   alt={`${data.ei_nombre}`}
+                                  width={200}
+                                  height={300}
                                   className="max-h-full max-w-full object-contain transition-transform duration-300 hover:scale-105 rounded-lg"
                                 />
                               </a>

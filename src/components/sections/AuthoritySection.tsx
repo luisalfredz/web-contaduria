@@ -9,6 +9,7 @@ import LoadingSection from "../LoadingSections";
 import CardCustom from "../CardCustom";
 import CardTitleCustom from "../CardTitleCustom";
 import CardDescriptionCustom from "../CardDescriptionCustom";
+import Image from "next/image";
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -69,20 +70,13 @@ const AuthoritySection = ({ id, bgBackground = false }: SectionProps) => {
               className="overflow-hidden transition-all duration-300 hover:shadow-lg group opacity-90"
             >
               <div className="relative h-[25rem] overflow-hidden">
-                <img
+                <Image
                   src={`${process.env.NEXT_PUBLIC_API_URL}/InstitucionUpea/Autoridad/${data.foto_autoridad}`}
                   alt={`Fotografía del ${data.nombre_autoridad}`}
-                  width={500}
-                  height={300}
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                />
-                {/* <Image
-                  src={`/img/autoridades/${data.foto_autoridad}`}
-                  alt={data.nombre_autoridad}
                   width={1000}
                   height={1000}
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                /> */}
+                />
               </div>
               <CardHeader className="text-center">
                 <CardTitleCustom className="text-xl font-bold">
