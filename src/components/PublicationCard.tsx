@@ -1,14 +1,37 @@
-import { useState } from "react";
-import { Card, CardDescription, CardHeader, CardTitle } from "./ui/card";
-import { CalendarIcon } from "lucide-react";
+"use client";
+import { useRef, useState } from "react";
+import { CardHeader } from "./ui/card";
+import { CalendarIcon, Eye } from "lucide-react";
 import { Course } from "@/types/courses";
 import { Event } from "@/types/event";
 import { Call } from "@/types/calls";
 import { Offer } from "@/types/academicOffer";
 import { Publication } from "@/types/publication";
-import { formatDate } from "@/util/formatDate";
+import { formatDate } from "@/utils/formatDate";
 import PublicationDialog from "./PublicationDialog";
 import { Badge } from "./ui/badge";
+import { motion, useInView } from "framer-motion";
+import CardCustom from "./CardCustom";
+import CardTitleCustom from "./CardTitleCustom";
+import CardDescriptionCustom from "./CardDescriptionCustom";
+
+const itemAnimation = {
+  hidden: {
+    opacity: 0,
+    y: 20,
+    scale: 0.95,
+  },
+  visible: {
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    transition: {
+      type: "spring",
+      damping: 12,
+      stiffness: 100,
+    },
+  },
+};
 
 export type CardItem = {
   title: string;
@@ -37,6 +60,8 @@ const PublicationCard = ({
   publication,
 }: NewsCardProps) => {
   const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const cardRef = useRef(null);
+  const isInView = useInView(cardRef, { once: true, amount: 0.3 });
 
   // Determine which item to display
   let cardData: CardItem | null = null;
@@ -91,6 +116,7 @@ const PublicationCard = ({
       date: formatDate(publication.publicaciones_fecha),
       fullData: publication,
       type: "publication",
+      etiqueta: publication.publicaciones_tipo,
     };
   }
 
@@ -98,35 +124,61 @@ const PublicationCard = ({
 
   return (
     <>
-      <Card className="overflow-hidden transition-all duration-300 shadow-lg hover:shadow-xl group opacity-90 h-full">
-        <div className="relative h-64 overflow-hidden">
-          <img
-            src={cardData.imagePath}
-            alt={cardData.title}
-            width={500}
-            height={800}
-            className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
-        </div>
-        <CardHeader className="mt-0">
-          {cardData.etiqueta && (
-            <div className="flex">
-              <Badge>{cardData.etiqueta}</Badge>
-            </div>
-          )}
-          <CardTitle
-            className="uppercase text-lg line-clamp-2 cursor-pointer hover:text-primary"
-            onClick={() => setIsDialogOpen(true)}
+      <motion.div
+        ref={cardRef}
+        variants={itemAnimation}
+        initial="hidden"
+        // Solo anima cuando este elemento específico está en vista
+        animate={isInView ? "visible" : "hidden"}
+        whileHover={{
+          scale: 1.03,
+          transition: { duration: 0.2 },
+        }}
+      >
+        <CardCustom className="overflow-hidden transition-all duration-300 shadow-lg hover:shadow-xl group opacity-90 h-full">
+          <a
+            href={cardData.imagePath}
+            target="_blank"
+            rel="noopener noreferrer"
           >
-            {cardData.title}
-          </CardTitle>
-          <CardDescription className="flex gap-1 items-center">
-            <CalendarIcon className="h-4 w-4" />
-            {cardData.date}
-          </CardDescription>
-        </CardHeader>
-      </Card>
+            <div className="relative h-[25rem] overflow-hidden">
+              <img
+                src={cardData.imagePath}
+                alt={cardData.title}
+                width={500}
+                height={800}
+                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity duration-300">
+                <Eye size={40} className="text-white" />
+              </div>
+            </div>
+          </a>
+          <CardHeader className="mt-0">
+            {cardData.etiqueta && (
+              <div className="flex">
+                <Badge className="dark:text-secondary">
+                  {cardData.etiqueta}
+                </Badge>
+              </div>
+            )}
+            <CardTitleCustom
+              className="cursor-pointer hover:text-primary"
+              onClick={() => setIsDialogOpen(true)}
+            >
+              {cardData.title}
+            </CardTitleCustom>
+            <CardDescriptionCustom>
+              <CalendarIcon
+                className="text-primary inline my-auto mr-2"
+                width={17}
+                height={17}
+              />
+              {cardData.date}
+            </CardDescriptionCustom>
+          </CardHeader>
+        </CardCustom>
+      </motion.div>
 
       <PublicationDialog
         data={cardData}

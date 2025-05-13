@@ -1,5 +1,6 @@
+"use client";
 import { Publication } from "@/types/publication";
-import { institutionApi } from "@/util/api";
+import { institutionApi } from "@/utils/api";
 import { useState, useEffect } from "react";
 
 export const usePublication = () => {
@@ -16,16 +17,13 @@ export const usePublication = () => {
         const result = await institutionApi.getPublication();
         setPublication(result);
         setPostgrado(
-          result.filter(
-            (data) => data.publicaciones_tipo === "POSTGRADO",
-          ),
+          result.filter((data) => data.publicaciones_tipo === "POSTGRADO"),
         );
         setInvestigacion(
           result.filter(
             (data) => data.publicaciones_tipo === "INSTITUTO DE INVESTIGACION",
           ),
         );
-
       } catch (error) {
         setError("Error al cargar las publicaciones");
         console.error("Error fetching:", error);

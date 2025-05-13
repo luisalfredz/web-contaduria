@@ -1,5 +1,5 @@
 import { Gazette } from "@/types/gazette";
-import { institutionApi } from "@/util/api";
+import { institutionApi } from "@/utils/api";
 import { useState, useEffect } from "react";
 
 export const useGazette = () => {
@@ -15,11 +15,7 @@ export const useGazette = () => {
         setLoading(true);
         const result = await institutionApi.getGazette();
         setGazette(result);
-        setPostgrado(
-          result.filter(
-            (data) => data.gaceta_tipo === "POSTGRADO",
-          ),
-        );
+        setPostgrado(result.filter((data) => data.gaceta_tipo === "POSTGRADO"));
         setInvestigacion(
           result.filter(
             (data) => data.gaceta_tipo === "INSTITUTO DE INVESTIGACION",

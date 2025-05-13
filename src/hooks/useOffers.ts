@@ -1,5 +1,6 @@
+"use client";
 import { Offer } from "@/types/academicOffer";
-import { institutionApi } from "@/util/api";
+import { institutionApi } from "@/utils/api";
 import { useState, useEffect } from "react";
 
 export const useOffers = () => {

@@ -1,10 +1,10 @@
 import { Course } from "@/types/courses";
-import { institutionApi } from "@/util/api";
+import { institutionApi } from "@/utils/api";
 import { useState, useEffect } from "react";
 
 export const useCourses = () => {
   const [courses, setCourses] = useState<Course[]>();
-  const [seminars, setSeminars] = useState<Course[]>();
+  // const [seminars, setSeminars] = useState<Course[]>();
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState<boolean>(false);
 
@@ -12,24 +12,10 @@ export const useCourses = () => {
     const fetchCourses = async () => {
       try {
         setLoading(true);
-        const result = await institutionApi.getCourses();
-        setCourses(
-          result.filter(
-            (data) =>
-              data.tipo_curso_otro &&
-              data.tipo_curso_otro.tipo_conv_curso_nombre === "CURSOS",
-          ),
-        );
-
-        setSeminars(
-          result.filter(
-            (data) =>
-              data.tipo_curso_otro &&
-              data.tipo_curso_otro.tipo_conv_curso_nombre === "SEMINARIOS",
-          ),
-        );
+        const result = await institutionApi.getCourses("CURSOS");
+        setCourses(result);
       } catch (error) {
-        setError("Error al cargar los cursos y seminarios");
+        setError("Error al cargar los cursos.");
         console.error("Error fetching:", error);
       } finally {
         setLoading(false);
@@ -39,5 +25,5 @@ export const useCourses = () => {
     fetchCourses();
   }, []);
 
-  return { courses, seminars, error, loading };
+  return { courses, error, loading };
 };

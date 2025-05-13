@@ -7,7 +7,7 @@ import { Carousel, CarouselContent, CarouselItem } from "../ui/carousel";
 import Autoplay from "embla-carousel-autoplay";
 import Image from "next/image";
 import Section from "../Section";
-import { Skeleton } from "../ui/skeleton";
+import LoadingSection from "../LoadingSections";
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -65,16 +65,11 @@ const HistorySection = ({
 }: InstitutionSectionProps) => {
   if (loading) {
     return (
-      <Section id={id} bgBackground={bgBackground}>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4">
-          {[...Array(2)].map((_, index) => (
-            <Skeleton
-              key={`skeleton-${index}`}
-              className="h-[28rem] rounded-xl"
-            />
-          ))}
-        </div>
-      </Section>
+      <LoadingSection
+        id={id}
+        bgBackground={bgBackground}
+        className="lg:grid-cols-2"
+      />
     );
   }
 
@@ -84,7 +79,7 @@ const HistorySection = ({
         className="grid grid-cols-1 lg:grid-cols-2 gap-5"
         initial="hidden"
         whileInView="visible"
-        viewport={{ margin: "-100px" }}
+        viewport={{ margin: "-100px", once: true }}
         variants={containerVariants}
       >
         <motion.div

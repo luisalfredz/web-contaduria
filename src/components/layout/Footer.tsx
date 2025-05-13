@@ -4,71 +4,77 @@ import { useInstitutionData } from "@/hooks/useInstitutionData";
 import { MapPin, Phone, Smartphone, Mail } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { FaTiktok, FaYoutube } from "react-icons/fa";
-import { RiInstagramFill } from "react-icons/ri";
+import { FaYoutube } from "react-icons/fa";
 import { RiFacebookFill } from "react-icons/ri";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "../ui/tooltip";
+import { useExternalLinks } from "@/hooks/useExternalLinks";
 
+const logoImages = [
+  {
+    src: "/img/logos/upea.webp",
+    alt: "Universidad Pública de El Alto",
+    urlSitio: "https://www.upea.edu.bo/",
+  },
+  {
+    src: "/img/logos/logo.webp",
+    alt: "Contaduria Pública",
+    urlSitio: "/",
+  },
+  {
+    src: "/img/logos/utic.webp",
+    alt: "UTIC",
+    urlSitio: "https://utic.upea.bo",
+  },
+];
 const Footer = () => {
-  const { institionData } = useInstitutionData();
+  const { institutionData } = useInstitutionData();
   const currentYear = new Date().getFullYear();
+  const { links } = useExternalLinks();
 
   const socialLinks = [
     {
       icon: RiFacebookFill,
       label: "Facebook",
-      href: institionData ? institionData.institucion_facebook : "/",
+      href: institutionData ? institutionData.institucion_facebook : "/",
     },
-    {
-      icon: RiInstagramFill,
-      label: "Instagram",
-      href: "https://www.instagram.com/ingenieriadesistemasupea/",
-    },
+    // {
+    //   icon: RiInstagramFill,
+    //   label: "Instagram",
+    //   href: "https://www.instagram.com/ingenieriadesistemasupea/",
+    // },
     {
       icon: FaYoutube,
       label: "YouTube",
-      href: "https://www.youtube.com/channel/UC0-UP3pIjdC_OoL-GIUcScQ",
+      href: institutionData ? institutionData.institucion_youtube : "/",
     },
-    {
-      icon: FaTiktok,
-      label: "TikTok",
-      href: "https://www.tiktok.com/@ing.sistemas.upea",
-    },
+    // {
+    //   icon: FaTiktok,
+    //   label: "TikTok",
+    //   href: "https://www.tiktok.com/@ing.sistemas.upea",
+    // },
   ];
 
   const contactInfo = [
     {
       icon: MapPin,
-      text: institionData?.institucion_direccion,
+      text: institutionData?.institucion_direccion,
     },
     {
       icon: Mail,
-      text: institionData?.institucion_correo1,
+      text: institutionData?.institucion_correo1,
     },
     {
       icon: Phone,
-      text: `Tel: ${institionData?.institucion_telefono1}`,
+      text: `Tel: ${institutionData?.institucion_telefono1}`,
     },
     {
       icon: Smartphone,
-      text: `Cel: ${institionData?.institucion_celular1}`,
-    },
-  ];
-
-  const logoImages = [
-    {
-      src: "/img/logos/upea.webp",
-      alt: "Universidad Pública de El Alto",
-      urlSitio: "https://www.upea.bo/",
-    },
-    {
-      src: "/img/logos/ingenieria-de-sistemas.webp",
-      alt: "Ingeniería de Sistemas",
-      urlSitio: "/",
-    },
-    {
-      src: "/img/logos/utic.webp",
-      alt: "UTIC",
-      urlSitio: "https://utic.upea.bo",
+      text: `Cel: ${institutionData?.institucion_celular1}`,
     },
   ];
 
@@ -81,7 +87,7 @@ const Footer = () => {
             <div className="absolute inset-0 z-20">
               <iframe
                 className="w-full h-full border-0"
-                src={institionData?.institucion_api_google_map}
+                src={institutionData?.institucion_api_google_map}
                 allowFullScreen
                 loading="lazy"
                 title="Ubicación UPEA"
@@ -94,7 +100,7 @@ const Footer = () => {
           <div className="flex flex-col space-y-6 relative z-10">
             {contactInfo.map((item, index) => (
               <div key={index} className="flex items-start gap-4">
-                <item.icon className="flex-shrink-0 h-6 w-6 text-gray-500 dark:text-gray-400" />
+                <item.icon className="flex-shrink-0 h-6 w-6 text-primary" />
                 <p className="text-sm sm:text-base">{item.text}</p>
               </div>
             ))}
@@ -112,28 +118,39 @@ const Footer = () => {
                   target="_blank"
                   className="bg-gray-300 dark:bg-gray-800 hover:bg-gray-400 dark:hover:bg-gray-700 p-2 rounded-full transition-colors duration-200"
                 >
-                  <social.icon className="h-6 w-6" />
+                  <social.icon className="h-6 w-6 text-primary" />
                 </Link>
               ))}
             </div>
 
-            <div className="flex flex-wrap justify-center gap-4 my-6">
-              {logoImages.map((logo, index) => (
-                <div
-                  key={index}
-                  className="bg-gray-300 dark:bg-gray-800 rounded-xl p-2 hover:bg-gray-400 dark:hover:bg-gray-700"
-                >
-                  <Link href={logo.urlSitio} target="_blank">
-                    <Image
-                      src={logo.src}
-                      alt={logo.alt}
-                      className="w-16 h-16 object-contain"
-                      width={64}
-                      height={64}
-                    />
-                  </Link>
-                </div>
-              ))}
+            <div className="text-center">
+              <h5 className="text-xl font-semibold mb-6">
+                Nuestros Herramientas
+              </h5>
+              <div className="flex flex-wrap justify-center gap-4 my-6">
+                {links?.map((data) => (
+                  <TooltipProvider key={`link-${data.ei_id}`}>
+                    <Tooltip>
+                      <TooltipTrigger className="h-12 duration-300">
+                        <a
+                          href={data.ei_link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          <img
+                            src={`${process.env.NEXT_PUBLIC_API_URL}/InstitucionUpea/LinksExternos/${data.ei_imagen}`}
+                            alt={`${data.ei_nombre}`}
+                            className="max-h-full max-w-full object-contain transition-transform duration-300 hover:scale-105 rounded-lg"
+                          />
+                        </a>
+                        <TooltipContent>
+                          <p>{data.ei_nombre}</p>
+                        </TooltipContent>
+                      </TooltipTrigger>
+                    </Tooltip>
+                  </TooltipProvider>
+                ))}
+              </div>
             </div>
           </div>
         </div>
@@ -141,9 +158,35 @@ const Footer = () => {
         <Separator className="my-8 bg-gray-800 dark:bg-gray-700" />
 
         <div className="text-center relative z-10">
+          <div className="flex flex-wrap justify-center gap-4 my-6">
+            {logoImages.map((logo, index) => (
+              <div
+                key={index}
+                className="bg-gray-300 dark:bg-gray-800 rounded-xl p-2 hover:bg-gray-400 dark:hover:bg-gray-700"
+              >
+                <TooltipProvider>
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <Link href={logo.urlSitio} target="_blank">
+                        <Image
+                          src={logo.src}
+                          alt={logo.alt}
+                          className="w-16 h-16 object-contain"
+                          width={64}
+                          height={64}
+                        />
+                      </Link>
+                    </TooltipTrigger>
+                    <TooltipContent>
+                      <p>{logo.alt}</p>
+                    </TooltipContent>
+                  </Tooltip>
+                </TooltipProvider>
+              </div>
+            ))}
+          </div>
           <p className="text-muted-foreground text-sm">
-            © Universidad Pública de El Alto {currentYear} - Todos los derechos
-            reservados.
+            © Universidad Pública de El Alto {currentYear} | U-TIC
           </p>
           <p className="text-muted-foreground text-sm">
             Desarrollado por:{" "}
@@ -152,7 +195,7 @@ const Footer = () => {
               className="text-primary"
               target="_blank"
             >
-              L-Canaviri & Luna
+              L-Canaviri
             </Link>{" "}
           </p>
         </div>

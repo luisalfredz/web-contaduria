@@ -6,6 +6,9 @@ import SectionText from "../SectionText";
 import DownloadButton from "../DownloadButton";
 import PdfPreviewer from "../PdfPreviewer";
 import { SectionProps } from "../../types/section.type";
+import { Eye } from "lucide-react";
+import CardCustom from "../CardCustom";
+import { CardContent, CardFooter, CardHeader } from "../ui/card";
 
 const sectionVariants = {
   hidden: { opacity: 0, x: -50 },
@@ -18,6 +21,8 @@ const sectionVariants = {
   },
 };
 
+const pathDocument = "/docs/plan-academico.pdf";
+
 const HorarioSection = ({ id, bgBackground = false }: SectionProps) => {
   return (
     <Section id={id} bgBackground={bgBackground}>
@@ -25,32 +30,49 @@ const HorarioSection = ({ id, bgBackground = false }: SectionProps) => {
         className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-0"
         initial="hidden"
         whileInView="visible"
-        viewport={{ margin: "-100px" }}
+        viewport={{ margin: "-100px", once: true }}
         variants={sectionVariants}
       >
         <motion.div
-          className="flex flex-col gap-5 justify-center bg-background opacity-85"
-          variants={sectionVariants}
-        >
-          <SectionTitle>Horario Academico</SectionTitle>
-          <SectionText>
-            El plan de estudio de la carrera ofrece una sólida formación en las
-            áreas fundamentales de la disciplina, así como opciones de
-            especialización. Los estudiantes cursarán materias obligatorias y
-            electivas que les permitirán adquirir conocimientos y habilidades
-            necesarios para su desarrollo profesional. El plan se actualiza
-            periódicamente para reflejar los avances en la materia y las
-            demandas del mercado laboral.
-          </SectionText>
-          <motion.div className="flex" whileHover={{ scale: 1.05 }}>
-            <DownloadButton href={"/img/informacion-academica/horario.pdf"} />
-          </motion.div>
-        </motion.div>
-        <motion.div
-          className="w-full md:w-[20rem] mx-auto"
+          className="flex flex-col gap-5 justify-center opacity-85"
           whileHover={{ scale: 1.02 }}
         >
-          <PdfPreviewer url={"/img/informacion-academica/horario.pdf"} />
+          <CardCustom>
+            <CardHeader>
+              <SectionTitle className="mb-0">Horario Academico</SectionTitle>
+            </CardHeader>
+            <CardContent>
+              <SectionText>
+                El plan de estudios está orientado a formar profesionales con
+                una base sólida en los pilares fundamentales de la carrera,
+                complementada con opciones de especialización que responden a
+                los intereses y proyecciones de cada estudiante. La malla
+                curricular incluye asignaturas obligatorias y electivas que
+                fortalecen tanto el conocimiento teórico como las competencias
+                prácticas. Además, se revisa y ajusta de manera continua para
+                adaptarse a los avances del sector y a las exigencias del
+                entorno laboral.
+              </SectionText>
+            </CardContent>
+            <CardFooter className="flex justify-center">
+              <DownloadButton href={pathDocument} />
+            </CardFooter>
+          </CardCustom>
+        </motion.div>
+        <motion.div
+          className="w-full md:w-[70%] mx-auto overflow-hidden transition-all duration-300 shadow-lg hover:shadow-xl group opacity-90 h-full flex flex-col"
+          whileHover={{ scale: 1.02 }}
+        >
+          <a
+            href={pathDocument}
+            className="relative w-full my-auto overflow-hidden"
+            target="_blank"
+          >
+            <PdfPreviewer url={pathDocument} />
+            <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity duration-300">
+              <Eye size={40} className="text-white" />
+            </div>
+          </a>
         </motion.div>
       </motion.div>
     </Section>

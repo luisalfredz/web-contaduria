@@ -1,10 +1,16 @@
-import { EyeIcon, FlagIcon, TargetIcon } from "lucide-react";
+"use client";
+import { EyeIcon, FlagIcon } from "lucide-react";
 import Section from "../Section";
-import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
-import { InstitutionSectionProps } from "../../types/section.type";
+import { CardContent, CardHeader } from "../ui/card";
+import { SectionProps } from "../../types/section.type";
 import { motion } from "motion/react";
 import SectionText from "../SectionText";
-import { Skeleton } from "../ui/skeleton";
+import { useInstitutionData } from "@/hooks/useInstitutionData";
+import LoadingSection from "../LoadingSections";
+import CardCustom from "../CardCustom";
+import Image from "next/image";
+import SectionTitle from "../SectionTitle";
+
 const containerVariants = {
   hidden: { opacity: 0 },
   visible: {
@@ -25,82 +31,88 @@ const cardVariants = {
     },
   },
 };
-const MisionVisionSection = ({
-  id,
-  bgBackground = false,
-  data,
-  loading,
-}: InstitutionSectionProps) => {
+const MisionVisionSection = ({ id, bgBackground = false }: SectionProps) => {
+  const { institutionData, loading } = useInstitutionData();
   if (loading) {
     return (
-      <Section id={id} bgBackground={bgBackground}>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-4">
-          {[...Array(3)].map((_, index) => (
-            <Skeleton
-              key={`skeleton-${index}`}
-              className="h-[25rem] rounded-xl"
-            />
-          ))}
-        </div>
-      </Section>
+      <LoadingSection
+        id={id}
+        bgBackground={bgBackground}
+        className="lg:grid-cols-2"
+      />
     );
   }
   return (
     <Section id={id} bgBackground={bgBackground}>
       <motion.div
-        className="grid grid-cols-1 lg:grid-cols-3 gap-5"
+        className="grid grid-cols-1 md:grid-cols-2 gap-5 gap-y-28"
         initial="hidden"
         whileInView="visible"
-        viewport={{ margin: "-100px" }}
+        viewport={{ margin: "-100px", once: true }}
         variants={containerVariants}
       >
         <motion.div
           variants={cardVariants}
-          whileHover={{ scale: 1.08 }}
-          className="lg:my-auto lg:h-3/4 order-2 lg:order-none"
+          whileHover={{ scale: 1.02 }}
+          className="my-auto"
         >
-          <Card className="h-full shadow-xl border-none opacity-90">
+          <CardCustom>
             <CardHeader>
-              <CardTitle className="text-blue-100 lg:text-foreground flex">
-                <EyeIcon className="w-6 h-6 mr-2" /> Visión
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <SectionText>{data?.institucion_vision}</SectionText>
-            </CardContent>
-          </Card>
-        </motion.div>
-
-        <motion.div variants={cardVariants} whileHover={{ scale: 1.08 }}>
-          <Card className="h-full shadow-xl bg-primary text-white lg:from-blue-950 lg:to-blue-900 opacity-90">
-            <CardHeader>
-              <CardTitle className="flex">
+              <SectionTitle className="flex justify-center items-center mb-0">
                 <FlagIcon className="w-6 h-6 mr-2" /> Misión
-              </CardTitle>
+              </SectionTitle>
             </CardHeader>
             <CardContent>
-              <SectionText className="text-gray-300 dark:text-gray-300">
-                {data?.institucion_mision}
+              <SectionText className="text-foreground dark:text-gray-300">
+                {institutionData?.institucion_mision}
               </SectionText>
             </CardContent>
-          </Card>
+          </CardCustom>
         </motion.div>
 
         <motion.div
           variants={cardVariants}
-          whileHover={{ scale: 1.08 }}
-          className="lg:my-auto lg:h-3/4 order-3 lg:order-none"
+          whileHover={{ y: -10 }}
+          className="hidden md:block my-auto"
         >
-          <Card className="h-full shadow-xl border-none opacity-90">
+          <Image
+            src="/imgs/img_2.jpg"
+            alt=""
+            width={800}
+            height={500}
+            className="w-100 lg:w-[80%] mx-auto rounded-lg"
+          />
+        </motion.div>
+
+        <motion.div
+          variants={cardVariants}
+          whileHover={{ y: -10 }}
+          className="hidden md:block my-auto"
+        >
+          <Image
+            src="/imgs/institucion.jpg"
+            width={800}
+            height={500}
+            alt=""
+            className="w-100 lg:w-[80%] mx-auto rounded-lg"
+          />
+        </motion.div>
+
+        <motion.div
+          variants={cardVariants}
+          whileHover={{ scale: 1.02 }}
+          className="my-auto"
+        >
+          <CardCustom>
             <CardHeader>
-              <CardTitle className="flex">
-                <TargetIcon className="w-6 h-6 mr-2" /> Objetivos
-              </CardTitle>
+              <SectionTitle className="flex items-center mb-0 justify-center">
+                <EyeIcon className="w-6 h-6 mr-2" /> Visión
+              </SectionTitle>
             </CardHeader>
             <CardContent>
-              <SectionText>{data?.institucion_objetivos}</SectionText>
+              <SectionText>{institutionData?.institucion_vision}</SectionText>
             </CardContent>
-          </Card>
+          </CardCustom>
         </motion.div>
       </motion.div>
     </Section>
