@@ -51,11 +51,9 @@ const JoinCommunitySection = ({ id, bgBackground }: SectionProps) => {
           className="grid grid-cols-1 md:grid-cols-3 gap-4"
         >
           <div className="my-auto">
-            <SectionTitle className="mb-6">
-              ¿Listo para futuro?
-            </SectionTitle>
+            <SectionTitle className="mb-6">¿Listo para futuro?</SectionTitle>
             <p className="text-lg text-gray-600 dark:text-gray-300 mb-6 text-center">
-              Únete a nuestra comunidad de futuros contadores 
+              Únete a nuestra comunidad de futuros contadores
             </p>
           </div>
           <motion.div

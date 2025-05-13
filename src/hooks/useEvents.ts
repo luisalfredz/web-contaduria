@@ -15,11 +15,7 @@ export const useEvents = () => {
         setLoading(true);
         const result = await institutionApi.getEvents();
         setEvents(result);
-        setPostgrado(
-          result.filter(
-            (data) => data.evento_tipo === "POSTGRADO",
-          ),
-        );
+        setPostgrado(result.filter((data) => data.evento_tipo === "POSTGRADO"));
         setInvestigacion(
           result.filter(
             (data) => data.evento_tipo === "INSTITUTO DE INVESTIGACION",

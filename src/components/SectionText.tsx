@@ -8,11 +8,13 @@ interface SectionTextProps {
 }
 
 const SectionText = ({ children, className }: SectionTextProps) => {
-  const [sanitizedContent, setSanitizedContent] = useState<string | React.ReactNode>(children);
-  
+  const [sanitizedContent, setSanitizedContent] = useState<
+    string | React.ReactNode
+  >(children);
+
   useEffect(() => {
     if (typeof window !== "undefined" && typeof children === "string") {
-      import('dompurify').then((DOMPurify) => {
+      import("dompurify").then((DOMPurify) => {
         const htmlSanitizado = DOMPurify.default.sanitize(children);
         setSanitizedContent(parse(htmlSanitizado));
       });
@@ -25,7 +27,7 @@ const SectionText = ({ children, className }: SectionTextProps) => {
       <div
         className={cn(
           "text-primary dark:text-gray-400 text-justify text-base/8",
-          className
+          className,
         )}
       >
         {children}
@@ -35,12 +37,7 @@ const SectionText = ({ children, className }: SectionTextProps) => {
 
   // For string content (initially shows unsanitized during SSR, then updates)
   return (
-    <div
-      className={cn(
-        "text-justify text-base/8 text-lg ",
-        className
-      )}
-    >
+    <div className={cn("text-justify text-base/8 text-lg ", className)}>
       {typeof sanitizedContent === "string" ? children : sanitizedContent}
     </div>
   );

@@ -11,9 +11,8 @@ export const useSeminars = () => {
     const fetchCourses = async () => {
       try {
         setLoading(true);
-        const result = await institutionApi.getCourses('SEMINARIOS');
+        const result = await institutionApi.getCourses("SEMINARIOS");
         setSeminars(result);
-
       } catch (error) {
         setError("Error al cargar los seminarios");
         console.error("Error fetching:", error);

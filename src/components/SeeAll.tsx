@@ -14,7 +14,7 @@ const SeeAll = ({ href, className }: SeeAllProps) => {
         className={cn(
           buttonVariants({ variant: "default" }),
           "mt-10 dark:text-secondary",
-          className
+          className,
         )}
       >
         Ver más

@@ -169,7 +169,11 @@ const PublicationCard = ({
               {cardData.title}
             </CardTitleCustom>
             <CardDescriptionCustom>
-              <CalendarIcon className="text-primary inline my-auto mr-2" width={17} height={17} />
+              <CalendarIcon
+                className="text-primary inline my-auto mr-2"
+                width={17}
+                height={17}
+              />
               {cardData.date}
             </CardDescriptionCustom>
           </CardHeader>

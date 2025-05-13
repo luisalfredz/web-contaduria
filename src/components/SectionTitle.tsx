@@ -23,7 +23,7 @@ const SectionTitle = ({ children, className }: TitleSectionProps) => {
       variants={headerVariants}
       className={cn(
         "font-fraunces text-center font-bold text-2xl md:text-3xl lg:text-4xl text-primary mb-16",
-        className
+        className,
       )}
     >
       {children}

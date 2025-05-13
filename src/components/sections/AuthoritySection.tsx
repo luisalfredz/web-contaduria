@@ -1,7 +1,7 @@
 "use client";
 import Section from "../Section";
 import SectionTitle from "../SectionTitle";
-import { CardHeader, } from "../ui/card";
+import { CardHeader } from "../ui/card";
 import { SectionProps } from "../../types/section.type";
 import { motion } from "motion/react";
 import { useInstitutionData } from "@/hooks/useInstitutionData";

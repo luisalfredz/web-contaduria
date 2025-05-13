@@ -10,7 +10,6 @@ import Section from "../Section";
 import CardCustom from "../CardCustom";
 import SectionTitle from "../SectionTitle";
 
-
 const containerVariants = {
   hidden: { opacity: 0, scale: 0.8 },
   visible: {

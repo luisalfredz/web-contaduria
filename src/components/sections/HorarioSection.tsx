@@ -21,7 +21,7 @@ const sectionVariants = {
   },
 };
 
-const pathDocument = "/docs/plan-academico.pdf"
+const pathDocument = "/docs/plan-academico.pdf";
 
 const HorarioSection = ({ id, bgBackground = false }: SectionProps) => {
   return (
@@ -43,7 +43,15 @@ const HorarioSection = ({ id, bgBackground = false }: SectionProps) => {
             </CardHeader>
             <CardContent>
               <SectionText>
-                El plan de estudios está orientado a formar profesionales con una base sólida en los pilares fundamentales de la carrera, complementada con opciones de especialización que responden a los intereses y proyecciones de cada estudiante. La malla curricular incluye asignaturas obligatorias y electivas que fortalecen tanto el conocimiento teórico como las competencias prácticas. Además, se revisa y ajusta de manera continua para adaptarse a los avances del sector y a las exigencias del entorno laboral.
+                El plan de estudios está orientado a formar profesionales con
+                una base sólida en los pilares fundamentales de la carrera,
+                complementada con opciones de especialización que responden a
+                los intereses y proyecciones de cada estudiante. La malla
+                curricular incluye asignaturas obligatorias y electivas que
+                fortalecen tanto el conocimiento teórico como las competencias
+                prácticas. Además, se revisa y ajusta de manera continua para
+                adaptarse a los avances del sector y a las exigencias del
+                entorno laboral.
               </SectionText>
             </CardContent>
             <CardFooter className="flex justify-center">
@@ -55,7 +63,11 @@ const HorarioSection = ({ id, bgBackground = false }: SectionProps) => {
           className="w-full md:w-[70%] mx-auto overflow-hidden transition-all duration-300 shadow-lg hover:shadow-xl group opacity-90 h-full flex flex-col"
           whileHover={{ scale: 1.02 }}
         >
-          <a href={pathDocument} className="relative w-full my-auto overflow-hidden" target="_blank">
+          <a
+            href={pathDocument}
+            className="relative w-full my-auto overflow-hidden"
+            target="_blank"
+          >
             <PdfPreviewer url={pathDocument} />
             <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity duration-300">
               <Eye size={40} className="text-white" />

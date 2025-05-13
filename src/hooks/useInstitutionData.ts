@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 
 export const useInstitutionData = () => {
   const [institutionData, setInstitutionData] = useState<Institution | null>(
-    null
+    null,
   );
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState<boolean>(false);

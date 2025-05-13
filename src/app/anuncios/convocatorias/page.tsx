@@ -6,11 +6,9 @@ import { useCalls } from "@/hooks/useCalls";
 import { motion } from "framer-motion";
 import { useRef } from "react";
 
-
 const Convocatorias = () => {
   const { calls } = useCalls();
   const sectionRef = useRef(null);
-
 
   return (
     <>
@@ -26,10 +24,7 @@ const Convocatorias = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 mt-8 gap-6">
           {calls &&
             calls.map((data, _index) => (
-              <PublicationCard
-                key={`evento-${_index}`}
-                call={data}
-              />
+              <PublicationCard key={`evento-${_index}`} call={data} />
             ))}
         </div>
       </Section>

@@ -43,7 +43,8 @@ async function fetchApi<T>(endpoint: string): Promise<T> {
       throw error;
     }
     throw new Error(
-      `Failed to fetch data: ${error instanceof Error ? error.message : "Unknown error"
+      `Failed to fetch data: ${
+        error instanceof Error ? error.message : "Unknown error"
       }`,
     );
   }
@@ -61,7 +62,8 @@ export const institutionApi = {
 
   getVideos: () => fetchApi<Video[]>(`VideosAll/${INSTITUTION_ID}`),
 
-  getCourses: (tipo: string) => fetchApi<Course[]>(`cursosPorTipo/${CARRERA_ID}/${tipo}`),
+  getCourses: (tipo: string) =>
+    fetchApi<Course[]>(`cursosPorTipo/${CARRERA_ID}/${tipo}`),
 
   getEvents: () => fetchApi<Event[]>(`eventoAll/${INSTITUTION_ID}`),
 

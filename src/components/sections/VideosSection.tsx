@@ -16,7 +16,13 @@ const VideosSection = ({ id, bgBackground = false }: SectionProps) => {
   const itemCount = itemsToShow.length;
 
   if (loading) {
-    return <LoadingSection id={id} bgBackground={bgBackground} className="lg:grid-cols-3"/>;
+    return (
+      <LoadingSection
+        id={id}
+        bgBackground={bgBackground}
+        className="lg:grid-cols-3"
+      />
+    );
   }
 
   return (

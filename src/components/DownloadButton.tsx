@@ -24,7 +24,7 @@ const DownloadButton = ({
       className={cn(
         className,
         buttonVariants({ variant: "default" }),
-        "font-bold dark:text-secondary"
+        "font-bold dark:text-secondary",
       )}
       disabled={loading}
     >

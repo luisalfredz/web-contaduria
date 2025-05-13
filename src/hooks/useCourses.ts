@@ -12,10 +12,8 @@ export const useCourses = () => {
     const fetchCourses = async () => {
       try {
         setLoading(true);
-        const result = await institutionApi.getCourses('CURSOS');
-        setCourses(result
-        );
-
+        const result = await institutionApi.getCourses("CURSOS");
+        setCourses(result);
       } catch (error) {
         setError("Error al cargar los cursos.");
         console.error("Error fetching:", error);

@@ -6,9 +6,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { FaYoutube } from "react-icons/fa";
 import { RiFacebookFill } from "react-icons/ri";
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "../ui/tooltip";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "../ui/tooltip";
 import { useExternalLinks } from "@/hooks/useExternalLinks";
-
 
 const logoImages = [
   {
@@ -74,7 +78,6 @@ const Footer = () => {
     },
   ];
 
-
   return (
     <footer className="relative w-full bg-gray-200 dark:bg-card opacity-90">
       <div className="container relative mx-auto px-4 py-12 z-10">
@@ -121,7 +124,9 @@ const Footer = () => {
             </div>
 
             <div className="text-center">
-              <h5 className="text-xl font-semibold mb-6">Nuestros Herramientas</h5>
+              <h5 className="text-xl font-semibold mb-6">
+                Nuestros Herramientas
+              </h5>
               <div className="flex flex-wrap justify-center gap-4 my-6">
                 {links?.map((data) => (
                   <TooltipProvider key={`link-${data.ei_id}`}>
@@ -154,7 +159,6 @@ const Footer = () => {
 
         <div className="text-center relative z-10">
           <div className="flex flex-wrap justify-center gap-4 my-6">
-
             {logoImages.map((logo, index) => (
               <div
                 key={index}

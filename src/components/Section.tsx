@@ -16,13 +16,7 @@ const Section = ({
   noContainer = false,
 }: SectionProps) => {
   return (
-    <section
-      id={id}
-      ref={ref}
-      className={`py-[7rem] ${
-        bgBackground && " "
-      }`}
-    >
+    <section id={id} ref={ref} className={`py-[7rem] ${bgBackground && " "}`}>
       {!noContainer ? (
         <div className="container mx-auto">{children}</div>
       ) : (

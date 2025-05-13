@@ -39,7 +39,7 @@ const ScrollToTop = () => {
           className="fixed bottom-4 right-4 z-50 rounded-lg shadow-lg bg-primary text-secondary dark:text-secondary hover:bg-secondary hover:text-primary dark:hover:text-primary transition-all duration-300"
           aria-label="Scroll to top"
         >
-          <ArrowUp size={24} strokeWidth={3}/>
+          <ArrowUp size={24} strokeWidth={3} />
         </Toggle>
       )}
     </>

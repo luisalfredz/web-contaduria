@@ -23,12 +23,11 @@ const urlImg = "/imgs/portadas";
 
 const Banner = ({ title, id }: BannerProps) => {
   const { links } = useExternalLinks();
-  const {institutionData} = useInstitutionData();
+  const { institutionData } = useInstitutionData();
   const ref = useRef(null);
   const pathname = usePathname();
   const titleWords = title.split(" ");
-  const isAcredited = process.env.NEXT_PUBLIC_ACREDITACION === 'true'
-
+  const isAcredited = process.env.NEXT_PUBLIC_ACREDITACION === "true";
 
   return (
     <header className="relative pt-[5rem]" id={id}>
@@ -56,8 +55,7 @@ const Banner = ({ title, id }: BannerProps) => {
                 <div className="inset-0 mx-auto flex h-full flex-col items-center justify-between bg-black/55 px-[1rem] pt-10 md:pt-20 lg:flex-row lg:px-[2rem] lg:pt-0 2xl:px-[9rem]">
                   <div className="container my-auto">
                     <div className="lg:max-w-[60%]">
-
-                      {isAcredited &&
+                      {isAcredited && (
                         <div className="mb-8 flex items-center justify-center lg:justify-start">
                           <Image
                             src="/imgs/ceubLogo.webp"
@@ -70,7 +68,7 @@ const Banner = ({ title, id }: BannerProps) => {
                             CARRERA ACREDITADA
                           </span>
                         </div>
-                      }
+                      )}
 
                       <div className="mb-4 flex justify-center text-center font-fraunces text-3xl font-bold text-white animate-pulse delay-1000 sm:text-4xl md:text-6xl lg:justify-start lg:text-left 2xl:text-7xl">
                         {titleWords.map((word, index) => (

@@ -49,15 +49,16 @@ const GazetteCard = ({ data }: GazetteCardProps) => {
           <div className="flex">
             <Badge className="dark:text-secondary">{data.gaceta_tipo}</Badge>
           </div>
-          <CardTitleCustom>
-            {data.gaceta_titulo}
-          </CardTitleCustom>
+          <CardTitleCustom>{data.gaceta_titulo}</CardTitleCustom>
 
           <CardDescriptionCustom>
-            <CalendarIcon className="text-primary inline mr-1" width={17} height={17} />
+            <CalendarIcon
+              className="text-primary inline mr-1"
+              width={17}
+              height={17}
+            />
             {formatDate(data.gaceta_fecha)}
           </CardDescriptionCustom>
-
         </CardHeader>
       </CardCustom>
     </motion.div>
