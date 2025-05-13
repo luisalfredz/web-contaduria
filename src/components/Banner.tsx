@@ -19,8 +19,6 @@ interface BannerProps {
   id: string;
 }
 
-const urlImg = "/imgs/portadas";
-
 const Banner = ({ title, id }: BannerProps) => {
   const { links } = useExternalLinks();
   const { institutionData } = useInstitutionData();
@@ -49,7 +47,7 @@ const Banner = ({ title, id }: BannerProps) => {
                 ref={ref}
                 className="h-[calc(100vh-5rem)] bg-cover bg-center"
                 style={{
-                  backgroundImage: `url(${urlImg}/${data.portada_imagen})`,
+                  backgroundImage: `url(${process.env.NEXT_PUBLIC_API_URL}/InstitucionUpea/Portada/${data.portada_imagen})`,
                 }}
               >
                 <div className="inset-0 mx-auto flex h-full flex-col items-center justify-between bg-black/55 px-[1rem] pt-10 md:pt-20 lg:flex-row lg:px-[2rem] lg:pt-0 2xl:px-[9rem]">
