@@ -4,13 +4,33 @@ import { useInstitutionData } from "@/hooks/useInstitutionData";
 import { MapPin, Phone, Smartphone, Mail } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { FaTiktok, FaYoutube } from "react-icons/fa";
-import { RiInstagramFill } from "react-icons/ri";
+import { FaYoutube } from "react-icons/fa";
 import { RiFacebookFill } from "react-icons/ri";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "../ui/tooltip";
+import { useExternalLinks } from "@/hooks/useExternalLinks";
 
+
+const logoImages = [
+  {
+    src: "/img/logos/upea.webp",
+    alt: "Universidad Pública de El Alto",
+    urlSitio: "https://www.upea.edu.bo/",
+  },
+  {
+    src: "/img/logos/logo.webp",
+    alt: "Contaduria Pública",
+    urlSitio: "/",
+  },
+  {
+    src: "/img/logos/utic.webp",
+    alt: "UTIC",
+    urlSitio: "https://utic.upea.bo",
+  },
+];
 const Footer = () => {
   const { institutionData } = useInstitutionData();
   const currentYear = new Date().getFullYear();
+  const { links } = useExternalLinks();
 
   const socialLinks = [
     {
@@ -54,23 +74,6 @@ const Footer = () => {
     },
   ];
 
-  const logoImages = [
-    {
-      src: "/img/logos/upea.webp",
-      alt: "Universidad Pública de El Alto",
-      urlSitio: "https://www.upea.bo/",
-    },
-    {
-      src: "/img/logos/logo.webp",
-      alt: "Ingeniería de Sistemas",
-      urlSitio: "/",
-    },
-    {
-      src: "/img/logos/utic.webp",
-      alt: "UTIC",
-      urlSitio: "https://utic.upea.bo",
-    },
-  ];
 
   return (
     <footer className="relative w-full bg-gray-200 dark:bg-card opacity-90">
@@ -117,23 +120,32 @@ const Footer = () => {
               ))}
             </div>
 
-            <div className="flex flex-wrap justify-center gap-4 my-6">
-              {logoImages.map((logo, index) => (
-                <div
-                  key={index}
-                  className="bg-gray-300 dark:bg-gray-800 rounded-xl p-2 hover:bg-gray-400 dark:hover:bg-gray-700"
-                >
-                  <Link href={logo.urlSitio} target="_blank">
-                    <Image
-                      src={logo.src}
-                      alt={logo.alt}
-                      className="w-16 h-16 object-contain"
-                      width={64}
-                      height={64}
-                    />
-                  </Link>
-                </div>
-              ))}
+            <div className="text-center">
+              <h5 className="text-xl font-semibold mb-6">Nuestros Herramientas</h5>
+              <div className="flex flex-wrap justify-center gap-4 my-6">
+                {links?.map((data) => (
+                  <TooltipProvider key={`link-${data.ei_id}`}>
+                    <Tooltip>
+                      <TooltipTrigger className="h-12 duration-300">
+                        <a
+                          href={data.ei_link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          <img
+                            src={`${process.env.NEXT_PUBLIC_API_URL}/InstitucionUpea/LinksExternos/${data.ei_imagen}`}
+                            alt={`${data.ei_nombre}`}
+                            className="max-h-full max-w-full object-contain transition-transform duration-300 hover:scale-105 rounded-lg"
+                          />
+                        </a>
+                        <TooltipContent>
+                          <p>{data.ei_nombre}</p>
+                        </TooltipContent>
+                      </TooltipTrigger>
+                    </Tooltip>
+                  </TooltipProvider>
+                ))}
+              </div>
             </div>
           </div>
         </div>
@@ -141,6 +153,34 @@ const Footer = () => {
         <Separator className="my-8 bg-gray-800 dark:bg-gray-700" />
 
         <div className="text-center relative z-10">
+          <div className="flex flex-wrap justify-center gap-4 my-6">
+
+            {logoImages.map((logo, index) => (
+              <div
+                key={index}
+                className="bg-gray-300 dark:bg-gray-800 rounded-xl p-2 hover:bg-gray-400 dark:hover:bg-gray-700"
+              >
+                <TooltipProvider>
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <Link href={logo.urlSitio} target="_blank">
+                        <Image
+                          src={logo.src}
+                          alt={logo.alt}
+                          className="w-16 h-16 object-contain"
+                          width={64}
+                          height={64}
+                        />
+                      </Link>
+                    </TooltipTrigger>
+                    <TooltipContent>
+                      <p>{logo.alt}</p>
+                    </TooltipContent>
+                  </Tooltip>
+                </TooltipProvider>
+              </div>
+            ))}
+          </div>
           <p className="text-muted-foreground text-sm">
             © Universidad Pública de El Alto {currentYear} | U-TIC
           </p>
