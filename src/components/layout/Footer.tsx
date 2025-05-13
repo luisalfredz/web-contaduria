@@ -125,7 +125,7 @@ const Footer = () => {
 
             <div className="text-center">
               <h5 className="text-xl font-semibold mb-6">
-                Nuestros Herramientas
+                Nuestros recursos
               </h5>
               <div className="flex flex-wrap justify-center gap-4 my-6">
                 {links?.map((data) => (
