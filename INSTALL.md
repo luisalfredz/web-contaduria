@@ -13,10 +13,10 @@
 
 ```bash
 # Clonación del proyecto
-git clone https://gitlab.com/utic2025/portal-ingenieria-sistemas.git
+git clone https://gitlab.com/utic2025/web-contaduria.git
 
 # Ingresamos dentro de la carpeta del proyecto
-cd portal-ingenieria-sistemas
+cd web-contaduria
 ```
 
 ### Instalación de dependencias
@@ -28,12 +28,15 @@ npm install
 
 ### Archivos de configuración.
 
-Copiar el `.env.sample` y modificar los valores que sean necesarios (para más detalles revisa la sección **Variables
+Copiar el `.env.example` y modificar los valores que sean necesarios (para más detalles revisa la sección **Variables
 de entorno**).
 
 ```bash
 # copia el archivo (Linux)
-cp .env.sample .env 
+cp .env.example .env 
+
+# o en WINDOWS
+copy .env.example .env 
 ```
 
 ### Despliegue de la aplicación
@@ -52,7 +55,7 @@ npm run start
 
 | Variable                     | Valor por defecto                      | Descripción                                           |
 | ---------------------------- | -------------------------------------- | ----------------------------------------------------- |
-| `NEXT_PUBLIC_APP_NAME`       | `Ingenieria de sistemas`               | Nombre de la aplicación.                             |
+| `NEXT_PUBLIC_APP_NAME`       | `Contaduria Pública`                   | Nombre de la aplicación.                             |
 | `NEXT_PUBLIC_API_URL`        | `https://serviciopagina.upea.bo`       | URL base del backend para las solicitudes a la API.  |
 | `NEXT_PUBLIC_INSTITUCION_ID` | `7`                                    | ID de la institución asociada a la aplicación.       |
 | `NEXT_PUBLIC_CARRERA_ID`     | `1`                                    | ID de la carrera asociada dentro de la institución.  |

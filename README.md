@@ -1,4 +1,4 @@
-# Sitio web de la Carrera de: INGENIERIA DE SISTEMAS
+# Sitio web de la Carrera de: CONTADURIA PÚBLICA
 
 ## 🛠️ Tecnologías Utilizadas
 
