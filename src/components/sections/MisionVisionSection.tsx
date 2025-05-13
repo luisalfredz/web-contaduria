@@ -1,7 +1,7 @@
 "use client";
 import { EyeIcon, FlagIcon } from "lucide-react";
 import Section from "../Section";
-import { CardContent, CardHeader, CardTitle } from "../ui/card";
+import { CardContent, CardHeader } from "../ui/card";
 import { SectionProps } from "../../types/section.type";
 import { motion } from "motion/react";
 import SectionText from "../SectionText";

@@ -1,6 +1,6 @@
 "use client";
 import { Gazette } from "@/types/gazette";
-import { CardDescription, CardHeader, CardTitle } from "./ui/card";
+import { CardHeader } from "./ui/card";
 import { CalendarIcon, Eye } from "lucide-react";
 import PdfPreviewer from "./PdfPreviewer";
 import { formatDate } from "@/util/formatDate";

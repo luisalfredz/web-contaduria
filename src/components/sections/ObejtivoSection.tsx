@@ -1,6 +1,6 @@
 "use client";
 import { TargetIcon } from "lucide-react";
-import { CardContent, CardHeader, CardTitle } from "../ui/card";
+import { CardContent, CardHeader } from "../ui/card";
 import { motion } from "motion/react";
 import SectionText from "../SectionText";
 import { useInstitutionData } from "@/hooks/useInstitutionData";

@@ -1,5 +1,5 @@
 import { Video } from "@/types/videos";
-import { CardDescription, CardHeader, CardTitle } from "./ui/card";
+import { CardHeader } from "./ui/card";
 import parse from "html-react-parser";
 import { motion } from "motion/react";
 import CardCustom from "./CardCustom";

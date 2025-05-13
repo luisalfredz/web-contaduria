@@ -1,6 +1,6 @@
 "use client";
 import { useRef, useState } from "react";
-import { CardDescription, CardHeader, CardTitle } from "./ui/card";
+import { CardHeader } from "./ui/card";
 import { CalendarIcon, Eye } from "lucide-react";
 import { Course } from "@/types/courses";
 import { Event } from "@/types/event";
@@ -169,7 +169,7 @@ const PublicationCard = ({
               {cardData.title}
             </CardTitleCustom>
             <CardDescriptionCustom>
-              <CalendarIcon className="text-primary inline my-auto mr-2" width={17} height={17}/>
+              <CalendarIcon className="text-primary inline my-auto mr-2" width={17} height={17} />
               {cardData.date}
             </CardDescriptionCustom>
           </CardHeader>
