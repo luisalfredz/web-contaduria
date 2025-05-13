@@ -1,6 +1,6 @@
 "use client";
 import { Publication } from "@/types/publication";
-import { institutionApi } from "@/util/api";
+import { institutionApi } from "@/utils/api";
 import { useState, useEffect } from "react";
 
 export const usePublication = () => {

@@ -3,7 +3,7 @@ import { Gazette } from "@/types/gazette";
 import { CardHeader } from "./ui/card";
 import { CalendarIcon, Eye } from "lucide-react";
 import PdfPreviewer from "./PdfPreviewer";
-import { formatDate } from "@/util/formatDate";
+import { formatDate } from "@/utils/formatDate";
 import { motion } from "motion/react";
 import CardCustom from "./CardCustom";
 import { Badge } from "./ui/badge";

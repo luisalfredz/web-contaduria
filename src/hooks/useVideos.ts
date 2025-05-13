@@ -1,5 +1,5 @@
 import { Video } from "@/types/videos";
-import { institutionApi } from "@/util/api";
+import { institutionApi } from "@/utils/api";
 import { useState, useEffect } from "react";
 
 export const useVideos = () => {
