@@ -78,10 +78,10 @@ const menuItems: MenuItem[] = [
         title: "Malla Curricular",
         url: "#malla-curricular",
       },
-      {
-        title: "Horario",
-        url: "#horario",
-      },
+      // {
+      //   title: "Horario",
+      //   url: "#horario",
+      // },
       {
         title: "Gaceta",
         url: "#gaceta",

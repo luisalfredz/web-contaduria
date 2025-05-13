@@ -1,7 +1,6 @@
 import Banner from "@/components/Banner";
 import OffertsSection from "@/components/sections/OffertsSection";
 import StudyPlanSection from "@/components/sections/StudyPlanSection";
-import HorarioSection from "@/components/sections/HorarioSection";
 import MisionVisionSection from "@/components/sections/MisionVisionSection";
 import AuthoritySection from "@/components/sections/AuthoritySection";
 import GacetaSection from "@/components/sections/GazetteSection";
@@ -29,7 +28,7 @@ const Home = () => {
 
       <StudyPlanSection id="malla-curricular" bgBackground />
 
-      <HorarioSection id="horario" />
+      {/* <HorarioSection id="horario" /> */}
 
       <GacetaSection id="gaceta" bgBackground />
 
