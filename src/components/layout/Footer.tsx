@@ -16,17 +16,17 @@ import { useExternalLinks } from "@/hooks/useExternalLinks";
 
 const logoImages = [
   {
-    src: "/img/logos/upea.webp",
+    src: "/imgs/logos/upea.webp",
     alt: "Universidad Pública de El Alto",
     urlSitio: "https://www.upea.edu.bo/",
   },
   {
-    src: "/img/logos/logo.webp",
+    src: "/imgs/logos/logo.webp",
     alt: "Contaduria Pública",
     urlSitio: "/",
   },
   {
-    src: "/img/logos/utic.webp",
+    src: "/imgs/logos/utic.webp",
     alt: "UTIC",
     urlSitio: "https://utic.upea.bo",
   },

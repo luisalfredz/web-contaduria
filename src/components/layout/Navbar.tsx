@@ -281,7 +281,7 @@ const Navbar: React.FC = () => {
         {/* Logo section */}
         <div className="flex items-center">
           <Image
-            src="/img/logos/logo.webp"
+            src="/imgs/logos/logo.webp"
             alt="Logo"
             className="mr-2 w-12 lg:w-[4rem] 2xl:w-16 rounded-xl"
             width={100}
