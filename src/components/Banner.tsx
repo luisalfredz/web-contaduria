@@ -2,7 +2,6 @@
 import { useRef } from "react";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { institutionData } from "@/mocks/institucion";
 import { Carousel, CarouselContent, CarouselItem } from "./ui/carousel";
 import Autoplay from "embla-carousel-autoplay";
 import Fade from "embla-carousel-fade";
@@ -13,6 +12,7 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "./ui/tooltip";
+import { useInstitutionData } from "@/hooks/useInstitutionData";
 
 interface BannerProps {
   title: string;
@@ -23,10 +23,12 @@ const urlImg = "/imgs/portadas";
 
 const Banner = ({ title, id }: BannerProps) => {
   const { links } = useExternalLinks();
+  const {institutionData} = useInstitutionData();
   const ref = useRef(null);
   const pathname = usePathname();
   const titleWords = title.split(" ");
   const isAcredited = process.env.NEXT_PUBLIC_ACREDITACION === 'true'
+
 
   return (
     <header className="relative pt-[5rem]" id={id}>
@@ -42,7 +44,7 @@ const Banner = ({ title, id }: BannerProps) => {
         }}
       >
         <CarouselContent>
-          {institutionData.portada?.map((data) => (
+          {institutionData?.portada?.map((data) => (
             <CarouselItem key={`external-links-${data.portada_id}`}>
               <div
                 ref={ref}
