@@ -14,6 +14,7 @@ import { motion, useInView } from "framer-motion";
 import CardCustom from "./CardCustom";
 import CardTitleCustom from "./CardTitleCustom";
 import CardDescriptionCustom from "./CardDescriptionCustom";
+import Image from "next/image";
 
 const itemAnimation = {
   hidden: {
@@ -142,7 +143,7 @@ const PublicationCard = ({
             rel="noopener noreferrer"
           >
             <div className="relative h-[25rem] overflow-hidden">
-              <img
+              <Image
                 src={cardData.imagePath}
                 alt={cardData.title}
                 width={500}

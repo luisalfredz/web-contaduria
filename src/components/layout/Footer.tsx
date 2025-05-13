@@ -125,7 +125,7 @@ const Footer = () => {
 
             <div className="text-center">
               <h5 className="text-xl font-semibold mb-6">
-                Nuestros Herramientas
+                Nuestros recursos
               </h5>
               <div className="flex flex-wrap justify-center gap-4 my-6">
                 {links?.map((data) => (
@@ -137,9 +137,11 @@ const Footer = () => {
                           target="_blank"
                           rel="noopener noreferrer"
                         >
-                          <img
+                          <Image
                             src={`${process.env.NEXT_PUBLIC_API_URL}/InstitucionUpea/LinksExternos/${data.ei_imagen}`}
                             alt={`${data.ei_nombre}`}
+                            width={200}
+                            height={100}
                             className="max-h-full max-w-full object-contain transition-transform duration-300 hover:scale-105 rounded-lg"
                           />
                         </a>

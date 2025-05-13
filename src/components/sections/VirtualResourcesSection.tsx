@@ -16,6 +16,7 @@ import { ArrowRightIcon } from "lucide-react";
 import { useExternalLinks } from "@/hooks/useExternalLinks";
 import Autoplay from "embla-carousel-autoplay";
 import { SectionProps } from "../../types/section.type";
+import Image from "next/image";
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -97,9 +98,11 @@ const VirtualResourcesSection = ({
                     </CardHeader>
                     <CardContent className="px-0">
                       <div className="relative overflow-hidden rounded-md h-48 flex">
-                        <img
+                        <Image
                           src={`${process.env.NEXT_PUBLIC_API_URL}/InstitucionUpea/LinksExternos/${data.ei_imagen}`}
                           alt={`Logo de ${data.ei_tipo}`}
+                          height={400}
+                          width={500}
                           className="object-contain transition-transform duration-300 hover:scale-105 m-auto"
                         />
                       </div>
