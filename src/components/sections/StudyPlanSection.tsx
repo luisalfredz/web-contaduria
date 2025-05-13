@@ -9,6 +9,8 @@ import { SectionProps } from "../../types/section.type";
 import { Eye } from "lucide-react";
 import CardCustom from "../CardCustom";
 import { CardContent, CardFooter, CardHeader } from "../ui/card";
+import { useInstitutionData } from "@/hooks/useInstitutionData";
+import LoadingSection from "../LoadingSections";
 
 const sectionVariants = {
   hidden: { opacity: 0, x: -50 },
@@ -21,9 +23,18 @@ const sectionVariants = {
   },
 };
 
-const pathDocument = "/docs/plan-academico.pdf"
-
 const StudyPlanSection = ({ id, bgBackground = false }: SectionProps) => {
+  const { institutionData, loading } = useInstitutionData()
+
+  if (loading) {
+    return <LoadingSection id={'id'} bgBackground={bgBackground} />
+  }
+
+  const pathDocument = institutionData?.institucion_organigrama
+    ?
+    `${process.env.NEXT_PUBLIC_API_URL}/InstitucionUpea/${institutionData.institucion_organigrama}`
+    : '/docs/plan-academico.pdf'
+
   return (
     <Section id={id} bgBackground={bgBackground}>
       <motion.div
@@ -37,8 +48,8 @@ const StudyPlanSection = ({ id, bgBackground = false }: SectionProps) => {
           className="w-full md:w-[70%] mx-auto order-3 md:order-none overflow-hidden transition-all duration-300 shadow-lg hover:shadow-xl group opacity-90 h-full flex flex-col"
           whileHover={{ scale: 1.02 }}
         >
-          <a href={pathDocument} target="_blank" className="relative w-full my-auto overflow-hidden">
-            <PdfPreviewer url={pathDocument} />
+          <a href={institutionData?.institucion_organigrama} target="_blank" className="relative w-full my-auto overflow-hidden">
+            {<PdfPreviewer url={pathDocument} />}
             <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity duration-300">
               <Eye size={40} className="text-white" />
             </div>
@@ -58,9 +69,12 @@ const StudyPlanSection = ({ id, bgBackground = false }: SectionProps) => {
               </SectionText>
             </CardContent>
             <CardFooter className="flex justify-center">
-              <DownloadButton
-                href={pathDocument}
-              />
+              {
+                pathDocument &&
+                <DownloadButton
+                  href={pathDocument}
+                />
+              }
             </CardFooter>
           </CardCustom>
         </motion.div>

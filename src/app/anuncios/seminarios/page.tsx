@@ -2,12 +2,12 @@
 import PublicationCard from "@/components/PublicationCard";
 import Section from "@/components/Section";
 import SectionTitle from "@/components/SectionTitle";
-import { useCourses } from "@/hooks/useCourses";
+import { useSeminars } from "@/hooks/useSeminars";
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 
 const Seminarios = () => {
-  const { seminars } = useCourses();
+  const { seminars } = useSeminars();
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, amount: 0.3 });
 
