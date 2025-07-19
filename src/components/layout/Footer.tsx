@@ -124,9 +124,7 @@ const Footer = () => {
             </div>
 
             <div className="text-center">
-              <h5 className="text-xl font-semibold mb-6">
-                Nuestros recursos
-              </h5>
+              <h5 className="text-xl font-semibold mb-6">Nuestros recursos</h5>
               <div className="flex flex-wrap justify-center gap-4 my-6">
                 {links?.map((data) => (
                   <TooltipProvider key={`link-${data.ei_id}`}>

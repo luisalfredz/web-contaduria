@@ -138,7 +138,7 @@ const Navbar: React.FC = () => {
   // Función para manejar el desplazamiento suave
   const handleSmoothScroll = (
     e: React.MouseEvent<HTMLAnchorElement>,
-    targetId: string
+    targetId: string,
   ): void => {
     e.preventDefault();
 
@@ -190,7 +190,7 @@ const Navbar: React.FC = () => {
       if (!isHomePage) return;
 
       const sections = menuItems.flatMap((item) =>
-        item.subMenu ? [item, ...item.subMenu] : [item]
+        item.subMenu ? [item, ...item.subMenu] : [item],
       );
 
       // Encuentra la sección que está actualmente en la vista
@@ -305,7 +305,7 @@ const Navbar: React.FC = () => {
                     onClick={(e) => handleSmoothScroll(e, data.url)}
                     className={cn(
                       "mx-3 py-1.5 rounded-none text-sm bg-background uppercase 2xl:text-[18px] border-b-4 border-b-transparent hover:text-primary hover:dark:text-primary hover:border-b-primary",
-                      activeSection === data.url && activeClasses
+                      activeSection === data.url && activeClasses,
                     )}
                   >
                     {data.title}
@@ -318,11 +318,11 @@ const Navbar: React.FC = () => {
                         (activeSection === data.url ||
                           (data.subMenu &&
                             data.subMenu.some(
-                              (sub) => activeSection === sub.url
+                              (sub) => activeSection === sub.url,
                             ))) &&
                           activeClasses,
                         "[&[data-state=open]]:bg-background [&[data-state=open]]:dark:bg-background",
-                        "[&[data-state=open]]:hover:bg-background[&[data-state=open]]:hover:dark:bg-brackground"
+                        "[&[data-state=open]]:hover:bg-background[&[data-state=open]]:hover:dark:bg-brackground",
                       )}
                     >
                       {data.title} <ChevronDown size={20} />
@@ -335,7 +335,7 @@ const Navbar: React.FC = () => {
                             className={cn(
                               `2xl:text-lg `,
                               activeSection === subData.url && activeClasses,
-                              "border-b-0"
+                              "border-b-0",
                             )}
                           >
                             <a
@@ -351,7 +351,7 @@ const Navbar: React.FC = () => {
                         ))}
                     </MenubarContent>
                   </MenubarMenu>
-                )
+                ),
               )}
             </div>
           </Menubar>
@@ -403,7 +403,7 @@ const Navbar: React.FC = () => {
                         </div>
                         <Separator />
                       </React.Fragment>
-                    )
+                    ),
                   )}
                 </div>
               </DrawerHeader>
