@@ -47,16 +47,18 @@ const StudyPlanSection = ({ id, bgBackground = false }: SectionProps) => {
           className="w-full md:w-[70%] mx-auto order-3 md:order-none overflow-hidden transition-all duration-300 shadow-lg hover:shadow-xl group opacity-90 h-full flex flex-col"
           whileHover={{ scale: 1.02 }}
         >
-          <a
-            href={institutionData?.institucion_organigrama}
-            target="_blank"
-            className="relative w-full my-auto overflow-hidden"
-          >
-            {<PdfPreviewer url={pathDocument} />}
-            <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity duration-300">
-              <Eye size={40} className="text-white" />
-            </div>
-          </a>
+          {pathDocument && (
+            <a
+              href={pathDocument}
+              target="_blank"
+              className="relative w-full my-auto overflow-hidden"
+            >
+              {<PdfPreviewer url={pathDocument} />}
+              <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity duration-300">
+                <Eye size={40} className="text-white" />
+              </div>
+            </a>
+          )}
         </motion.div>
         <motion.div
           className="flex flex-col gap-5 justify-center"
