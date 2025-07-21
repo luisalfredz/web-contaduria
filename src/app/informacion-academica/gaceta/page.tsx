@@ -47,7 +47,6 @@ const titleAnimation = {
     },
   },
 };
-const maxItems = 8;
 
 const Gaceta = () => {
   const { gazette } = useGazette();
@@ -74,7 +73,7 @@ const Gaceta = () => {
           animate={isInView ? "visible" : "hidden"}
         >
           {gazette &&
-            gazette.slice(0, maxItems).map((data, _index) => (
+            gazette.map((data, _index) => (
               <motion.div
                 key={`comunicados-${_index}`}
                 variants={cardVariants}
