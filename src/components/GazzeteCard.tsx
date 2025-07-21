@@ -29,29 +29,51 @@ const GazetteCard = ({ data }: GazetteCardProps) => {
   const basePdfURL = process.env.NEXT_PUBLIC_API_URL;
 
   return (
-    <motion.div variants={cardVariants} whileHover={{ scale: 1.03 }}>
+    <motion.div
+      variants={cardVariants}
+      whileHover={{ scale: 1.03 }}
+      className="h-full"
+    >
       <CardCustom className="overflow-hidden transition-all duration-300 shadow-lg hover:shadow-xl group opacity-90 h-full flex flex-col">
         <a
           href={`${basePdfURL}/Gaceta/${data.gaceta_documento}`}
           target="_blank"
           rel="noopener noreferrer"
+          className="block" // Asegura que el enlace no afecte el layout
         >
-          <div className="relative w-full overflow-hidden">
+          <div className="relative w-full overflow-hidden h-60 flex-shrink-0">
+            {" "}
+            {/* Altura fija para la vista previa */}
             <PdfPreviewer
               url={`${basePdfURL}/Gaceta/${data.gaceta_documento}`}
             />
             <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity duration-300">
-              <Eye size={40} className="text-white" />
+              <div className="flex flex-col items-center text-white">
+                <Eye size={40} className="mb-2" />
+                <span className="text-sm">Ver PDF</span>
+              </div>
             </div>
           </div>
         </a>
-        <CardHeader className="mt-0">
-          <div className="flex">
-            <Badge className="dark:text-secondary">{data.gaceta_tipo}</Badge>
-          </div>
-          <CardTitleCustom>{data.gaceta_titulo}</CardTitleCustom>
 
-          <CardDescriptionCustom>
+        <CardHeader className="mt-0 flex-1 flex flex-col justify-between">
+          {" "}
+          {/* flex-1 para ocupar el espacio restante */}
+          <div className="flex-1">
+            {" "}
+            {/* Contenedor principal del contenido */}
+            <div className="flex mb-2">
+              <Badge className="dark:text-secondary">{data.gaceta_tipo}</Badge>
+            </div>
+            <CardTitleCustom className="mb-2">
+              {" "}
+              {/* Limita el título a 2 líneas */}
+              {data.gaceta_titulo}
+            </CardTitleCustom>
+          </div>
+          <CardDescriptionCustom className="mt-auto">
+            {" "}
+            {/* mt-auto empuja la fecha hacia abajo */}
             <CalendarIcon
               className="text-primary inline mr-1"
               width={17}
